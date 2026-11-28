@@ -29,16 +29,17 @@ Every SDK call works against the real YellowCard sandbox (`https://sandbox.api.y
 - [ ] **Payments API**: payouts (`/business/payments`), plus Reference Data (rates, networks, channels, crypto channels, country config, account balances)
 - [ ] **Sends (Africa)**: `/business/send` lifecycle (submit, get, by sequence ID, accept, deny, fail-pending-liquidity, list)
 - [ ] **Receives (Africa)**: `/business/receive` lifecycle (submit, get, by sequence ID, accept, deny, cancel, refund, list)
-- [ ] **Fees**: fee configuration and send fee estimation
+- [ ] **Fees, Quotes & Bank Resolution**: fee configuration, quotes (`/business/api/quote`), bank account resolution (`/business/details/bank`)
 - [ ] **Webhooks**: webhook registration management (create, list, update, delete) plus verification and parsing of incoming webhook signatures
 - [ ] **Wallets as a Service: Vaults**: create, list, get vaults, crypto config, deposit addresses
 - [ ] **Wallets as a Service: Transactions**: create, get custody sends, fee estimate, list custody transactions
 - [ ] Opt-in sandbox integration tests for every in-scope endpoint, using credentials from `.env.test`
+- [ ] Extras: `Client.Do` escape hatch, `Status.IsTerminal()`, a `sandbox` package of magic test values, `iter.Seq2` list iterators, webhook `http.Handler` and test helpers, retry-recovery helper, Africa corridor validation (documented rules only)
 - [ ] Open-source release quality: GitHub Actions CI, a runnable example per service, full godoc and README with a coverage table, CHANGELOG and CONTRIBUTING, and a v0.x tag
 
 ### Out of Scope
 
-- Remaining API areas in v0.x (settlements, crypto conversions, fiat settlement/convert, collections alias, bank resolution, quotes, RFQ, conversions, sub-wallets, virtual accounts, travel rule, recon, callback config): these come after the first release
+- Remaining API areas in v0.x (settlements, crypto conversions, fiat settlement/convert, collections alias, RFQ, conversions, sub-wallets, virtual accounts, travel rule, recon, callback config): these come after the first release
 - Asia, LatAm and USD regional request variants: v0.x follows the generic reference plus the Africa send/receive shapes
 - Retries, rate limiting and caching inside the SDK: callers control them through `ctx` and `WithHTTPClient`. A thin SDK does not hide network behavior.
 - Backward compatibility with the current exported API: nothing depends on it before v1, so we break it freely to get the naming right
@@ -55,7 +56,7 @@ Every SDK call works against the real YellowCard sandbox (`https://sandbox.api.y
 
 ## Constraints
 
-- **Tech stack**: Go, minimum version `go 1.27` (the go1.27.3 toolchain installed on the dev machine). Standard library plus one decimal library (e.g. `shopspring/decimal`) for money. No other runtime dependencies without a recorded decision.
+- **Tech stack**: Go, minimum version `go 1.26` (CI tests on 1.26 and 1.27; the dev machine has go1.27.3). Standard library plus one decimal library (e.g. `shopspring/decimal`) for money. No other runtime dependencies without a recorded decision.
 - **Testability**: Every in-scope endpoint must be testable against `https://sandbox.api.yellowcard.io`. Sandbox tests are opt-in (build tag or env var) and skip cleanly when `.env.test` is absent, so `go test ./...` stays offline. `.env.test` is never committed.
 - **API shape**: Services mirror the documentation sections (Payments, Sends, Receives, Fees, Webhooks, Vaults, Transactions, Reference Data), even where endpoints overlap.
 - **Breaking changes**: Allowed freely before v1.0.0.
@@ -72,7 +73,11 @@ Every SDK call works against the real YellowCard sandbox (`https://sandbox.api.y
 | Break the public API freely before v1 | Nobody depends on it yet. Fixing the `PaymentsService`-is-receives naming now is cheap | — Pending |
 | Webhooks = management plus incoming signature verification | Event-driven integrators need both. Polling is a poor substitute | — Pending |
 | Generic reference plus Africa variants for v0.x | The in-scope Sends/Receives sections are the Africa ones. Other regions come later | — Pending |
-| Go 1.27 minimum | Matches the installed toolchain. Allows modern stdlib (`iter`, etc.) | — Pending |
+| Go 1.26 minimum (changed from 1.27 after research) | 1.26 is supported until Feb 2027, so more projects can adopt the SDK. Only stdlib `uuid` is lost | — Pending |
+| Bank resolution and quotes pulled into v0.x | High value for payouts: confirm the account holder and lock amounts before sending | — Pending |
+| All researched extras in v0.x (iterators, webhook test helpers, retry helper, corridor validation) | User chose a fuller first release. Iterators and corridor rules must first be checked in the sandbox | — Pending |
+| Sandbox tests gated by `YC_SANDBOX=1` (plus `YC_SANDBOX_WRITE=1`), not a build tag | Tagged tests aren't checked by vet, lint or gopls and rot | — Pending |
+| `Amount` (decimal wrapper) and a tolerant `Timestamp` as SDK-owned types | The global decimal JSON switch would affect integrators. The spec mixes ms and ISO timestamps | — Pending |
 | Opt-in sandbox tests, `.env.test` credentials | Keeps `go test ./...` offline and fast. Contract confidence comes from the real sandbox | — Pending |
 | Phase 1 = gap report plus foundation fixes | Shared transport bugs (signing, URL, types) would make every later service fail | — Pending |
 | Release as a v0.x GitHub tag | Signals that the API may still change while the remaining sections land | — Pending |
@@ -96,4 +101,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-11-28 after initialization*
+*Last updated: 2026-11-28 after requirements definition*
