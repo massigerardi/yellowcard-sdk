@@ -30,7 +30,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [ ] **FND-04**: Developer gets `*APIError{StatusCode, Code, Message, RawBody, Method, Path}` for HTTP >= 400. `StatusCode` always comes from the HTTP response, never from the body. `IsNotFound`, `IsUnauthorized`, `IsForbidden`, `IsValidation`, `IsInvalidState` and `IsExpired` also work on wrapped errors.
 - [x] **FND-05**: Developer works with an `Amount` type (wraps `decimal.Decimal`). It decodes JSON numbers and strings, encodes as a JSON number, and never touches the decimal package's global settings. Developer also works with a `Timestamp` type that decodes both Unix-millisecond and ISO-8601 values.
 - [x] **FND-06**: Shared enums (`Status`, `EventType`, `ChannelType`, `CustomerType`, `AccountType`) are open-set string types with type-prefixed constants. Unknown values decode without error. Request fields that must be sent when `false` (`directSettlement`, `active`) use one documented pattern.
-- [ ] **FND-07**: Every user-supplied path segment is escaped with `url.PathEscape`, and every query is built with `url.Values`. Endpoint paths are exact constants, including trailing slashes (for example `/business/sends/` vs `/business/sends/{id}`). Existing services are migrated to this pattern.
+- [x] **FND-07**: Every user-supplied path segment is escaped with `url.PathEscape`, and every query is built with `url.Values`. Endpoint paths are exact constants, including trailing slashes (for example `/business/sends/` vs `/business/sends/{id}`). Existing services are migrated to this pattern.
 - [ ] **FND-08**: Offline test harness: a route-based fake server serves verbatim spec JSON from `testdata/` and checks each request's signature with an independent reference signer. The pattern is documented so every later requirement's tests use it.
 - [ ] **FND-09**: Sandbox test harness: `internal/dotenv` loads `.env.test`, and variables already set in the environment win. Sandbox tests run only with `YC_SANDBOX=1` (mutating tests also need `YC_SANDBOX_WRITE=1`) and skip with a clear message otherwise. A `uniqueSequenceID(t)` helper is provided, and `.env.test.example` is committed.
 - [ ] **FND-10**: Developer can call any endpoint through an exported signed `Client.Do(ctx, method, path, body, out)`. A sandbox test proves that a signed GET (`/business/account`) succeeds against the sandbox. This is the foundations gate.
@@ -190,7 +190,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | FND-04 | Phase 1 | Pending |
 | FND-05 | Phase 1 | Complete |
 | FND-06 | Phase 1 | Complete |
-| FND-07 | Phase 1 | Pending |
+| FND-07 | Phase 1 | Complete |
 | FND-08 | Phase 1 | Pending |
 | FND-09 | Phase 1 | Pending |
 | FND-10 | Phase 1 | Pending |
