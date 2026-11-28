@@ -19,7 +19,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Audit
 
-- [ ] **AUD-01**: Maintainer can read `docs/GAP-REPORT.md`, which maps every in-scope operation (the 7 documentation sections plus Reference Data, quote and bank resolution) to its spec path, method, component schema, current SDK method if any, and gap status. It also gives a keep / rework / discard verdict for each change in the pre-planning work-in-progress saved on branch `wip/pre-planning` (`receive.go`, `receive_test.go`, `errors.go`, `README.md`, `examples/quickstart/main.go`; diff it against `main`).
+- [x] **AUD-01**: Maintainer can read `docs/GAP-REPORT.md`, which maps every in-scope operation (the 7 documentation sections plus Reference Data, quote and bank resolution) to its spec path, method, component schema, current SDK method if any, and gap status. It also gives a keep / rework / discard verdict for each change in the pre-planning work-in-progress saved on branch `wip/pre-planning` (`receive.go`, `receive_test.go`, `errors.go`, `README.md`, `examples/quickstart/main.go`; diff it against `main`).
 - [ ] **AUD-02**: Maintainer can consult `docs/CONTRACT-DECISIONS.md`, a log of every spec ambiguity with the chosen SDK behaviour and a "sandbox-verified" column. It covers: whether the query string is in the signed path, how bodyless POSTs are signed, the timestamp format of each field, amounts as number vs string, status and event casing, the webhook digest algorithm, whether `startAt` is 0- or 1-based, how explicit-false booleans are sent, and error codes.
 
 ### Foundations
@@ -182,7 +182,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUD-01 | Phase 1 | Pending |
+| AUD-01 | Phase 1 | Complete |
 | AUD-02 | Phase 1 | Pending |
 | FND-01 | Phase 1 | Pending |
 | FND-02 | Phase 1 | Pending |
