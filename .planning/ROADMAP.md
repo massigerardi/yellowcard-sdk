@@ -57,19 +57,28 @@ Parallel lanes once Phase 1 has merged: **2 → 3 → 4** (with **5** branching 
 **Plans:** 13 plans (one per requirement, D-14) in 5 waves
 
 Plans:
+**Wave 1**
 - [ ] 01-01-PLAN.md — AUD-01: docs/GAP-REPORT.md operation gap tables and wip/pre-planning verdicts (wave 1)
-- [ ] 01-02-PLAN.md — AUD-02: docs/CONTRACT-DECISIONS.md with CD-1..CD-23 and the error-code table (wave 2)
 - [ ] 01-03-PLAN.md — FND-01: go 1.26 floor, shopspring/decimal v1.6.0, Amount type, green on 1.26 and 1.27 (wave 1)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 01-02-PLAN.md — AUD-02: docs/CONTRACT-DECISIONS.md with CD-1..CD-23 and the error-code table (wave 2)
 - [ ] 01-04-PLAN.md — FND-02: YcHmacV1 signer over exact path and bytes, openssl known-answer vectors (wave 2)
-- [ ] 01-05-PLAN.md — FND-03: New returns (*Client, error), base URL validation, sandbox host, timeout, User-Agent, no redirects, size cap (wave 3)
-- [ ] 01-06-PLAN.md — FND-04: full APIError, ValidationError, six unwrapping predicates (wave 4)
 - [ ] 01-07-PLAN.md — FND-05: Amount JSON and Timestamp (Unix ms and ISO-8601) (wave 2)
 - [ ] 01-08-PLAN.md — FND-06: open-set enums and the explicit-false *bool pattern (wave 2)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 01-05-PLAN.md — FND-03: New returns (*Client, error), base URL validation, sandbox host, timeout, User-Agent, no redirects, size cap (wave 3)
 - [ ] 01-09-PLAN.md — FND-07: path constants, url.PathEscape, url.Values in existing services (wave 3)
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 01-06-PLAN.md — FND-04: full APIError, ValidationError, six unwrapping predicates (wave 4)
 - [ ] 01-10-PLAN.md — FND-08: fake server with independent reference signer, AGENTS.md pattern and Code style (wave 4)
 - [ ] 01-11-PLAN.md — FND-09: internal/dotenv, YC_SANDBOX gating, uniqueSequenceID, .env.test.example (wave 4)
-- [ ] 01-12-PLAN.md — FND-10: Client.Do and the human-run sandbox gate, CONTRACT-DECISIONS sandbox column, CHANGELOG (wave 5, checkpoint)
 - [ ] 01-13-PLAN.md — FND-11: credential redaction across fmt verbs and slog (wave 4)
+
+**Wave 5** *(blocked on Wave 4 completion)*
+- [ ] 01-12-PLAN.md — FND-10: Client.Do and the human-run sandbox gate, CONTRACT-DECISIONS sandbox column, CHANGELOG (wave 5, checkpoint)
 
 ### Phase 2: Reference Data & Sandbox Values
 **Goal:** As a Go developer integrating YellowCard, I want to look up rates, channels, networks, country config and balances and import the documented sandbox test values, so that I can build valid requests and sandbox tests from live reference data.
