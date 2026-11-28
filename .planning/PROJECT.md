@@ -25,7 +25,7 @@ Every SDK call works against the real YellowCard sandbox (`https://sandbox.api.y
 <!-- v0.x scope. Hypotheses until verified against the sandbox. -->
 
 - [ ] Gap audit: every implemented and in-scope endpoint compared with the spec, including the uncommitted work in progress in `receive.go`, `receive_test.go`, `errors.go`, README and quickstart
-- [ ] Foundations fixed: `YcHmacV1` signing (raw-body hash only for POST/PUT), sandbox URL, millisecond timestamps, decimal money type, path/query escaping, error handling
+- [ ] Foundations fixed: `YcHmacV1` signing (raw-body hash only for POST/PUT), sandbox URL, a timestamp type that accepts both millisecond and ISO-8601 values (the spec uses both), decimal money type, path/query escaping, error handling
 - [ ] **Payments API**: payouts (`/business/payments`), plus Reference Data (rates, networks, channels, crypto channels, country config, account balances)
 - [ ] **Sends (Africa)**: `/business/send` lifecycle (submit, get, by sequence ID, accept, deny, fail-pending-liquidity, list)
 - [ ] **Receives (Africa)**: `/business/receive` lifecycle (submit, get, by sequence ID, accept, deny, cancel, refund, list)
