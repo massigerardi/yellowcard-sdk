@@ -67,6 +67,9 @@ Variables already set in the environment take precedence over `.env.test`.
   amounts are `*Amount` with `omitempty`. Never put `omitzero` on `Amount`.
 - Time fields use the SDK `Timestamp` type (accepts Unix ms and ISO-8601).
 - Enums are open-set string types: unknown values must decode without error.
+- Booleans that must be sendable as `false` are `*bool` with `omitempty`.
+  Callers write `new(false)`, `nil` omits the field, and there is no `Bool()`
+  helper (CD-14).
 - Escape every user-supplied path segment with `url.PathEscape`. Build every
   query with `url.Values`. Paths are exact constants, including trailing slashes.
 - The SDK never retries requests, never auto-generates `sequenceId`, never

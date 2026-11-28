@@ -5,6 +5,14 @@
 //
 //	client := yellowcard.New("api-key", "secret-key")
 //	rates, err := client.Rates.List(ctx, yellowcard.RatesParams{})
+//
+// # Optional booleans
+//
+// Request fields that must sometimes be sent as false and sometimes omitted,
+// such as directSettlement and active, are *bool with json:",omitempty".
+// Callers write new(false) or new(true) to send a value; nil omits the field
+// so the server default applies. The SDK exports no Bool helper. See
+// docs/CONTRACT-DECISIONS.md CD-14.
 package yellowcard
 
 const (

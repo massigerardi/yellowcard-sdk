@@ -53,23 +53,15 @@ type Source struct {
 	NetworkId     string `json:"networkId"`
 }
 
-type ChannelType string
-
-type CustomerType string
-
 type SortRangeBy string
 
 type OrderBy string
 
 const (
-	Retail      CustomerType = "retail"
-	Institution CustomerType = "institution"
-	Bank        ChannelType  = "bank"
-	Momo        CustomerType = "momo"
-	CreatedAt   SortRangeBy  = "createdAt"
-	UpdatedAt   SortRangeBy  = "updatedAt"
-	Desc        OrderBy      = "desc"
-	Asc         OrderBy      = "asc"
+	CreatedAt SortRangeBy = "createdAt"
+	UpdatedAt SortRangeBy = "updatedAt"
+	Desc      OrderBy     = "desc"
+	Asc       OrderBy     = "asc"
 )
 
 type ReceivePaymentRequest struct {
