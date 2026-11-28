@@ -18,6 +18,8 @@ application: there is no server, no dev server, no UI, and no ports to open.
   the `yellowcard` MCP server: `list-endpoints`, `get-endpoint`)
 - Contract decisions: `docs/CONTRACT-DECISIONS.md` (spec ambiguities and the
   behaviour we chose; cite entries by ID in specs and code comments)
+- Gap report: `docs/GAP-REPORT.md` (every in-scope operation with its gap status
+  and target requirement, plus the `wip/pre-planning` verdicts; cite it in specs)
 
 ## Setup (fresh checkout or worktree)
 
