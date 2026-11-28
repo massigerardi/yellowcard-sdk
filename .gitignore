@@ -3,3 +3,5 @@
 CLAUDE.md
 /factory/jobs/
 .DS_Store
+.env*
+!.env.test.example
