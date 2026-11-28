@@ -3,19 +3,20 @@ package yellowcard
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
 
 // newTestHTTPClient creates an httpClient pointed at the given test server.
 func newTestHTTPClient(srv *httptest.Server) *httpClient {
-	return newHTTPClient("test-api-key", "test-secret", &config{
-		baseURL:    srv.URL,
-		httpClient: http.DefaultClient,
-	})
+	cfg := defaultConfig()
+	cfg.baseURL = srv.URL
+	return newHTTPClient("test-api-key", "test-secret", cfg)
 }
 
 func TestClientAuthHeadersGET(t *testing.T) {
@@ -37,7 +38,9 @@ func TestClientAuthHeadersGET(t *testing.T) {
 	defer srv.Close()
 
 	var out struct{}
-	_ = newTestHTTPClient(srv).do(context.Background(), http.MethodGet, "/test", nil, &out)
+	if err := newTestHTTPClient(srv).do(context.Background(), http.MethodGet, "/test", nil, &out); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func TestClientAuthHeadersPOST(t *testing.T) {
@@ -58,7 +61,9 @@ func TestClientAuthHeadersPOST(t *testing.T) {
 	defer srv.Close()
 
 	var out struct{}
-	_ = newTestHTTPClient(srv).do(context.Background(), http.MethodPost, "/test", map[string]string{"k": "v"}, &out)
+	if err := newTestHTTPClient(srv).do(context.Background(), http.MethodPost, "/test", map[string]string{"k": "v"}, &out); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func TestClientDecodeResponse(t *testing.T) {
@@ -136,5 +141,117 @@ func TestClientNoErrorOn2xx(t *testing.T) {
 		if err != nil {
 			t.Errorf("status %d: unexpected error: %v", status, err)
 		}
+	}
+}
+
+func TestClient_DoesNotFollowRedirects(t *testing.T) {
+	var elsewhereHits atomic.Int32
+	mux := http.NewServeMux()
+	mux.HandleFunc("/start", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Location", "/elsewhere")
+		w.WriteHeader(http.StatusMovedPermanently)
+		w.Write([]byte(`{"foo":"redirected"}`))
+	})
+	mux.HandleFunc("/elsewhere", func(w http.ResponseWriter, r *http.Request) {
+		elsewhereHits.Add(1)
+		w.Write([]byte(`{"foo":"elsewhere"}`))
+	})
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+
+	out := struct {
+		Foo string `json:"foo"`
+	}{Foo: "original"}
+	err := newTestHTTPClient(srv).do(context.Background(), http.MethodGet, "/start", nil, &out)
+	if hits := elsewhereHits.Load(); hits != 0 {
+		t.Errorf("/elsewhere hit %d times, want 0", hits)
+	}
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) {
+		t.Fatalf("err = %v (%T), want *APIError", err, err)
+	}
+	if apiErr.StatusCode != http.StatusMovedPermanently {
+		t.Errorf("StatusCode = %d, want 301", apiErr.StatusCode)
+	}
+	if out.Foo != "original" {
+		t.Errorf("out.Foo = %q, want \"original\"", out.Foo)
+	}
+}
+
+func TestClient_DoesNotRetryServerErrors(t *testing.T) {
+	var hits atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		w.WriteHeader(http.StatusInternalServerError)
+	}))
+	defer srv.Close()
+
+	err := newTestHTTPClient(srv).do(context.Background(), http.MethodPost, "/test", map[string]string{"k": "v"}, nil)
+	if err == nil {
+		t.Fatal("expected error, got nil")
+	}
+	if got := hits.Load(); got != 1 {
+		t.Errorf("server hit %d times, want 1", got)
+	}
+}
+
+func TestClient_SendsUserAgent(t *testing.T) {
+	var received atomic.Value
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		received.Store(r.Header.Get("User-Agent"))
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer srv.Close()
+
+	if err := newTestHTTPClient(srv).do(context.Background(), http.MethodGet, "/test", nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	got, _ := received.Load().(string)
+	if got != userAgent {
+		t.Errorf("User-Agent = %q, want %q", got, userAgent)
+	}
+	if !strings.HasPrefix(got, "yellowcard-sdk-go/") {
+		t.Errorf("User-Agent = %q, want prefix \"yellowcard-sdk-go/\"", got)
+	}
+}
+
+// jsonStringOfLength returns a JSON string literal that is exactly length bytes long.
+func jsonStringOfLength(length int) string {
+	return `"` + strings.Repeat("a", length-2) + `"`
+}
+
+func TestClient_AcceptsResponseAtSizeCap(t *testing.T) {
+	body := jsonStringOfLength(maxResponseBytes)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(body))
+	}))
+	defer srv.Close()
+
+	var out string
+	if err := newTestHTTPClient(srv).do(context.Background(), http.MethodGet, "/test", nil, &out); err != nil {
+		t.Fatal(err)
+	}
+	if len(out) != maxResponseBytes-2 {
+		t.Errorf("decoded length = %d, want %d", len(out), maxResponseBytes-2)
+	}
+}
+
+func TestClient_RejectsOversizedResponse(t *testing.T) {
+	body := jsonStringOfLength(maxResponseBytes + 1)
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(body))
+	}))
+	defer srv.Close()
+
+	var out string
+	err := newTestHTTPClient(srv).do(context.Background(), http.MethodGet, "/test", nil, &out)
+	if err == nil {
+		t.Fatal("expected error, got nil")
+	}
+	if !strings.Contains(err.Error(), "exceeds") {
+		t.Errorf("err = %q, want it to contain \"exceeds\"", err)
+	}
+	if out != "" {
+		t.Errorf("out has %d bytes, want it left empty", len(out))
 	}
 }
