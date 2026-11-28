@@ -8,7 +8,7 @@ Go client for the [YellowCard](https://yellowcard.io) API — a crypto exchange 
 go get github.com/ambulando/yellowcard-sdk
 ```
 
-Requires Go 1.22 or later.
+Requires Go 1.26 or later.
 
 ## Quick start
 
