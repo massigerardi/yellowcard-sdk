@@ -9,11 +9,14 @@ import (
 )
 
 func main() {
-	client := yellowcard.New(
+	client, err := yellowcard.New(
 		"your-api-key",
 		"your-secret-key",
 		yellowcard.WithSandbox(),
 	)
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	ctx := context.Background()
 

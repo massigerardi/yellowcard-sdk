@@ -10,6 +10,16 @@ import (
 	"time"
 )
 
+// sdkVersion is the SDK version sent in the User-Agent. REL-06 sets the
+// release value.
+const sdkVersion = "0.1.0-dev"
+
+// userAgent identifies the SDK on every request (CD-23).
+const userAgent = "yellowcard-sdk-go/" + sdkVersion
+
+// maxResponseBytes is the largest response body the client accepts (CD-18).
+const maxResponseBytes = 10 << 20
+
 type httpClient struct {
 	apiKey    string
 	secretKey string
@@ -17,13 +27,23 @@ type httpClient struct {
 	http      *http.Client
 }
 
+// newHTTPClient copies cfg.httpClient so that redirects can be refused without
+// mutating the caller's client.
 func newHTTPClient(apiKey, secretKey string, cfg *config) *httpClient {
+	httpCopy := *cfg.httpClient
+	httpCopy.CheckRedirect = refuseRedirect
 	return &httpClient{
 		apiKey:    apiKey,
 		secretKey: secretKey,
 		baseURL:   cfg.baseURL,
-		http:      cfg.httpClient,
+		http:      &httpCopy,
 	}
+}
+
+// refuseRedirect stops the HTTP client from following any redirect, so a 3xx
+// is returned to do as is (CD-7).
+func refuseRedirect(*http.Request, []*http.Request) error {
+	return http.ErrUseLastResponse
 }
 
 // do executes an authenticated API request and decodes the JSON response into out.
@@ -46,6 +66,7 @@ func (c *httpClient) do(ctx context.Context, method, path string, body, out any)
 		req.Header.Set("Content-Type", "application/json")
 	}
 	req.Header.Set("Accept", "application/json")
+	req.Header.Set("User-Agent", userAgent)
 	timestamp := time.Now().UTC().Format(timestampLayout)
 	req.Header.Set("X-YC-Timestamp", timestamp)
 	req.Header.Set("Authorization", "YcHmacV1 "+c.apiKey+":"+sign(c.secretKey, timestamp, req.Method, req.URL.EscapedPath(), bodyBytes))
@@ -56,12 +77,12 @@ func (c *httpClient) do(ctx context.Context, method, path string, body, out any)
 	}
 	defer resp.Body.Close()
 
-	respBody, err := io.ReadAll(resp.Body)
+	respBody, err := readResponseBody(resp.Body)
 	if err != nil {
-		return fmt.Errorf("yellowcard: read response: %w", err)
+		return err
 	}
 
-	if resp.StatusCode >= 400 {
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		apiErr := &APIError{StatusCode: resp.StatusCode}
 		_ = json.Unmarshal(respBody, apiErr)
 		return apiErr
@@ -73,6 +94,19 @@ func (c *httpClient) do(ctx context.Context, method, path string, body, out any)
 		}
 	}
 	return nil
+}
+
+// readResponseBody reads at most maxResponseBytes from body and returns an
+// error, rather than truncating, when the body is longer (CD-18).
+func readResponseBody(body io.Reader) ([]byte, error) {
+	respBody, err := io.ReadAll(io.LimitReader(body, maxResponseBytes+1))
+	if err != nil {
+		return nil, fmt.Errorf("yellowcard: read response: %w", err)
+	}
+	if len(respBody) > maxResponseBytes {
+		return nil, fmt.Errorf("yellowcard: response body exceeds %d bytes", maxResponseBytes)
+	}
+	return respBody, nil
 }
 
 func (c *httpClient) get(ctx context.Context, path string, out any) error {
