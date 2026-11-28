@@ -164,16 +164,17 @@ Deferred to a later release. Tracked, but not in the current roadmap.
 
 ## Intra-phase Dependencies
 
-For `/factory from-gsd <phase> --after ...`. Requirements of one phase run in parallel unless they are listed here.
+For `/factory from-gsd <phase> --after ...`. Requirements of one phase run in parallel unless they are listed here. Cross-phase needs are covered by each phase's `Depends on` line in ROADMAP.md, so they are not repeated as `--after`. Write ranges out in full when passing them to `--after`: the bridge only reads the IDs that are written out, so `REF-01..REF-06` would mean just REF-01 and REF-06.
 
-- **Phase 1:** FND-02, FND-03, FND-04, FND-05, FND-06, FND-07 after FND-01 · FND-08 after FND-02 · FND-09 after FND-01 · FND-10 after FND-02, FND-03, FND-09 · FND-11 after FND-03 · AUD-02 after AUD-01
-- **Reference Data:** REF-07 after REF-01..REF-06
-- **Receives:** RCV-02..RCV-06 after RCV-01 · RCV-04, RCV-05 after RCV-02 (they need a receive to act on) · RCV-07 after RCV-02..RCV-04
-- **Payments + Sends:** PAY-02..PAY-06 after PAY-01 · SND-01..SND-04 after PAY-01 · SND-01 after PAY-02 · PAY-07 after PAY-02..PAY-04 · SND-05 after SND-01..SND-03
-- **Fees:** FEE-04 after FEE-01..FEE-03
-- **Webhooks:** WHK-02 after WHK-01 · WHK-04 after WHK-01..WHK-03 · WHK-05 after WHK-01 · WHK-10 after WHK-01, WHK-07 · WHK-11 after WHK-04, WHK-06..WHK-09
-- **WaaS:** VLT-03, VLT-05 after VLT-01 · CTX-01 after VLT-01 · CTX-05 after CTX-02 · VLT-06 after VLT-01..VLT-05 · CTX-06 after CTX-01..CTX-04
-- **Extras:** EXT-03 after the list requirements (PAY-06, SND-04, RCV-06, CTX-04)
+- **Phase 1 (Audit & Foundations):** FND-02, FND-03, FND-04, FND-05, FND-06, FND-07 after FND-01 · FND-08 after FND-02 · FND-09 after FND-01 · FND-10 after FND-02, FND-03, FND-09 · FND-11 after FND-03 · AUD-02 after AUD-01
+- **Phase 2 (Reference Data & Sandbox Values):** REF-07 after REF-01..REF-06 · EXT-02 has no intra-phase dependency
+- **Phase 3 (Receives):** RCV-02..RCV-06 after RCV-01 · RCV-04, RCV-05 after RCV-02 (they need a receive to act on) · RCV-07 after RCV-02..RCV-04
+- **Phase 4 (Payments & Sends):** PAY-02..PAY-06 after PAY-01 · SND-01..SND-04 after PAY-01 · SND-01 after PAY-02 · PAY-07 after PAY-02..PAY-04 · SND-05 after SND-01..SND-03 · EXT-04 after PAY-03, SND-02 (the helper wraps the sequence-ID lookups; the receive lookup RCV-03 comes from Phase 3)
+- **Phase 5 (Fees, Quotes & Bank Resolution):** FEE-04 after FEE-01..FEE-03
+- **Phase 6 (Webhooks):** WHK-02 after WHK-01 · WHK-04 after WHK-01..WHK-03 · WHK-05 after WHK-01 · WHK-10 after WHK-01, WHK-07 · WHK-11 after WHK-04, WHK-06..WHK-09
+- **Phase 7 (Wallets as a Service):** VLT-03, VLT-05 after VLT-01 · CTX-01 after VLT-01 · VLT-06 after VLT-01..VLT-05 · CTX-06 after CTX-01..CTX-04
+- **Phase 8 (Cross-Service Helpers):** none. Its cross-phase needs come in through `Depends on: Phase 4, Phase 6, Phase 7`: EXT-03 needs PAY-06, SND-04, RCV-06 and CTX-04; CTX-05 needs CTX-02 and WHK-02; EXT-01 needs the `CustodyStatus` type from Phase 7.
+- **Phase 9 (Release):** REL-06 after REL-01..REL-05 (the tag is cut last)
 
 ## Traceability
 
@@ -181,12 +182,91 @@ Which phases cover which requirements. Filled in during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
+| AUD-01 | Phase 1 | Pending |
+| AUD-02 | Phase 1 | Pending |
+| FND-01 | Phase 1 | Pending |
+| FND-02 | Phase 1 | Pending |
+| FND-03 | Phase 1 | Pending |
+| FND-04 | Phase 1 | Pending |
+| FND-05 | Phase 1 | Pending |
+| FND-06 | Phase 1 | Pending |
+| FND-07 | Phase 1 | Pending |
+| FND-08 | Phase 1 | Pending |
+| FND-09 | Phase 1 | Pending |
+| FND-10 | Phase 1 | Pending |
+| FND-11 | Phase 1 | Pending |
+| REF-01 | Phase 2 | Pending |
+| REF-02 | Phase 2 | Pending |
+| REF-03 | Phase 2 | Pending |
+| REF-04 | Phase 2 | Pending |
+| REF-05 | Phase 2 | Pending |
+| REF-06 | Phase 2 | Pending |
+| REF-07 | Phase 2 | Pending |
+| RCV-01 | Phase 3 | Pending |
+| RCV-02 | Phase 3 | Pending |
+| RCV-03 | Phase 3 | Pending |
+| RCV-04 | Phase 3 | Pending |
+| RCV-05 | Phase 3 | Pending |
+| RCV-06 | Phase 3 | Pending |
+| RCV-07 | Phase 3 | Pending |
+| PAY-01 | Phase 4 | Pending |
+| PAY-02 | Phase 4 | Pending |
+| PAY-03 | Phase 4 | Pending |
+| PAY-04 | Phase 4 | Pending |
+| PAY-05 | Phase 4 | Pending |
+| PAY-06 | Phase 4 | Pending |
+| PAY-07 | Phase 4 | Pending |
+| SND-01 | Phase 4 | Pending |
+| SND-02 | Phase 4 | Pending |
+| SND-03 | Phase 4 | Pending |
+| SND-04 | Phase 4 | Pending |
+| SND-05 | Phase 4 | Pending |
+| FEE-01 | Phase 5 | Pending |
+| FEE-02 | Phase 5 | Pending |
+| FEE-03 | Phase 5 | Pending |
+| FEE-04 | Phase 5 | Pending |
+| WHK-01 | Phase 6 | Pending |
+| WHK-02 | Phase 6 | Pending |
+| WHK-03 | Phase 6 | Pending |
+| WHK-04 | Phase 6 | Pending |
+| WHK-05 | Phase 6 | Pending |
+| WHK-06 | Phase 6 | Pending |
+| WHK-07 | Phase 6 | Pending |
+| WHK-08 | Phase 6 | Pending |
+| WHK-09 | Phase 6 | Pending |
+| WHK-10 | Phase 6 | Pending |
+| WHK-11 | Phase 6 | Pending |
+| VLT-01 | Phase 7 | Pending |
+| VLT-02 | Phase 7 | Pending |
+| VLT-03 | Phase 7 | Pending |
+| VLT-04 | Phase 7 | Pending |
+| VLT-05 | Phase 7 | Pending |
+| VLT-06 | Phase 7 | Pending |
+| CTX-01 | Phase 7 | Pending |
+| CTX-02 | Phase 7 | Pending |
+| CTX-03 | Phase 7 | Pending |
+| CTX-04 | Phase 7 | Pending |
+| CTX-05 | Phase 8 | Pending |
+| CTX-06 | Phase 7 | Pending |
+| EXT-01 | Phase 8 | Pending |
+| EXT-02 | Phase 2 | Pending |
+| EXT-03 | Phase 8 | Pending |
+| EXT-04 | Phase 4 | Pending |
+| EXT-05 | Phase 8 | Pending |
+| REL-01 | Phase 9 | Pending |
+| REL-02 | Phase 9 | Pending |
+| REL-03 | Phase 9 | Pending |
+| REL-04 | Phase 9 | Pending |
+| REL-05 | Phase 9 | Pending |
+| REL-06 | Phase 9 | Pending |
 
 **Coverage:**
 - v1 requirements: 77 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 77 ⚠️
+- Mapped to phases: 77
+- Unmapped: 0 ✓
+
+Requirements per phase: 1 → 13 · 2 → 8 · 3 → 7 · 4 → 13 · 5 → 4 · 6 → 11 · 7 → 11 · 8 → 4 · 9 → 6.
 
 ---
 *Requirements defined: 2026-11-28*
-*Last updated: 2026-11-28 after initial definition*
+*Last updated: 2026-11-28 after roadmap creation (traceability filled, intra-phase dependencies keyed to phase numbers)*
