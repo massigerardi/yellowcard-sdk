@@ -15,13 +15,19 @@ Requires Go 1.26 or later.
 ```go
 import yellowcard "github.com/ambulando/yellowcard-sdk"
 
-client := yellowcard.New("your-api-key", "your-secret-key")
+client, err := yellowcard.New("your-api-key", "your-secret-key")
+if err != nil {
+    log.Fatal(err)
+}
 ```
 
 Use `WithSandbox()` during development to target the sandbox environment:
 
 ```go
-client := yellowcard.New("your-api-key", "your-secret-key", yellowcard.WithSandbox())
+client, err := yellowcard.New("your-api-key", "your-secret-key", yellowcard.WithSandbox())
+if err != nil {
+    log.Fatal(err)
+}
 ```
 
 ## Services
@@ -127,13 +133,16 @@ if err != nil {
 
 | Option | Description |
 |--------|-------------|
-| `WithSandbox()` | Target `https://sandbox.yellowcard.io` |
-| `WithBaseURL(url)` | Override the base URL (e.g. for a local mock) |
+| `WithSandbox()` | Target `https://sandbox.api.yellowcard.io` |
+| `WithBaseURL(url)` | Override the base URL (e.g. for a local mock). Must be https (http is allowed for localhost) and origin only: no path, query or fragment |
 | `WithHTTPClient(hc)` | Supply a custom `*http.Client` (timeouts, tracing, etc.) |
 
 ```go
 hc := &http.Client{Timeout: 10 * time.Second}
-client := yellowcard.New(apiKey, secretKey, yellowcard.WithHTTPClient(hc))
+client, err := yellowcard.New(apiKey, secretKey, yellowcard.WithHTTPClient(hc))
+if err != nil {
+    log.Fatal(err)
+}
 ```
 
 ## Authentication
