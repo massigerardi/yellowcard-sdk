@@ -1,0 +1,56 @@
+[
+  {
+    "name": "get-account",
+    "secret": "kat-secret-0123456789",
+    "timestamp": "2026-01-02T03:04:05.678Z",
+    "method": "GET",
+    "path": "/business/account",
+    "body": "",
+    "signature": "pis7cp5zkVc43fYyW4PBQ6GZo3FB/nWfma0mADBarhM="
+  },
+  {
+    "name": "post-bodyless-accept",
+    "secret": "kat-secret-0123456789",
+    "timestamp": "2026-01-02T03:04:05.678Z",
+    "method": "POST",
+    "path": "/business/receive/r-1/accept",
+    "body": "",
+    "signature": "UYNYO161pVwkZoHY38qDhgbA59wv11ym5aIHv8fD40M="
+  },
+  {
+    "name": "post-payments-body",
+    "secret": "kat-secret-0123456789",
+    "timestamp": "2026-01-02T03:04:05.678Z",
+    "method": "POST",
+    "path": "/business/payments",
+    "body": "{\"amount\":100.5,\"sequenceId\":\"seq-1\"}",
+    "signature": "zCpMxiG5hHO7qW3/glsLS472zFDZ6OmvwqjBf6v1DXA="
+  },
+  {
+    "name": "put-webhooks-body",
+    "secret": "kat-secret-0123456789",
+    "timestamp": "2026-01-02T03:04:05.678Z",
+    "method": "PUT",
+    "path": "/business/webhooks/",
+    "body": "{\"active\":false,\"id\":\"wh-1\"}",
+    "signature": "Sfncqqs+Ec1QKcU56vKcz8OiWxjUEhE86HIJSz+3mYk="
+  },
+  {
+    "name": "get-escaped-segment",
+    "secret": "kat-secret-0123456789",
+    "timestamp": "2026-01-02T03:04:05.678Z",
+    "method": "GET",
+    "path": "/business/receive/a%2Fb",
+    "body": "",
+    "signature": "hu1KqZmD6lFj3jJdvdL2ZNUdCSnzvrO9AVe+tRtlRc4="
+  },
+  {
+    "name": "delete-webhook",
+    "secret": "kat-secret-0123456789",
+    "timestamp": "2026-01-02T03:04:05.678Z",
+    "method": "DELETE",
+    "path": "/business/webhooks/wh-1",
+    "body": "",
+    "signature": "XSExumZ4Qm4WOxCPTksnHyEvRbXVPlZx7c6HM3mK11k="
+  }
+]

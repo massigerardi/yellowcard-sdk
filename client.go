@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"time"
 )
 
 type httpClient struct {
@@ -28,28 +29,26 @@ func newHTTPClient(apiKey, secretKey string, cfg *config) *httpClient {
 // do executes an authenticated API request and decodes the JSON response into out.
 // Pass nil body for GET/DELETE requests. Pass a non-nil value to serialize as JSON.
 func (c *httpClient) do(ctx context.Context, method, path string, body, out any) error {
-	var (
-		rawBody string
-		reqBody io.Reader
-	)
+	var bodyBytes []byte
 	if body != nil {
-		b, err := json.Marshal(body)
+		var err error
+		bodyBytes, err = json.Marshal(body)
 		if err != nil {
 			return fmt.Errorf("yellowcard: marshal request: %w", err)
 		}
-		rawBody = string(b)
-		reqBody = bytes.NewReader(b)
 	}
 
-	req, err := http.NewRequestWithContext(ctx, method, c.baseURL+path, reqBody)
+	req, err := http.NewRequestWithContext(ctx, method, c.baseURL+path, bytes.NewReader(bodyBytes))
 	if err != nil {
 		return fmt.Errorf("yellowcard: build request: %w", err)
 	}
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Accept", "application/json")
-	for k, v := range authHeaders(c.apiKey, c.secretKey, method, path, rawBody) {
-		req.Header.Set(k, v)
+	if len(bodyBytes) > 0 {
+		req.Header.Set("Content-Type", "application/json")
 	}
+	req.Header.Set("Accept", "application/json")
+	timestamp := time.Now().UTC().Format(timestampLayout)
+	req.Header.Set("X-YC-Timestamp", timestamp)
+	req.Header.Set("Authorization", "YcHmacV1 "+c.apiKey+":"+sign(c.secretKey, timestamp, req.Method, req.URL.EscapedPath(), bodyBytes))
 
 	resp, err := c.http.Do(req)
 	if err != nil {
