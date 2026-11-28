@@ -5,6 +5,8 @@ import "context"
 // AccountsService handles business account and balance operations.
 type AccountsService struct{ client *httpClient }
 
+const pathAccount = "/business/account"
+
 // Account represents a YellowCard business account.
 type Account struct {
 	Available    float64 `json:"available"`
@@ -17,7 +19,7 @@ func (s *AccountsService) List(ctx context.Context) ([]Account, error) {
 	var resp struct {
 		Accounts []Account `json:"accounts"`
 	}
-	if err := s.client.get(ctx, "/business/account", &resp); err != nil {
+	if err := s.client.get(ctx, pathAccount, &resp); err != nil {
 		return nil, err
 	}
 	return resp.Accounts, nil
