@@ -1,4 +1,5 @@
 .idea
 *.iml
 CLAUDE.md
-.planning
+/factory/jobs/
+.DS_Store
