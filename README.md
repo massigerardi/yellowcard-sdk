@@ -64,7 +64,7 @@ payment, err := client.Payments.Create(ctx, yellowcard.ReceivePaymentRequest{
     Currency:     "USD",
     Country:      "GH",
     ChannelId:    "channel-id",
-    CustomerType: yellowcard.Retail,
+    CustomerType: yellowcard.CustomerTypeRetail,
     Reason:       "salary",
     Recipient: yellowcard.Recipient{
         Name:  "Jane Doe",
