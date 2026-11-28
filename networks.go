@@ -2,11 +2,17 @@ package yellowcard
 
 import (
 	"context"
+	"net/url"
 	"time"
 )
 
 // NetworksService handles supported blockchain networks and payment channels.
 type NetworksService struct{ client *httpClient }
+
+const (
+	pathNetworks = "/business/networks"
+	pathChannels = "/business/channels"
+)
 
 // Network represents a supported blockchain network or payment channel.
 type Network struct {
@@ -36,9 +42,13 @@ type Channel struct {
 // https://sandbox.api.yellowcard.io/business/networks
 func (s *NetworksService) List(ctx context.Context, country string) ([]Network, error) {
 	var resp []Network
-	path := "/business/networks"
+	q := url.Values{}
 	if country != "" {
-		path += "?country=" + country
+		q.Set("country", country)
+	}
+	path := pathNetworks
+	if len(q) > 0 {
+		path += "?" + q.Encode()
 	}
 	if err := s.client.get(ctx, path, &resp); err != nil {
 		return nil, err
@@ -48,9 +58,13 @@ func (s *NetworksService) List(ctx context.Context, country string) ([]Network, 
 
 // Channels returns all supported payment channels, optionally filtered by country code.
 func (s *NetworksService) Channels(ctx context.Context, country string) ([]Channel, error) {
-	path := "/business/channels"
+	q := url.Values{}
 	if country != "" {
-		path += "?country=" + country
+		q.Set("country", country)
+	}
+	path := pathChannels
+	if len(q) > 0 {
+		path += "?" + q.Encode()
 	}
 	var resp struct {
 		Channels []Channel `json:"channels"`

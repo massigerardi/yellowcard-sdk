@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"strings"
 	"testing"
 )
 
@@ -101,8 +100,8 @@ func TestPaymentsService_Get_NotFound(t *testing.T) {
 
 func TestPaymentsService_GetBySequenceID(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if !strings.HasSuffix(r.URL.Path, "/seq-abc") {
-			t.Errorf("path = %s, want suffix /seq-abc", r.URL.Path)
+		if r.URL.Path != "/business/receive/sequence-id/seq-abc" {
+			t.Errorf("path = %s, want /business/receive/sequence-id/seq-abc", r.URL.Path)
 		}
 		json.NewEncoder(w).Encode(samplePayment)
 	}))
@@ -120,8 +119,8 @@ func TestPaymentsService_GetBySequenceID(t *testing.T) {
 
 func TestPaymentsService_List(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/business/receive" {
-			t.Errorf("path = %s, want /business/receive", r.URL.Path)
+		if r.URL.Path != "/business/receives/" {
+			t.Errorf("path = %s, want /business/receives/", r.URL.Path)
 		}
 		q := r.URL.Query()
 		if q.Get("perPage") != "10" {

@@ -10,6 +10,17 @@ import (
 // PaymentsService handles payment creation and retrieval.
 type PaymentsService struct{ client *httpClient }
 
+const (
+	pathReceive             = "/business/receive"
+	pathReceiveByID         = "/business/receive/%s"
+	pathReceiveAccept       = "/business/receive/%s/accept"
+	pathReceiveDeny         = "/business/receive/%s/deny"
+	pathReceiveCancel       = "/business/receive/%s/cancel"
+	pathReceiveRefund       = "/business/receive/%s/refund"
+	pathReceiveBySequenceID = "/business/receive/sequence-id/%s"
+	pathReceives            = "/business/receives/"
+)
+
 type Payment struct {
 	Amount                int       `json:"amount"`
 	ApiKey                string    `json:"apiKey"`
@@ -95,7 +106,7 @@ type ReceiveQuery struct {
 // Create initiates a new receive payment.
 func (s *PaymentsService) Create(ctx context.Context, req ReceivePaymentRequest) (*Payment, error) {
 	var p Payment
-	if err := s.client.post(ctx, "/business/receive", req, &p); err != nil {
+	if err := s.client.post(ctx, pathReceive, req, &p); err != nil {
 		return nil, err
 	}
 	return &p, nil
@@ -104,7 +115,7 @@ func (s *PaymentsService) Create(ctx context.Context, req ReceivePaymentRequest)
 // Get retrieves a payment by its ID.
 func (s *PaymentsService) Get(ctx context.Context, id string) (*Payment, error) {
 	var p Payment
-	if err := s.client.get(ctx, fmt.Sprintf("/business/receive/%s", id), &p); err != nil {
+	if err := s.client.get(ctx, fmt.Sprintf(pathReceiveByID, url.PathEscape(id)), &p); err != nil {
 		return nil, err
 	}
 	return &p, nil
@@ -114,7 +125,7 @@ func (s *PaymentsService) Get(ctx context.Context, id string) (*Payment, error) 
 // https://sandbox.api.yellowcard.io/business/receive/{id}/accept
 func (s *PaymentsService) Accept(ctx context.Context, id string) (*Payment, error) {
 	var p Payment
-	if err := s.client.post(ctx, fmt.Sprintf("/business/receive/%s/accept", id), nil, &p); err != nil {
+	if err := s.client.post(ctx, fmt.Sprintf(pathReceiveAccept, url.PathEscape(id)), nil, &p); err != nil {
 		return nil, err
 	}
 	return &p, nil
@@ -124,7 +135,7 @@ func (s *PaymentsService) Accept(ctx context.Context, id string) (*Payment, erro
 // https://sandbox.api.yellowcard.io/business/receive/{id}/deny
 func (s *PaymentsService) Deny(ctx context.Context, id string) (*Payment, error) {
 	var p Payment
-	if err := s.client.post(ctx, fmt.Sprintf("/business/receive/%s/deny", id), nil, &p); err != nil {
+	if err := s.client.post(ctx, fmt.Sprintf(pathReceiveDeny, url.PathEscape(id)), nil, &p); err != nil {
 		return nil, err
 	}
 	return &p, nil
@@ -134,7 +145,7 @@ func (s *PaymentsService) Deny(ctx context.Context, id string) (*Payment, error)
 // https://sandbox.api.yellowcard.io/business/receive/{id}/cancel
 func (s *PaymentsService) Cancel(ctx context.Context, id string) (*Payment, error) {
 	var p Payment
-	if err := s.client.post(ctx, fmt.Sprintf("/business/receive/%s/cancel", id), nil, &p); err != nil {
+	if err := s.client.post(ctx, fmt.Sprintf(pathReceiveCancel, url.PathEscape(id)), nil, &p); err != nil {
 		return nil, err
 	}
 	return &p, nil
@@ -144,7 +155,7 @@ func (s *PaymentsService) Cancel(ctx context.Context, id string) (*Payment, erro
 // https://sandbox.api.yellowcard.io/business/receive/{id}/refund
 func (s *PaymentsService) Refund(ctx context.Context, id string) (*Payment, error) {
 	var p Payment
-	if err := s.client.post(ctx, fmt.Sprintf("/business/receive/%s/refund", id), nil, &p); err != nil {
+	if err := s.client.post(ctx, fmt.Sprintf(pathReceiveRefund, url.PathEscape(id)), nil, &p); err != nil {
 		return nil, err
 	}
 	return &p, nil
@@ -154,7 +165,7 @@ func (s *PaymentsService) Refund(ctx context.Context, id string) (*Payment, erro
 // https://sandbox.api.yellowcard.io/business/receive/sequence-id/{id}
 func (s *PaymentsService) GetBySequenceID(ctx context.Context, sequenceID string) (*Payment, error) {
 	var p Payment
-	if err := s.client.get(ctx, fmt.Sprintf("/v2/business/receive/sequence-id/%s", sequenceID), &p); err != nil {
+	if err := s.client.get(ctx, fmt.Sprintf(pathReceiveBySequenceID, url.PathEscape(sequenceID)), &p); err != nil {
 		return nil, err
 	}
 	return &p, nil
@@ -184,7 +195,7 @@ func (s *PaymentsService) List(ctx context.Context, query ReceiveQuery) ([]Payme
 	if query.OrderBy != "" {
 		q.Set("orderBy", string(query.OrderBy))
 	}
-	path := "/business/receive"
+	path := pathReceives
 	if len(q) > 0 {
 		path += "?" + q.Encode()
 	}

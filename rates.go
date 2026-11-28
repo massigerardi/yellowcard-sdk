@@ -10,6 +10,8 @@ import (
 // RatesService handles exchange rate lookups.
 type RatesService struct{ client *httpClient }
 
+const pathRates = "/business/rates"
+
 // Rate represents a currency exchange rate quote.
 type Rate struct {
 	Buy       float64   `json:"buy"`
@@ -27,7 +29,7 @@ func (s *RatesService) List(ctx context.Context, currency string) ([]Rate, error
 	}
 	q := url.Values{}
 	q.Set("currency", currency)
-	path := "/business/rates"
+	path := pathRates
 	if len(q) > 0 {
 		path += "?" + q.Encode()
 	}
