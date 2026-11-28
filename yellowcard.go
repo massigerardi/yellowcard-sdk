@@ -3,7 +3,10 @@
 //
 // Usage:
 //
-//	client := yellowcard.New("api-key", "secret-key")
+//	client, err := yellowcard.New("api-key", "secret-key")
+//	if err != nil {
+//		log.Fatal(err)
+//	}
 //	rates, err := client.Rates.List(ctx, yellowcard.RatesParams{})
 //
 // # Optional booleans
@@ -15,9 +18,13 @@
 // docs/CONTRACT-DECISIONS.md CD-14.
 package yellowcard
 
+import "errors"
+
 const (
+	// DefaultBaseURL is the production API origin.
 	DefaultBaseURL = "https://api.yellowcard.io"
-	SandboxBaseURL = "https://sandbox.yellowcard.io"
+	// SandboxBaseURL is the sandbox API origin (CD-19).
+	SandboxBaseURL = "https://sandbox.api.yellowcard.io"
 )
 
 // Client is the entry point for all YellowCard API operations.
@@ -29,17 +36,30 @@ type Client struct {
 	Accounts *AccountsService
 }
 
-// New creates a new YellowCard API client.
-func New(apiKey, secretKey string, opts ...Option) *Client {
+// New creates a new YellowCard API client. It returns an error, and no client,
+// when the base URL is not https (http is allowed only for localhost,
+// 127.0.0.1 and ::1), has no host, carries userinfo, has a path other than a
+// single trailing slash, or has a query or fragment (CD-5). It also rejects a
+// nil client passed to WithHTTPClient. Errors never echo the credentials or
+// the base URL.
+func New(apiKey, secretKey string, opts ...Option) (*Client, error) {
 	cfg := defaultConfig()
 	for _, o := range opts {
 		o(cfg)
 	}
+	baseURL, err := validateBaseURL(cfg.baseURL)
+	if err != nil {
+		return nil, err
+	}
+	if cfg.httpClient == nil {
+		return nil, errors.New("yellowcard: HTTP client must not be nil")
+	}
+	cfg.baseURL = baseURL
 	hc := newHTTPClient(apiKey, secretKey, cfg)
 	c := &Client{http: hc}
 	c.Payments = &PaymentsService{client: hc}
 	c.Rates = &RatesService{client: hc}
 	c.Networks = &NetworksService{client: hc}
 	c.Accounts = &AccountsService{client: hc}
-	return c
+	return c, nil
 }
