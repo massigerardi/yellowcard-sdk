@@ -682,16 +682,18 @@ func (c *httpClient) do(ctx context.Context, method, path string, body, out any)
 | A8 | Receives use the same `PaymentInvalidState`/`PaymentExpired` codes | Q4 | `IsInvalidState` false on receives. Verified in RCV-05 |
 | A9 | `EventType` constants belong in WHK-03, not FND-06 | Pattern 5 | Duplicate constants across two jobs |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Who owns `ValidationError` before Phase 3?**
+All six were answered by the user on 2026-11-28 and recorded as D-15..D-19 in 01-CONTEXT.md.
+
+1. **Who owns `ValidationError` before Phase 3?** RESOLVED by D-15: FND-04 writes it fresh.
    - Known: AGENTS mandates `*ValidationError`. REF-05 (Phase 2) validates locally. Phase 2 depends only on Phase 1. D-07 keeps the WIP version out of Phase 1, and main's `errors.go` has no `ValidationError` [VERIFIED: errors.go read this session].
    - Recommendation: FND-04 (owner of `errors.go`) writes `ValidationError{Field, Message}` fresh. It is 10 lines, the same shape the WIP verdict says to "keep". The AUD-01 verdict then reads "keep, superseded by FND-04". Needs planner/user confirmation, since it slightly widens FND-04.
-2. **Reject base URLs with a path?** (A4) Recommendation: yes, one check in `validateBaseURL`, recorded as CD-5.
-3. **Verify the query-string rule in the FND-10 human run?** Recommendation: add a read-only `GET /business/channels?country=NG` subtest via `Client.Do` to the same sandbox command. It settles the STATE.md blocker in Phase 1 instead of Phase 2, at the cost of one extra test.
-4. **CHANGELOG in Phase 1.** Recommendation: only FND-10 creates `CHANGELOG.md`, with one consolidated entry (Pitfall 2). Alternative: every job adds a line and accepts trivial merge conflicts.
-5. **`IsValidation` overlap with 400 `PaymentExpired`/`PaymentInvalidState`.** Recommendation: keep D-10 literally and document the check order. Only change it with user approval.
-6. **Should `IsValidation` also match a local `*ValidationError`?** D-10 is status-only, so it returns false for local errors. A developer may expect true. Recommendation: keep status-only and point to `errors.As(err, &*ValidationError)` in godoc. Confirm with the user.
+2. **Reject base URLs with a path?** (A4) RESOLVED by D-16: yes, recorded as CD-5. Recommendation: yes, one check in `validateBaseURL`, recorded as CD-5.
+3. **Verify the query-string rule in the FND-10 human run?** RESOLVED by D-17: add the `GET /business/channels?country=NG` subtest. Recommendation: add a read-only `GET /business/channels?country=NG` subtest via `Client.Do` to the same sandbox command. It settles the STATE.md blocker in Phase 1 instead of Phase 2, at the cost of one extra test.
+4. **CHANGELOG in Phase 1.** RESOLVED by D-19: only FND-10 writes it. Recommendation: only FND-10 creates `CHANGELOG.md`, with one consolidated entry (Pitfall 2). Alternative: every job adds a line and accepts trivial merge conflicts.
+5. **`IsValidation` overlap with 400 `PaymentExpired`/`PaymentInvalidState`.** RESOLVED by D-18: keep D-10, document the check order. Recommendation: keep D-10 literally and document the check order. Only change it with user approval.
+6. **Should `IsValidation` also match a local `*ValidationError`?** RESOLVED by D-18: no, godoc points to `errors.As`. D-10 is status-only, so it returns false for local errors. A developer may expect true. Recommendation: keep status-only and point to `errors.As(err, &*ValidationError)` in godoc. Confirm with the user.
 
 ## Environment Availability
 
