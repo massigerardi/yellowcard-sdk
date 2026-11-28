@@ -43,6 +43,13 @@ No service endpoints (Reference Data, Payments, Sends, Receives, ...) are built 
 - **D-13:** The FND-10 gate is run by the user at a `checkpoint:human-verify`: the user runs `YC_SANDBOX=1 go test -count=1 -run Sandbox ./...` locally and reports the result. Credentials never enter an agent's context, and agents never read `.env.test`. All other work is verifiable offline.
 - **D-14:** Phase 1 runs through `/factory from-gsd 1`, one job per requirement. The planner writes **one plan per requirement** (13 plans: AUD-01, AUD-02, FND-01..FND-11), each mapping 1:1 to a factory job, with cross-requirement dependencies declared (for example FND-08's reference signer after FND-02, FND-10 after FND-02/03/04/09). The factory spec-writer reuses these plans.
 
+### Post-research decisions (2026-11-28, from RESEARCH.md open questions)
+- **D-15:** FND-04 (owner of `errors.go`) writes `ValidationError{Field, Message}` fresh, so Phase 2 (REF-05) can use it before Phase 3 brings in the WIP version. The AUD-01 verdict for the WIP `ValidationError` reads "keep, superseded by FND-04".
+- **D-16:** `New` rejects a base URL that has a non-empty path (other than a single trailing `/`, which is stripped). Recorded in `docs/CONTRACT-DECISIONS.md` as CD-5.
+- **D-17:** The FND-10 human sandbox run also includes a read-only `GET /business/channels?country=NG` subtest through `Client.Do`, run by the same `YC_SANDBOX=1 go test -count=1 -run Sandbox ./...` command, to confirm that the query string is not signed.
+- **D-18:** `IsValidation` stays status-only per D-10 (400 or 422). Its godoc documents that it is also true for the 400 codes `PaymentExpired` and `PaymentInvalidState` (so callers check `IsExpired`/`IsInvalidState` first), and points to `errors.As` with `*ValidationError` for local validation errors.
+- **D-19:** Only FND-10 creates `CHANGELOG.md`, with one consolidated Phase 1 entry, to avoid merge conflicts between factory jobs.
+
 ### Claude's Discretion
 - The `Client.Do` signature details within FND-10 (`body` as `any` marshalled once, `out` decoded when non-nil), the exact `User-Agent` format, and the error returned when a redirect is refused. Pick the simplest form that satisfies FND-03/FND-10 and record anything non-obvious in `docs/CONTRACT-DECISIONS.md`.
 - Which plan carries the `AGENTS.md` code-style section (D-06).
