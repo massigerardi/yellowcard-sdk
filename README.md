@@ -114,18 +114,56 @@ for _, a := range accounts {
 
 ## Error handling
 
-API errors are returned as `*yellowcard.APIError`, which carries the HTTP status code plus the API error code and message.
+Every non-2xx response is returned as `*yellowcard.APIError` with these fields:
+
+| Field | Meaning |
+|-------|---------|
+| `StatusCode` | HTTP status, always taken from the response, never from the body |
+| `Code` | API error code from the body (empty if the body is not JSON) |
+| `Message` | API error message from the body |
+| `RawBody` | Response body as received |
+| `Method` | HTTP method of the request |
+| `Path` | Escaped request path, without the query string |
+
+`Error()` prints the method, path, status, code and message. It never prints `RawBody`.
+
+Check errors with the predicates. They also work on wrapped errors (`fmt.Errorf("...: %w", err)`, `errors.Join`):
+
+| Predicate | Matches |
+|-----------|---------|
+| `IsUnauthorized` | HTTP 401 |
+| `IsForbidden` | HTTP 403 |
+| `IsNotFound` | HTTP 404 |
+| `IsValidation` | HTTP 400 or 422 |
+| `IsInvalidState` | code `PaymentInvalidState` |
+| `IsExpired` | code `PaymentExpired` |
+
+`PaymentExpired` and `PaymentInvalidState` are 400 responses, so `IsValidation` is also true for them. Check `IsExpired` and `IsInvalidState` before `IsValidation`.
 
 ```go
 payment, err := client.Payments.Get(ctx, "unknown-id")
-if err != nil {
-    if yellowcard.IsNotFound(err) {
-        // 404 — payment does not exist
-    }
-    if yellowcard.IsUnauthorized(err) {
-        // 401 — check your API key and secret
-    }
+switch {
+case err == nil:
+    fmt.Println(payment.Status)
+case yellowcard.IsExpired(err), yellowcard.IsInvalidState(err):
+    // the payment can no longer be changed
+case yellowcard.IsValidation(err):
+    // 400 or 422: fix the request
+case yellowcard.IsNotFound(err):
+    // 404: payment does not exist
+case yellowcard.IsUnauthorized(err), yellowcard.IsForbidden(err):
+    // 401 or 403: check your API key, secret and permissions
+default:
     log.Fatal(err)
+}
+```
+
+Client-side validation failures are returned as `*yellowcard.ValidationError` before any request is sent. Match them with `errors.As`, not `IsValidation`:
+
+```go
+var validationErr *yellowcard.ValidationError
+if errors.As(err, &validationErr) {
+    fmt.Println(validationErr.Field, validationErr.Message)
 }
 ```
 
