@@ -18,6 +18,7 @@ All notable changes to this project are documented in this file. The format is b
 - `RampType`, `ChannelStatus` and `SettlementType` open-set enums for payment channels.
 - `ReferenceData.ListCryptoChannels` lists crypto channels (`GET /business/channels/crypto`) as `CryptoChannel` values, with `Networks` keyed by network name and buy/sell limits per local currency as `Amount`.
 - `ReferenceData.GetCountryConfig` gets the per-country payment config (`GET /business/country/config`) as a `CountryConfig` with `Amount` limits and the `CountryConfigStatus` enum; both `country` and `currency` in `CountryConfigGetParams` are required and checked locally with `*ValidationError`.
+- `examples/referencedata`, a runnable sandbox example of every Reference Data method that loads credentials from `.env.test`.
 
 ### Changed
 
