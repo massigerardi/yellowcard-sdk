@@ -56,7 +56,7 @@ networks, err := client.Networks.List(ctx, "GH")
 // Payment channels
 channels, err := client.Networks.Channels(ctx, "GH")
 for _, ch := range channels {
-    fmt.Printf("%s — %s (%s)\n", ch.Name, ch.Type, ch.Currency)
+    fmt.Printf("%s — %s (%s, %s)\n", ch.ID, ch.ChannelType, ch.Currency, ch.Status)
 }
 ```
 
