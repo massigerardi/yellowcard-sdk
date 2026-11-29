@@ -122,8 +122,9 @@ after the body has been fully read.
    stored in `testdata/`.
 5. Every endpoint requirement has an opt-in sandbox test, gated by
    `YC_SANDBOX=1` (mutating tests also need `YC_SANDBOX_WRITE=1`), that skips
-   with a clear message otherwise. Use `uniqueSequenceID(t)` and the `sandbox`
-   package magic values.
+   with a clear message otherwise. Use `uniqueSequenceID(t)`, and take bank
+   and momo account numbers, crypto addresses and name markers from
+   `github.com/ambulando/yellowcard-sdk/sandbox` rather than hard-coding them.
 6. Mutation check: flipping one JSON tag or path segment must make a test fail.
 7. Credentials and PII must not appear in `%v`, `%+v`, `%#v` or `slog` output.
    Test each formatter for types that carry them.

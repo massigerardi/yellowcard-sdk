@@ -244,6 +244,20 @@ go run ./examples/referencedata
 
 Variables already exported in the shell win over `.env.test`.
 
+### Sandbox test values
+
+The `sandbox` package exports YellowCard's documented sandbox simulation values:
+bank and momo account numbers, crypto addresses and name markers that make a
+sandbox transaction succeed or fail. They are sandbox-only: never use them in
+production, on mainnet or with real funds. See
+[Sandbox Testing](https://docs.yellowcard.engineering/docs/sandbox-testing-api).
+
+```go
+import "github.com/ambulando/yellowcard-sdk/sandbox"
+
+accountNumber := sandbox.SuccessMomoNumber("234") // "+2341111111111", completes in the sandbox
+```
+
 ## License
 
 See [LICENSE](LICENSE.md).
