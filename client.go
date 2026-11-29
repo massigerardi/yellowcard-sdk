@@ -83,9 +83,7 @@ func (c *httpClient) do(ctx context.Context, method, path string, body, out any)
 	}
 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		apiErr := &APIError{StatusCode: resp.StatusCode}
-		_ = json.Unmarshal(respBody, apiErr)
-		return apiErr
+		return newAPIError(method, req.URL.EscapedPath(), resp.StatusCode, respBody)
 	}
 
 	if out != nil && len(respBody) > 0 {
