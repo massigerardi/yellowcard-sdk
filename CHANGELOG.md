@@ -27,6 +27,7 @@ All notable changes to this project are documented in this file. The format is b
 - `Client.Rates`/`RatesService.List` replaced by `Client.ReferenceData.ListRates` (breaking). `Rate.Buy`/`Sell` are `Amount`, `Rate.UpdatedAt` is `Timestamp` (Unix ms), `RateId` is renamed `RateID`, and `currency` is no longer required.
 - `Client.Networks.Channels` replaced by `Client.ReferenceData.ListChannels` (breaking).
 - `Channel` now decodes every documented field of `GET /business/channels` (vendor, ramp type, channel type, fees and limits as `Amount`, settlement, statuses, Unix-ms timestamps); `Name` and `Type` were removed (breaking).
+- `Client.Networks`/`NetworksService.List` replaced by `Client.ReferenceData.ListNetworks` and `NetworkListParams` (optional `country` and `channelId`); it decodes the `networks` envelope, and `Network` now carries every documented field with `Timestamp` times, `ID`/`ChannelIDs` naming and the new `NetworkStatus` and `AccountNumberType` enums (breaking).
 
 ### Fixed
 
