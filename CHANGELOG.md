@@ -14,6 +14,8 @@ All notable changes to this project are documented in this file. The format is b
 - Credential redaction in `fmt` and `slog` output of `Client`.
 - `docs/GAP-REPORT.md` and `docs/CONTRACT-DECISIONS.md`.
 - `ReferenceData` service with `ListRates` and `RateListParams` (optional `currency` and `locale`).
+- `ReferenceData.ListChannels` and `ChannelListParams` (optional `country`).
+- `RampType`, `ChannelStatus` and `SettlementType` open-set enums for payment channels.
 - `ReferenceData.ListCryptoChannels` lists crypto channels (`GET /business/channels/crypto`) as `CryptoChannel` values, with `Networks` keyed by network name and buy/sell limits per local currency as `Amount`.
 
 ### Changed
@@ -23,6 +25,8 @@ All notable changes to this project are documented in this file. The format is b
 - Requests send a `User-Agent`, never follow redirects, cap response bodies at 10 MiB and time out after 30s by default.
 - `IsNotFound` and the other predicates now match wrapped errors.
 - `Client.Rates`/`RatesService.List` replaced by `Client.ReferenceData.ListRates` (breaking). `Rate.Buy`/`Sell` are `Amount`, `Rate.UpdatedAt` is `Timestamp` (Unix ms), `RateId` is renamed `RateID`, and `currency` is no longer required.
+- `Client.Networks.Channels` replaced by `Client.ReferenceData.ListChannels` (breaking).
+- `Channel` now decodes every documented field of `GET /business/channels` (vendor, ramp type, channel type, fees and limits as `Amount`, settlement, statuses, Unix-ms timestamps); `Name` and `Type` were removed (breaking).
 
 ### Fixed
 

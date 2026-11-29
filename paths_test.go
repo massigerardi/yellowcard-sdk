@@ -75,18 +75,18 @@ func TestServicePaths_ReferenceData(t *testing.T) {
 			wantURI:    "/business/networks?country=G%26H%3D",
 		},
 		{
-			name: "Networks.Channels country",
+			name: "ReferenceData.ListChannels country",
 			call: func(ctx context.Context, client *httpClient) error {
-				_, err := (&NetworksService{client: client}).Channels(ctx, "NG")
+				_, err := (&ReferenceDataService{client: client}).ListChannels(ctx, ChannelListParams{Country: "NG"})
 				return err
 			},
 			wantMethod: http.MethodGet,
 			wantURI:    "/business/channels?country=NG",
 		},
 		{
-			name: "Networks.Channels no country",
+			name: "ReferenceData.ListChannels no country",
 			call: func(ctx context.Context, client *httpClient) error {
-				_, err := (&NetworksService{client: client}).Channels(ctx, "")
+				_, err := (&ReferenceDataService{client: client}).ListChannels(ctx, ChannelListParams{})
 				return err
 			},
 			wantMethod: http.MethodGet,
