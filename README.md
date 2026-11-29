@@ -75,6 +75,18 @@ for _, ch := range channels {
 }
 ```
 
+### Country config
+
+Both `Country` and `Currency` are required, an empty value fails locally with a `*ValidationError` before any request is sent, and a `ReceiveMax`/`SendMax` of 0 means unlimited.
+
+```go
+config, err := client.ReferenceData.GetCountryConfig(ctx, yellowcard.CountryConfigGetParams{Country: "NG", Currency: "NGN"})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Printf("send %s: %s to %s\n", config.Send, config.SendMin, config.SendMax)
+```
+
 ### Payments
 
 ```go
