@@ -17,7 +17,7 @@ func TestFakeServer_ServesFixtureToSignedClient(t *testing.T) {
 		"GET /business/account": {status: http.StatusOK, fixture: "spec/get-account.json"},
 	})
 
-	accounts, err := client.Accounts.List(context.Background())
+	accounts, err := client.ReferenceData.ListAccountBalances(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
