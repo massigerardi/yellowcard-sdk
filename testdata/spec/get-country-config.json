@@ -1,0 +1,1 @@
+{"country":"NG","currency":"NGN","receive":"active","send":"active","receiveMin":1000,"receiveMax":500000,"sendMin":2000,"sendMax":1000000,"channelTypes":["bank","momo"]}
