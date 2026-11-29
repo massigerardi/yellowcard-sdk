@@ -1,6 +1,8 @@
 package yellowcard
 
 import (
+	"context"
+	"errors"
 	"net/http"
 	"testing"
 	"time"
@@ -8,31 +10,24 @@ import (
 	"github.com/shopspring/decimal"
 )
 
-// channelsSpecRoutes serves the get-channels spec fixture.
-var channelsSpecRoutes = map[string]fakeRoute{
-	"GET /business/channels": {status: http.StatusOK, fixture: "spec/get-channels.json"},
-}
+func TestReferenceDataService_ListChannels(t *testing.T) {
+	client, server := newFakeServer(t, map[string]fakeRoute{
+		"GET /business/channels": {status: http.StatusOK, fixture: "spec/get-channels.json"},
+	})
 
-// requireSingleChannelsRequest fails unless the fake server recorded exactly
-// one GET with the expected RequestURI.
-func requireSingleChannelsRequest(t *testing.T, server *fakeServer, expectedURI string) {
-	t.Helper()
+	channels, err := client.ReferenceData.ListChannels(context.Background(), ChannelListParams{})
+	if err != nil {
+		t.Fatal(err)
+	}
+
 	requests := server.recorded()
 	if len(requests) != 1 {
 		t.Fatalf("recorded %d requests, want 1", len(requests))
 	}
-	if requests[0].Method != http.MethodGet || requests[0].RequestURI != expectedURI {
-		t.Errorf("request = %s %s, want GET %s", requests[0].Method, requests[0].RequestURI, expectedURI)
+	if requests[0].Method != http.MethodGet || requests[0].RequestURI != "/business/channels" {
+		t.Errorf("request = %s %s, want GET /business/channels", requests[0].Method, requests[0].RequestURI)
 	}
-}
 
-func TestNetworksService_Channels_DecodesSpecFixture(t *testing.T) {
-	client, server := newFakeServer(t, channelsSpecRoutes)
-	channels, err := client.Networks.Channels(t.Context(), "")
-	if err != nil {
-		t.Fatalf("Channels: %v", err)
-	}
-	requireSingleChannelsRequest(t, server, "/business/channels")
 	if len(channels) != 1 {
 		t.Fatalf("len(channels) = %d, want 1", len(channels))
 	}
@@ -115,30 +110,71 @@ func TestNetworksService_Channels_DecodesSpecFixture(t *testing.T) {
 	}
 }
 
-func TestNetworksService_Channels_CountryQuery(t *testing.T) {
-	client, server := newFakeServer(t, channelsSpecRoutes)
-	if _, err := client.Networks.Channels(t.Context(), "NG"); err != nil {
-		t.Fatalf("Channels: %v", err)
+func TestReferenceDataService_ListChannels_OptionalFilters(t *testing.T) {
+	tests := []struct {
+		name    string
+		params  ChannelListParams
+		wantURI string
+	}{
+		{name: "no filters", params: ChannelListParams{}, wantURI: "/business/channels"},
+		{name: "country", params: ChannelListParams{Country: "NG"}, wantURI: "/business/channels?country=NG"},
+		{name: "country needing escape", params: ChannelListParams{Country: "N&G="}, wantURI: "/business/channels?country=N%26G%3D"},
 	}
-	requireSingleChannelsRequest(t, server, "/business/channels?country=NG")
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			client, server := newFakeServer(t, map[string]fakeRoute{
+				"GET /business/channels": {status: http.StatusOK, fixture: "spec/get-channels.json"},
+			})
+			if _, err := client.ReferenceData.ListChannels(context.Background(), tt.params); err != nil {
+				t.Fatal(err)
+			}
+			requests := server.recorded()
+			if len(requests) != 1 {
+				t.Fatalf("recorded %d requests, want 1", len(requests))
+			}
+			if requests[0].Method != http.MethodGet || requests[0].RequestURI != tt.wantURI {
+				t.Errorf("request = %s %s, want GET %s", requests[0].Method, requests[0].RequestURI, tt.wantURI)
+			}
+		})
+	}
 }
 
-// TestSandboxNetworksService_Channels lists channels against the sandbox with
-// and without the country query (REF-02). It is read-only.
-func TestSandboxNetworksService_Channels(t *testing.T) {
+func TestReferenceDataService_ListChannels_APIError(t *testing.T) {
+	client, _ := newFakeServer(t, map[string]fakeRoute{
+		"GET /business/channels": {status: http.StatusUnauthorized},
+	})
+
+	channels, err := client.ReferenceData.ListChannels(context.Background(), ChannelListParams{})
+	if !IsUnauthorized(err) {
+		t.Errorf("IsUnauthorized(%v) = false, want true", err)
+	}
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) {
+		t.Errorf("errors.As(%v, *APIError) = false, want true", err)
+	}
+	if channels != nil {
+		t.Errorf("channels = %v, want nil", channels)
+	}
+}
+
+// TestSandboxListChannels lists channels against the sandbox without a filter
+// and with a country query (CD-1), and checks that every NG channel has an ID,
+// a channel type and country NG (REF-02). It is read-only.
+func TestSandboxListChannels(t *testing.T) {
 	client := sandboxClient(t)
-	t.Run("NoCountry", func(t *testing.T) {
-		if _, err := client.Networks.Channels(t.Context(), ""); err != nil {
-			t.Fatalf("Channels(\"\"): %v", err)
+	t.Run("NoFilter", func(t *testing.T) {
+		if _, err := client.ReferenceData.ListChannels(t.Context(), ChannelListParams{}); err != nil {
+			t.Fatalf("ListChannels(%+v): %v", ChannelListParams{}, err)
 		}
 	})
 	t.Run("CountryNG", func(t *testing.T) {
-		channels, err := client.Networks.Channels(t.Context(), "NG")
+		params := ChannelListParams{Country: "NG"}
+		channels, err := client.ReferenceData.ListChannels(t.Context(), params)
 		if err != nil {
-			t.Fatalf("Channels(\"NG\"): %v", err)
+			t.Fatalf("ListChannels(%+v): %v", params, err)
 		}
 		if len(channels) == 0 {
-			t.Fatal("Channels(\"NG\") returned no channels")
+			t.Fatalf("ListChannels(%+v) returned 0 channels, want at least 1", params)
 		}
 		for _, channel := range channels {
 			if channel.ID == "" || channel.ChannelType == "" || channel.Country != "NG" {

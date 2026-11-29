@@ -62,7 +62,7 @@ func TestNetworksService_Error(t *testing.T) {
 	defer srv.Close()
 
 	svc := &NetworksService{client: newTestHTTPClient(srv)}
-	_, err := svc.Channels(context.Background(), "")
+	_, err := svc.List(context.Background(), "")
 	if !IsUnauthorized(err) {
 		t.Errorf("expected IsUnauthorized, got: %v", err)
 	}

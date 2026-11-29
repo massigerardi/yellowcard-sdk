@@ -68,18 +68,29 @@ type Channel struct {
 	CommercialStatus        ChannelStatus  `json:"commercialStatus"`
 }
 
-// Channels returns the payment channels from GET /business/channels. country
-// is an optional ISO-3166 alpha-2 code; when it is empty no query is sent.
-// Channel uptime varies, so filter out channels whose Status is
-// ChannelStatusInactive before offering them.
-func (s *NetworksService) Channels(ctx context.Context, country string) ([]Channel, error) {
-	q := url.Values{}
-	if country != "" {
-		q.Set("country", country)
+// ChannelListParams filters ListChannels. Country is an optional ISO-3166
+// alpha-2 code such as NG; when it is empty no query is sent.
+type ChannelListParams struct {
+	Country string
+}
+
+// values returns the non-empty filters as query parameters.
+func (p ChannelListParams) values() url.Values {
+	query := url.Values{}
+	if p.Country != "" {
+		query.Set("country", p.Country)
 	}
+	return query
+}
+
+// ListChannels returns the payment channels from GET /business/channels,
+// optionally filtered by country. Channel uptime varies, so filter out
+// channels whose Status is ChannelStatusInactive before offering them.
+// https://sandbox.api.yellowcard.io/business/channels
+func (s *ReferenceDataService) ListChannels(ctx context.Context, params ChannelListParams) ([]Channel, error) {
 	path := pathChannels
-	if len(q) > 0 {
-		path += "?" + q.Encode()
+	if query := params.values().Encode(); query != "" {
+		path += "?" + query
 	}
 	var resp struct {
 		Channels []Channel `json:"channels"`

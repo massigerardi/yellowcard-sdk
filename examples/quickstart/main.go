@@ -30,7 +30,7 @@ func main() {
 	}
 
 	// List payment channels for Ghana
-	channels, err := client.Networks.Channels(ctx, "GH")
+	channels, err := client.ReferenceData.ListChannels(ctx, yellowcard.ChannelListParams{Country: "GH"})
 	if err != nil {
 		log.Fatal(err)
 	}
