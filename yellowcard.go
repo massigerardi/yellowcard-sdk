@@ -35,7 +35,6 @@ type Client struct {
 	http          *httpClient
 	Payments      *PaymentsService
 	ReferenceData *ReferenceDataService
-	Networks      *NetworksService
 	Accounts      *AccountsService
 }
 
@@ -62,7 +61,6 @@ func New(apiKey, secretKey string, opts ...Option) (*Client, error) {
 	c := &Client{http: hc}
 	c.Payments = &PaymentsService{client: hc}
 	c.ReferenceData = &ReferenceDataService{client: hc}
-	c.Networks = &NetworksService{client: hc}
 	c.Accounts = &AccountsService{client: hc}
 	return c, nil
 }

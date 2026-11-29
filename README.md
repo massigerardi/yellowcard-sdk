@@ -62,9 +62,11 @@ for _, ch := range cryptoChannels {
 
 Discover supported networks and payment channels (mobile money, bank transfer, etc.), optionally filtered by ISO country code. The channel filter, `Country`, is optional; leave it empty to list every channel.
 
+The network filter `ChannelID` is also optional. Network uptime varies, so filter out networks whose `Status` is `NetworkStatusInactive`.
+
 ```go
 // Supported networks
-networks, err := client.Networks.List(ctx, "GH")
+networks, err := client.ReferenceData.ListNetworks(ctx, yellowcard.NetworkListParams{Country: "GH"})
 
 // Payment channels
 channels, err := client.ReferenceData.ListChannels(ctx, yellowcard.ChannelListParams{Country: "GH"})

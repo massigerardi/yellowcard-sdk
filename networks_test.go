@@ -3,67 +3,236 @@ package yellowcard
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
-	"net/http/httptest"
+	"reflect"
 	"testing"
+	"time"
 )
 
-func TestNetworksService_List(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/business/networks" {
-			t.Errorf("path = %s, want /business/networks", r.URL.Path)
+func TestReferenceDataService_ListNetworks(t *testing.T) {
+	client, server := newFakeServer(t, map[string]fakeRoute{
+		"GET /business/networks": {status: http.StatusOK, fixture: "spec/get-networks.json"},
+	})
+
+	networks, err := client.ReferenceData.ListNetworks(context.Background(), NetworkListParams{})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	requests := server.recorded()
+	if len(requests) != 1 {
+		t.Fatalf("recorded %d requests, want 1", len(requests))
+	}
+	if requests[0].Method != http.MethodGet || requests[0].RequestURI != "/business/networks" {
+		t.Errorf("request = %s %s, want GET /business/networks", requests[0].Method, requests[0].RequestURI)
+	}
+
+	if len(networks) != 1 {
+		t.Fatalf("len(networks) = %d, want 1", len(networks))
+	}
+	network := networks[0]
+
+	stringFields := []struct {
+		name     string
+		actual   string
+		expected string
+	}{
+		{"ID", network.ID, "018f2c9a-3b7e-7c21-a9d4-2f6b1e8c0a55"},
+		{"Name", network.Name, "First Bank of Nigeria"},
+		{"Country", network.Country, "NG"},
+		{"Code.Value", network.Code.Value, "FIRSTBANK"},
+		{"BankID", network.BankID, "011"},
+		{"SeerbitID", network.SeerbitID, "58"},
+	}
+	for _, field := range stringFields {
+		if field.actual != field.expected {
+			t.Errorf("%s = %q, want %q", field.name, field.actual, field.expected)
 		}
-		if r.URL.RawQuery != "" {
-			t.Errorf("unexpected query: %s", r.URL.RawQuery)
-		}
-		json.NewEncoder(w).Encode([]Network{
-			{Id: "net-1", Code: "MTN_GH", Country: "GH", Name: "MTN Ghana"},
+	}
+
+	if !reflect.DeepEqual(network.ChannelIDs, []string{"05ec29bc-a6c0-4045-8ef1-8701fa991d12"}) {
+		t.Errorf("ChannelIDs = %q, want [05ec29bc-a6c0-4045-8ef1-8701fa991d12]", network.ChannelIDs)
+	}
+	if network.AccountNumberType != AccountNumberTypeBank {
+		t.Errorf("AccountNumberType = %q, want %q", network.AccountNumberType, AccountNumberTypeBank)
+	}
+	if network.Status != NetworkStatusActive {
+		t.Errorf("Status = %q, want %q", network.Status, NetworkStatusActive)
+	}
+	if network.ChannelType != ChannelTypeBank {
+		t.Errorf("ChannelType = %q, want %q", network.ChannelType, ChannelTypeBank)
+	}
+
+	expectedTime := time.UnixMilli(1707818937000)
+	if !network.CreatedAt.Equal(expectedTime) {
+		t.Errorf("CreatedAt = %v, want %v", network.CreatedAt, expectedTime)
+	}
+	if !network.UpdatedAt.Equal(expectedTime) {
+		t.Errorf("UpdatedAt = %v, want %v", network.UpdatedAt, expectedTime)
+	}
+}
+
+func TestReferenceDataService_ListNetworks_OptionalFilters(t *testing.T) {
+	const channelID = "05ec29bc-a6c0-4045-8ef1-8701fa991d12"
+	tests := []struct {
+		name    string
+		params  NetworkListParams
+		wantURI string
+	}{
+		{name: "no filters", params: NetworkListParams{}, wantURI: "/business/networks"},
+		{name: "country", params: NetworkListParams{Country: "NG"}, wantURI: "/business/networks?country=NG"},
+		{name: "channel ID", params: NetworkListParams{ChannelID: channelID}, wantURI: "/business/networks?channelId=" + channelID},
+		{name: "both filters", params: NetworkListParams{Country: "NG", ChannelID: channelID}, wantURI: "/business/networks?channelId=" + channelID + "&country=NG"},
+		{name: "country needing escape", params: NetworkListParams{Country: "N&G="}, wantURI: "/business/networks?country=N%26G%3D"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			client, server := newFakeServer(t, map[string]fakeRoute{
+				"GET /business/networks": {status: http.StatusOK, fixture: "spec/get-networks.json"},
+			})
+			if _, err := client.ReferenceData.ListNetworks(context.Background(), tt.params); err != nil {
+				t.Fatal(err)
+			}
+			requests := server.recorded()
+			if len(requests) != 1 {
+				t.Fatalf("recorded %d requests, want 1", len(requests))
+			}
+			if requests[0].Method != http.MethodGet || requests[0].RequestURI != tt.wantURI {
+				t.Errorf("request = %s %s, want GET %s", requests[0].Method, requests[0].RequestURI, tt.wantURI)
+			}
 		})
-	}))
-	defer srv.Close()
-
-	svc := &NetworksService{client: newTestHTTPClient(srv)}
-	nets, err := svc.List(context.Background(), "")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(nets) != 1 {
-		t.Fatalf("len = %d, want 1", len(nets))
-	}
-	if nets[0].Id != "net-1" {
-		t.Errorf("Id = %q, want \"net-1\"", nets[0].Id)
-	}
-	if nets[0].Code != "MTN_GH" {
-		t.Errorf("Code = %q, want \"MTN_GH\"", nets[0].Code)
 	}
 }
 
-func TestNetworksService_List_WithCountry(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Query().Get("country") != "GH" {
-			t.Errorf("country = %q, want \"GH\"", r.URL.Query().Get("country"))
-		}
-		json.NewEncoder(w).Encode([]Network{{Id: "net-1", Country: "GH"}})
-	}))
-	defer srv.Close()
-
-	svc := &NetworksService{client: newTestHTTPClient(srv)}
-	_, err := svc.List(context.Background(), "GH")
-	if err != nil {
+func TestNetwork_DecodesFieldsMissingFromSpecExample(t *testing.T) {
+	const body = `{"tempDisabledFor":["withdraw"],"featureFlagEnabled":["flagA","flagB"],` +
+		`"countryAccountNumberType":"NG_bank","accountNumberType":"phone","status":"inactive","channelType":"momo"}`
+	var network Network
+	if err := json.Unmarshal([]byte(body), &network); err != nil {
 		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(network.TempDisabledFor, []string{"withdraw"}) {
+		t.Errorf("TempDisabledFor = %q, want [withdraw]", network.TempDisabledFor)
+	}
+	if !reflect.DeepEqual(network.FeatureFlagEnabled, []string{"flagA", "flagB"}) {
+		t.Errorf("FeatureFlagEnabled = %q, want [flagA flagB]", network.FeatureFlagEnabled)
+	}
+	if network.CountryAccountNumberType != "NG_bank" {
+		t.Errorf("CountryAccountNumberType = %q, want %q", network.CountryAccountNumberType, "NG_bank")
+	}
+	if network.AccountNumberType != AccountNumberTypePhone {
+		t.Errorf("AccountNumberType = %q, want %q", network.AccountNumberType, AccountNumberTypePhone)
+	}
+	if network.Status != NetworkStatusInactive {
+		t.Errorf("Status = %q, want %q", network.Status, NetworkStatusInactive)
+	}
+	if network.ChannelType != ChannelTypeMomo {
+		t.Errorf("ChannelType = %q, want %q", network.ChannelType, ChannelTypeMomo)
+	}
+
+	var unknownStatusNetwork Network
+	if err := json.Unmarshal([]byte(`{"status":"paused"}`), &unknownStatusNetwork); err != nil {
+		t.Fatalf("unknown status: %v", err)
+	}
+	if unknownStatusNetwork.Status != NetworkStatus("paused") {
+		t.Errorf("Status = %q, want %q", unknownStatusNetwork.Status, "paused")
 	}
 }
 
-func TestNetworksService_Error(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusUnauthorized)
-		json.NewEncoder(w).Encode(map[string]string{"code": "UNAUTHORIZED", "message": "invalid key"})
-	}))
-	defer srv.Close()
+func TestNetwork_DecodesCodeString(t *testing.T) {
+	var network Network
+	if err := json.Unmarshal([]byte(`{"code":"FIRSTBANK"}`), &network); err != nil {
+		t.Fatal(err)
+	}
+	if network.Code.Value != "FIRSTBANK" {
+		t.Errorf("Code.Value = %q, want %q", network.Code.Value, "FIRSTBANK")
+	}
+	if network.Code.Branches != nil {
+		t.Errorf("Code.Branches = %v, want nil", network.Code.Branches)
+	}
+}
 
-	svc := &NetworksService{client: newTestHTTPClient(srv)}
-	_, err := svc.List(context.Background(), "")
+func TestNetwork_DecodesPerBranchCodes(t *testing.T) {
+	var network Network
+	if err := json.Unmarshal([]byte(`{"code":{"Changamwe":"52","Migori":"34"}}`), &network); err != nil {
+		t.Fatal(err)
+	}
+	expectedBranches := map[string]string{"Changamwe": "52", "Migori": "34"}
+	if !reflect.DeepEqual(network.Code.Branches, expectedBranches) {
+		t.Errorf("Code.Branches = %v, want %v", network.Code.Branches, expectedBranches)
+	}
+	if network.Code.Value != "" {
+		t.Errorf("Code.Value = %q, want empty", network.Code.Value)
+	}
+}
+
+func TestReferenceDataService_ListNetworks_APIError(t *testing.T) {
+	client, _ := newFakeServer(t, map[string]fakeRoute{
+		"GET /business/networks": {status: http.StatusUnauthorized},
+	})
+
+	networks, err := client.ReferenceData.ListNetworks(context.Background(), NetworkListParams{})
 	if !IsUnauthorized(err) {
-		t.Errorf("expected IsUnauthorized, got: %v", err)
+		t.Errorf("IsUnauthorized(%v) = false, want true", err)
 	}
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) {
+		t.Errorf("errors.As(%v, *APIError) = false, want true", err)
+	}
+	if networks != nil {
+		t.Errorf("networks = %v, want nil", networks)
+	}
+}
+
+// TestSandboxListNetworks lists networks against the sandbox without a filter,
+// with a country query and with a channelId query (CD-1), and checks that every
+// NG network has an ID and country NG (REF-04). It is read-only.
+func TestSandboxListNetworks(t *testing.T) {
+	client := sandboxClient(t)
+	t.Run("NoFilter", func(t *testing.T) {
+		if _, err := client.ReferenceData.ListNetworks(t.Context(), NetworkListParams{}); err != nil {
+			t.Fatalf("ListNetworks(%+v): %v", NetworkListParams{}, err)
+		}
+	})
+	var nigeriaNetworks []Network
+	t.Run("CountryNG", func(t *testing.T) {
+		params := NetworkListParams{Country: "NG"}
+		networks, err := client.ReferenceData.ListNetworks(t.Context(), params)
+		if err != nil {
+			t.Fatalf("ListNetworks(%+v): %v", params, err)
+		}
+		if len(networks) == 0 {
+			t.Fatalf("ListNetworks(%+v) returned 0 networks, want at least 1", params)
+		}
+		for _, network := range networks {
+			if network.ID == "" || network.Country != "NG" {
+				t.Errorf("network ID=%q Country=%q, want non-empty ID and Country NG", network.ID, network.Country)
+			}
+		}
+		nigeriaNetworks = networks
+	})
+	t.Run("ChannelID", func(t *testing.T) {
+		channelID := firstNetworkChannelID(nigeriaNetworks)
+		if channelID == "" {
+			t.Skip("no NG network lists a channel ID, so there is no channelId to filter by")
+		}
+		params := NetworkListParams{ChannelID: channelID}
+		networks, err := client.ReferenceData.ListNetworks(t.Context(), params)
+		if err != nil {
+			t.Fatalf("ListNetworks(%+v): %v", params, err)
+		}
+		t.Logf("ListNetworks(%+v) returned %d networks", params, len(networks))
+	})
+}
+
+// firstNetworkChannelID returns the first channel ID listed by any of the
+// networks, or "" when none lists one.
+func firstNetworkChannelID(networks []Network) string {
+	for _, network := range networks {
+		if len(network.ChannelIDs) > 0 {
+			return network.ChannelIDs[0]
+		}
+	}
+	return ""
 }
