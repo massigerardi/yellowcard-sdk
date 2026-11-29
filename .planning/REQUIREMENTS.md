@@ -38,7 +38,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Reference Data (Payments API docs section)
 
-- [ ] **REF-01**: Developer can list exchange rates with an optional currency and locale (`GET /business/rates`). Millisecond timestamps and decimal rates decode correctly.
+- [x] **REF-01**: Developer can list exchange rates with an optional currency and locale (`GET /business/rates`). Millisecond timestamps and decimal rates decode correctly.
 - [ ] **REF-02**: Developer can list payment channels with an optional country filter (`GET /business/channels`), getting every documented channel field and limit.
 - [ ] **REF-03**: Developer can list crypto channels (`GET /business/channels/crypto`), with the networks map keyed by network name.
 - [ ] **REF-04**: Developer can list networks with optional country and channelId filters (`GET /business/networks`), decoding the `{"networks": [...]}` envelope.
@@ -195,7 +195,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | FND-09 | Phase 1 | Complete |
 | FND-10 | Phase 1 | Complete |
 | FND-11 | Phase 1 | Complete |
-| REF-01 | Phase 2 | Pending |
+| REF-01 | Phase 2 | Complete |
 | REF-02 | Phase 2 | Pending |
 | REF-03 | Phase 2 | Pending |
 | REF-04 | Phase 2 | Pending |

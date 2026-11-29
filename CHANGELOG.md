@@ -13,6 +13,7 @@ All notable changes to this project are documented in this file. The format is b
 - `RawBody`, `Method` and `Path` fields on `APIError`.
 - Credential redaction in `fmt` and `slog` output of `Client`.
 - `docs/GAP-REPORT.md` and `docs/CONTRACT-DECISIONS.md`.
+- `ReferenceData` service with `ListRates` and `RateListParams` (optional `currency` and `locale`).
 - `RampType`, `ChannelStatus` and `SettlementType` open-set enums for payment channels.
 
 ### Changed
@@ -21,6 +22,7 @@ All notable changes to this project are documented in this file. The format is b
 - The module requires Go 1.26 and depends on `shopspring/decimal` v1.6.0.
 - Requests send a `User-Agent`, never follow redirects, cap response bodies at 10 MiB and time out after 30s by default.
 - `IsNotFound` and the other predicates now match wrapped errors.
+- `Client.Rates`/`RatesService.List` replaced by `Client.ReferenceData.ListRates` (breaking). `Rate.Buy`/`Sell` are `Amount`, `Rate.UpdatedAt` is `Timestamp` (Unix ms), `RateId` is renamed `RateID`, and `currency` is no longer required.
 - `Channel` now decodes every documented field of `GET /business/channels` (vendor, ramp type, channel type, fees and limits as `Amount`, settlement, statuses, Unix-ms timestamps); `Name` and `Type` were removed (breaking).
 
 ### Fixed

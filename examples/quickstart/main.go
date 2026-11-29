@@ -20,13 +20,13 @@ func main() {
 
 	ctx := context.Background()
 
-	// List exchange rates for USD
-	rates, err := client.Rates.List(ctx, "USD")
+	// List exchange rates for NGN
+	rates, err := client.ReferenceData.ListRates(ctx, yellowcard.RateListParams{Currency: "NGN"})
 	if err != nil {
 		log.Fatal(err)
 	}
 	for _, r := range rates {
-		fmt.Printf("%s: buy=%.4f sell=%.4f\n", r.Code, r.Buy, r.Sell)
+		fmt.Printf("%s: buy=%s sell=%s\n", r.Code, r.Buy, r.Sell)
 	}
 
 	// List payment channels for Ghana

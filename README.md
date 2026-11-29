@@ -34,14 +34,14 @@ if err != nil {
 
 ### Rates
 
-Look up exchange rates for a given currency.
+Look up exchange rates. Both filters, `Currency` and `Locale`, are optional; leave them empty to list every rate.
 
 ```go
 ctx := context.Background()
 
-rates, err := client.Rates.List(ctx, "USD")
+rates, err := client.ReferenceData.ListRates(ctx, yellowcard.RateListParams{Currency: "NGN"})
 for _, r := range rates {
-    fmt.Printf("%s: buy=%.4f sell=%.4f\n", r.Code, r.Buy, r.Sell)
+    fmt.Printf("%s: buy=%s sell=%s\n", r.Code, r.Buy, r.Sell)
 }
 ```
 

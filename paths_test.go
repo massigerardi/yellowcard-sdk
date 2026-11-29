@@ -39,9 +39,9 @@ func TestServicePaths_ReferenceData(t *testing.T) {
 		wantURI    string
 	}{
 		{
-			name: "Rates.List",
+			name: "ReferenceData.ListRates",
 			call: func(ctx context.Context, client *httpClient) error {
-				_, err := (&RatesService{client: client}).List(ctx, "USD")
+				_, err := (&ReferenceDataService{client: client}).ListRates(ctx, RateListParams{Currency: "USD"})
 				return err
 			},
 			wantMethod: http.MethodGet,
