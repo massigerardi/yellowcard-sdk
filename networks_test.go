@@ -241,7 +241,7 @@ func firstNetworkChannelID(networks []Network) string {
 
 func TestNetworkModel(t *testing.T) {
 	t.Run("Unmarshal network", func(t *testing.T) {
-		filepath := filepath.Join("mockdata", "network.json")
+		filepath := filepath.Join("testdata", "network.json")
 		var network Network
 		content, err := os.ReadFile(filepath)
 		if err != nil {
@@ -258,7 +258,7 @@ func TestNetworkModel(t *testing.T) {
 		}
 	})
 	t.Run("Unmarshal networks", func(t *testing.T) {
-		filepath := filepath.Join("mockdata", "networks.json")
+		filepath := filepath.Join("testdata", "networks.json")
 		var networks struct {
 			Networks []Network `json:"networks"`
 		}
