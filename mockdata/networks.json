@@ -1,0 +1,3584 @@
+{
+  "networks": [
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBan147",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:45:08.420Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T15:45:08.420Z",
+      "accountNumberType": "bank",
+      "id": "334d39de-4be5-47a9-877b-35cd2bd8087b",
+      "country": "PH",
+      "name": "BANGKO MABUHAY (A RURAL BANK), INC.",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "Wave",
+      "updatedAt": "2023-06-08T15:33:10.072Z",
+      "status": "active",
+      "channelIds": [
+        "33a82864-6460-43d7-9fc0-911f9bd8d50a",
+        "2452c27c-7c49-442c-b6f8-cde03f03f9ba",
+        "8b302864-6460-43d7-9fc0-911f9bd8a091",
+        "b990a165-c7d8-4d35-9084-bd2f813aaf70"
+      ],
+      "createdAt": "2022-12-19T00:50:34.599Z",
+      "accountNumberType": "phone",
+      "id": "8d18204e-b51f-4554-815d-71586d0dac13",
+      "country": "CI",
+      "name": "Wave",
+      "countryAccountNumberType": "CIPHONE",
+      "channelType": "momo"
+    },
+    {
+      "code": {
+        "Changamwe": "52",
+        "Migori": "34"
+      },
+      "status": "active",
+      "channelIds": [
+        "b7140c26-0c93-460b-85cf-bdb53af66ca0",
+        "de274d59-46b3-49a8-8836-3c0cc5b73a4f"
+      ],
+      "accountNumberType": "bank",
+      "id": "30f11b2e-0905-4c09-ba5f-d05aa4e4a11c",
+      "country": "KE",
+      "name": "NATIONAL BANK OF KENYA",
+      "countryAccountNumberType": "KEBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0019",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:28:17.336Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:28:17.336Z",
+      "accountNumberType": "bank",
+      "id": "c917d230-e902-4ce6-b659-b82935db3b12",
+      "country": "IN",
+      "name": "BANK OF BAHARAIN AND KUWAIT BSC",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "589000",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "b3c6151a-6076-47af-920f-5aff74bb906e",
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "41109c18-9604-4389-8472-44ff4378c6cb",
+      "country": "ZA",
+      "name": "Finbond Mutual Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "1066",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-02-17T12:47:50.004Z",
+      "status": "active",
+      "channelIds": [
+        "41ce671d-b8c6-40c1-ad09-de045bbc9c09",
+        "cf1bc084-d739-4c0f-a1e1-5814c8c8ba04"
+      ],
+      "createdAt": "2026-02-16T15:21:12.699Z",
+      "accountNumberType": "bank",
+      "id": "56f67e42-846f-42a4-b4f9-cdd04ddffa04",
+      "country": "CO",
+      "name": "Banco Cooperativo Coopcentral",
+      "countryAccountNumberType": "COBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "Ethiopia Cooperative Bank of Oromia",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-03-10T10:44:56.337Z",
+      "status": "active",
+      "channelIds": [
+        "3d0a66b2-200a-4117-987a-4f4d73a3535c"
+      ],
+      "createdAt": "2026-03-10T10:44:56.337Z",
+      "accountNumberType": "bank",
+      "id": "872b06f2-8532-4262-94d0-b6a13a897ebb",
+      "country": "ET",
+      "name": "Ethiopia Cooperative Bank of Oromia",
+      "countryAccountNumberType": "ETBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "450905",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "b3c6151a-6076-47af-920f-5aff74bb906e",
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "0d19d67e-5946-4289-bac1-ad147d7c84ad",
+      "country": "ZA",
+      "name": "Mercantile Bank Limited",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "LKAPeo3151",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T13:14:11.142Z",
+      "status": "active",
+      "channelIds": [
+        "11338934-1924-453b-b977-d269fd18863c"
+      ],
+      "createdAt": "2026-08-25T13:14:11.142Z",
+      "accountNumberType": "bank",
+      "id": "075487f4-fbd4-4d6e-99d1-8f38ecf00e1a",
+      "country": "LK",
+      "name": "PEOPLES BANK",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "0",
+      "status": "active",
+      "channelIds": [
+        "993f9ce7-f5ab-47f0-9ded-1169b25d8ae0",
+        "58f33225-f76b-457c-a0f1-c8a5009e6030"
+      ],
+      "accountNumberType": "bank",
+      "id": "38f5699b-585f-4760-880c-cc33393516cc",
+      "country": "CD",
+      "name": "Standard Bank Congo",
+      "countryAccountNumberType": "CDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0008",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:20:24.831Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:20:24.831Z",
+      "accountNumberType": "bank",
+      "id": "ad0e3ea6-d119-4b84-a1e2-7f8a56016d7c",
+      "country": "IN",
+      "name": "ALMORA URBAN COOPERATIVE BANK LIMITED",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "MTN",
+      "tempDisabledFor": [],
+      "updatedAt": "2024-02-09T13:53:53.100Z",
+      "status": "active",
+      "channelIds": [
+        "3137dba1-9856-4880-80c0-3ec43d50d3f6",
+        "de392cbe-9826-45e1-aede-69ad2be6e3a0",
+        "44e12ee6-be82-4f74-8af1-9fb36b553700",
+        "b1fcd635-3231-435a-9c57-ef954751b0c6"
+      ],
+      "createdAt": "2023-03-22T18:07:08.974Z",
+      "accountNumberType": "phone",
+      "id": "69affaa2-fbec-4e28-abd0-7444232721be",
+      "country": "ZM",
+      "name": "MTN",
+      "countryAccountNumberType": "ZMPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2023",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:05:26.143Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T16:05:26.143Z",
+      "accountNumberType": "bank",
+      "id": "2144aaa1-08f9-447e-b12c-828260251001",
+      "country": "ID",
+      "name": "BANK CAPITAL INDONESIA",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBAN",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:33:07.004Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T16:33:07.004Z",
+      "accountNumberType": "bank",
+      "id": "353fb0d7-b1c1-49b9-a496-be1f174e2c9f",
+      "country": "PH",
+      "name": "BANK OF CHINA",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THACIM4166",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:24:17.648Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-08-25T12:24:17.648Z",
+      "accountNumberType": "bank",
+      "id": "b0a06569-5b66-4ca3-b4c7-03b732b0c5bc",
+      "country": "TH",
+      "name": "CIMB THAI BANK PUBLIC COMPANY LTD",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "Moov money",
+      "updatedAt": "2023-06-08T15:33:10.072Z",
+      "status": "active",
+      "channelIds": [
+        "fbd1276a-8709-44e0-ac1d-9b41656591cd",
+        "9c94cad1-ffc4-4211-ae69-e62c72827d01"
+      ],
+      "createdAt": "2022-12-19T00:50:34.599Z",
+      "accountNumberType": "phone",
+      "id": "9ecd5f0e-13ea-4cea-b3d0-1e964d55afbb",
+      "country": "BF",
+      "name": "Moov Money",
+      "countryAccountNumberType": "BFPHONE",
+      "channelType": "momo"
+    },
+    {
+      "code": "350100",
+      "status": "active",
+      "channelIds": [
+        "0cb199c5-318f-4734-b7fb-71e23061e203"
+      ],
+      "accountNumberType": "bank",
+      "id": "19919ff3-5a10-47ca-ab0e-1b501b062d75",
+      "country": "GH",
+      "name": "Premium Bank Limited",
+      "countryAccountNumberType": "GHBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "ManualBR",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-04-21T07:43:55.665Z",
+      "status": "active",
+      "channelIds": [
+        "672aeeea-8422-40e6-8da3-d2de8963573e",
+        "91e512a6-90f4-43a2-a556-c27a2c14475a"
+      ],
+      "createdAt": "2026-04-21T07:43:55.665Z",
+      "accountNumberType": "bank",
+      "id": "637af6b4-c1ec-4234-82c6-f91f8e0bc235",
+      "country": "BR",
+      "name": "Manual",
+      "countryAccountNumberType": "BRBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "586611",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "b3c6151a-6076-47af-920f-5aff74bb906e",
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "696ad043-827c-42cc-b41b-46270fca7899",
+      "country": "ZA",
+      "name": "Central Bank Of Lesotho",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "201419",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "471310ac-3604-4a36-b75f-819ebb58ae88",
+      "country": "ZA",
+      "name": "FirstRand Bank Limited",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "87373",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "a0db3097-e94c-4bd9-b67e-f3557976c6f2",
+      "country": "ZA",
+      "name": "Standard Bank Namibia",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLAll145",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:42:05.159Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T15:42:05.159Z",
+      "accountNumberType": "bank",
+      "id": "aeba1ab5-2805-4fdd-b542-2cbd59a86468",
+      "country": "PH",
+      "name": "ALLBANK INC.",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0005",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:17:17.135Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:17:17.135Z",
+      "accountNumberType": "bank",
+      "id": "d935f06d-9e02-4359-b418-95a8334e00b5",
+      "country": "IN",
+      "name": "AIRTEL PAYMENTS BANK LIMITED",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": {
+        "Changamwe": "07025",
+        "Galleria Mall": "07016",
+        "Kilifi": "41146",
+        "The Junction": "41106",
+        "Nanyuki": "07029"
+      },
+      "status": "active",
+      "channelIds": [
+        "b7140c26-0c93-460b-85cf-bdb53af66ca0",
+        "de274d59-46b3-49a8-8836-3c0cc5b73a4f"
+      ],
+      "accountNumberType": "bank",
+      "id": "c215e56e-fd08-4d25-a87f-41714ab854e6",
+      "country": "KE",
+      "name": "NCBA Bank",
+      "countryAccountNumberType": "KEBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "198765",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "9388a1f2-8a29-4bf6-83a0-e4280de53baa",
+      "country": "ZA",
+      "name": "Nedbank (South Africa)",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "LKAPeo3185",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T13:14:48.141Z",
+      "status": "active",
+      "channelIds": [
+        "11338934-1924-453b-b977-d269fd18863c"
+      ],
+      "createdAt": "2026-08-25T13:14:48.141Z",
+      "accountNumberType": "bank",
+      "id": "1d6a55eb-99e9-40a7-a9f9-ccba1d91891e",
+      "country": "LK",
+      "name": "PEOPLES LEASING & FINANCE PLC",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "MTN",
+      "tempDisabledFor": [],
+      "updatedAt": "2025-03-20T08:39:33.835Z",
+      "status": "active",
+      "channelIds": [
+        "13ba87e5-cfce-4380-90cd-76f41d05c419",
+        "1997a129-32f1-4aa7-8f2a-edaf3a0bb0a5"
+      ],
+      "createdAt": "2025-03-20T08:39:33.835Z",
+      "accountNumberType": "phone",
+      "id": "6ac0a542-ac55-4411-9662-42579e3c7913",
+      "country": "BJ",
+      "name": "MTN",
+      "countryAccountNumberType": "BJPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [
+        "7b317104-d142-44b6-8096-312ea0fb30a0",
+        "1af88993-055a-443b-a69c-94c528606439"
+      ],
+      "code": "Airtel",
+      "tempDisabledFor": [],
+      "updatedAt": "2024-02-27T19:59:47.025Z",
+      "status": "active",
+      "channelIds": [
+        "7b317104-d142-44b6-8096-312ea0fb30a0",
+        "88c80c44-23a8-4729-9e36-7be766effefb"
+      ],
+      "createdAt": "2024-01-23T20:19:14.013Z",
+      "accountNumberType": "phone",
+      "id": "3b589b9a-65d4-4246-b33a-f095dfc2977d",
+      "country": "MW",
+      "name": "Airtel",
+      "countryAccountNumberType": "MWPHONE",
+      "channelType": "momo"
+    },
+    {
+      "code": "Orange Money",
+      "updatedAt": "2023-06-08T15:33:10.072Z",
+      "status": "active",
+      "channelIds": [
+        "ca4367f8-c228-4fd1-a6f2-90b08b2c0db1",
+        "0bad92c4-c3d1-4c1d-882c-482d6bd34d8e"
+      ],
+      "createdAt": "2022-12-19T00:50:34.599Z",
+      "accountNumberType": "phone",
+      "id": "f791ee6e-09fc-4030-9afd-f0f3bf2ec3fe",
+      "country": "CD",
+      "name": "Orange Money",
+      "countryAccountNumberType": "CDPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "LKAUni3160",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T13:23:11.625Z",
+      "status": "active",
+      "channelIds": [
+        "11338934-1924-453b-b977-d269fd18863c"
+      ],
+      "createdAt": "2026-08-25T13:23:11.625Z",
+      "accountNumberType": "bank",
+      "id": "31861c39-2b8b-466c-98f6-a9b4096993e4",
+      "country": "LK",
+      "name": "UNION BANK OF COLOMBO PLC",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "AIRTELMONEYTZ",
+      "tempDisabledFor": [],
+      "updatedAt": "2024-07-24T14:10:09.435Z",
+      "status": "active",
+      "channelIds": [
+        "18ef89ef-d91d-4961-94ce-9eda333db910",
+        "eba441c9-199a-4e91-94a3-e019c4f145f9",
+        "656d4e72-7849-4fd6-b0a0-8631c8adf704"
+      ],
+      "createdAt": "2024-07-24T14:10:09.435Z",
+      "accountNumberType": "phone",
+      "id": "0dae3b0d-4074-406b-aede-790c0be061cc",
+      "country": "TZ",
+      "name": "AIRTELMONEYTZ",
+      "countryAccountNumberType": "TZPHONE",
+      "channelType": "momo"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "221",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "3d4d08c1-4811-4fee-9349-a302328e55c1",
+      "name": "Stanbic Ibtc Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0012",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:24:08.053Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:24:08.053Z",
+      "accountNumberType": "bank",
+      "id": "df36594a-8176-4fa4-8dd6-c99d5b36f33a",
+      "country": "IN",
+      "name": "AU SMALL FINANCE BANK LIMITED",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "350005",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "eff2baef-8676-4ef6-915c-10c9f001d9d3",
+      "country": "ZA",
+      "name": "Citi Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBDO",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:37:34.120Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T16:37:34.120Z",
+      "accountNumberType": "bank",
+      "id": "21a2887b-84d6-4851-aced-793543fd8557",
+      "country": "PH",
+      "name": "BDO NETWORK BANK ",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "282672",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "ec2fe23d-8c72-4a40-aaa2-76921703dddd",
+      "country": "ZA",
+      "name": "First National Bank Namibia",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBAN04",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:46:58.427Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T15:46:58.427Z",
+      "accountNumberType": "bank",
+      "id": "f1a19406-d76f-47ef-a7ec-39c09acbd3b5",
+      "country": "PH",
+      "name": "BANK OF AMERICA, NATL ASSN",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "M PESA",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-06-11T07:26:01.167Z",
+      "status": "inactive",
+      "channelIds": [
+        "feab9212-9f89-4eba-85de-85bccd89da64",
+        "61e43e64-6fa8-4018-867e-4da9edf760f5",
+        "171212d1-5360-4b27-ad61-25c246d0da6e",
+        "02b348c5-7635-400d-aebc-a6c09a3c765b",
+        "18ef89ef-d91d-4961-94ce-9eda333db910",
+        "656d4e72-7849-4fd6-b0a0-8631c8adf704"
+      ],
+      "createdAt": "2026-03-24T16:03:40.802Z",
+      "accountNumberType": "phone",
+      "id": "9875042c-bc9f-44c9-a544-896800ccc5c2",
+      "country": "TZ",
+      "name": "M PESA",
+      "countryAccountNumberType": "TZPHONE",
+      "channelType": "momo"
+    },
+    {
+      "accountNumberType": "phone",
+      "channelIds": [
+        "695c718c-aab7-4670-b81f-b1da6191f37f",
+        "4f740b63-f327-481e-afe4-79ae4d4d9f9c"
+      ],
+      "code": "Mobile Wallet",
+      "country": "RW",
+      "countryAccountNumberType": "RWPHONE",
+      "createdAt": "2023-03-22T16:59:32.789Z",
+      "id": "a67435ea-450e-46b7-9138-4eb4f7c12c1b",
+      "name": "Mobile Wallet",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "momo"
+    },
+    {
+      "code": "730020",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "29dfd792-d66d-4121-9235-324b2edf28ed",
+      "country": "ZA",
+      "name": "Standard Chartered Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "Airtel Money",
+      "updatedAt": "2023-06-08T15:33:10.072Z",
+      "status": "active",
+      "channelIds": [
+        "ca4367f8-c228-4fd1-a6f2-90b08b2c0db1",
+        "0bad92c4-c3d1-4c1d-882c-482d6bd34d8e"
+      ],
+      "createdAt": "2022-12-19T00:50:34.599Z",
+      "accountNumberType": "phone",
+      "id": "3609a08f-46ba-4f16-8149-fd9730c53c42",
+      "country": "CD",
+      "name": "Airtel Money",
+      "countryAccountNumberType": "CDPHONE",
+      "channelType": "momo"
+    },
+    {
+      "code": "157852",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "3a88a3b7-d0c1-4c50-bd07-89e868b02846",
+      "country": "ZA",
+      "name": "Peach",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "057",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "6df48502-1ebe-473f-be17-e2cae4dd67ee",
+      "name": "Zenith Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0017",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:27:10.256Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:27:10.256Z",
+      "accountNumberType": "bank",
+      "id": "eb294d34-08f7-4705-8016-bd44328e9131",
+      "country": "IN",
+      "name": "BANK INTERNASIONAL INDONESIA",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBan148",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:33:51.488Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T16:33:51.488Z",
+      "accountNumberType": "bank",
+      "id": "1885d46a-43fa-4099-b577-0ecefddc35fa",
+      "country": "PH",
+      "name": "BANK OF COMMERCE",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "471001",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "3921cd57-f596-4166-b326-32985cb70491",
+      "country": "ZA",
+      "name": "Meeg Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "058",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "31cfcc77-8904-4f86-879c-a0d18b4b9365",
+      "name": "Guaranty Trust Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2001",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:07:44.223Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T16:07:44.223Z",
+      "accountNumberType": "bank",
+      "id": "a53d8b52-3d42-4472-b9ec-cb6d81e83bd2",
+      "country": "ID",
+      "name": "BANK CENTRAL ASIA (BCA)",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBAY",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:36:52.065Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T16:36:52.065Z",
+      "accountNumberType": "bank",
+      "id": "bd2152b5-c774-4a5b-b2dc-a87881065fc5",
+      "country": "PH",
+      "name": "BAYANIHAN BANK, INC. (ATIMONAN)",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "ManualPE",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-04-21T07:55:12.085Z",
+      "status": "active",
+      "channelIds": [
+        "32b777ac-2619-4afe-9354-1eac1a38e307",
+        "cc2055de-61fc-4733-9d0f-8023e6c6f052"
+      ],
+      "createdAt": "2026-04-21T07:55:12.085Z",
+      "accountNumberType": "bank",
+      "id": "2904662f-4a74-46ab-9133-acda5d818229",
+      "country": "PE",
+      "name": "Manual",
+      "countryAccountNumberType": "PEBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0007",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:18:31.950Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:18:31.950Z",
+      "accountNumberType": "bank",
+      "id": "3e065075-44fc-4523-ab7e-8c915137b56e",
+      "country": "IN",
+      "name": "ALLAHABAD BANK",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "LKAPan3161",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T13:13:17.622Z",
+      "status": "active",
+      "channelIds": [
+        "11338934-1924-453b-b977-d269fd18863c"
+      ],
+      "createdAt": "2026-08-25T13:13:17.622Z",
+      "accountNumberType": "bank",
+      "id": "4dd9ffaa-19e9-41f9-870d-53ccf4d7ccf7",
+      "country": "LK",
+      "name": "PAN ASIA BANKING CORPORATION PLC",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "Pan Asia Banking Corporation PLC",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-03-11T15:13:49.709Z",
+      "status": "active",
+      "channelIds": [
+        "f1195cf5-2257-4f3a-b189-8049ca59bde8"
+      ],
+      "createdAt": "2026-03-11T15:13:49.709Z",
+      "accountNumberType": "bank",
+      "id": "370781fa-ea23-45d9-b733-dc0fccb04bd6",
+      "country": "LK",
+      "name": "Pan Asia Banking Corporation PLC",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "030",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "8ff2ece4-3a97-4f86-9c21-db6db8c477b4",
+      "name": "Heritage Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0010",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:21:32.470Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:21:32.470Z",
+      "accountNumberType": "bank",
+      "id": "e48da63c-2683-49f2-a997-2fd11a6add9d",
+      "country": "IN",
+      "name": "ANDHRA PRAGATHI GRAMEENA BANK",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "phone",
+      "channelIds": [
+        "415ae56f-24f9-476a-9f18-6a656b952db2",
+        "b7140c26-0c93-460b-85cf-bdb53af66ca0"
+      ],
+      "code": "MTN",
+      "country": "GH",
+      "countryAccountNumberType": "GHPHONE",
+      "id": "995eb625-e23b-4d0b-bd90-18ce44cc17a3",
+      "name": "MTN",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "momo"
+    },
+    {
+      "code": {
+        "Fair grounds": "00649",
+        "Airport Junction Branch": "603",
+        "Mogoditshane Branch": "653"
+      },
+      "status": "active",
+      "channelIds": [
+        "1239227d-f33a-4d7a-8520-0a0cf41988fb",
+        "602060c6-b4af-49a4-b8fd-2fdd0dbf13ce"
+      ],
+      "accountNumberType": "bank",
+      "id": "91ae75e6-a492-4a47-a25e-ebd1727b8b8c",
+      "country": "BW",
+      "name": "STANBIC BANK",
+      "countryAccountNumberType": "BWBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "084",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "d1843b02-d571-4959-82ab-071ff0db237e",
+      "name": "Enterprise Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "code": "261251",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "8607a7ba-c910-410c-a6b1-f73c425dd3b7",
+      "country": "ZA",
+      "name": "Rand Merchant Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "MTN",
+      "updatedAt": "2023-06-08T15:33:10.072Z",
+      "status": "active",
+      "channelIds": [
+        "edaec219-7559-421e-aa4c-267c3b018b64"
+      ],
+      "createdAt": "2023-03-22T18:07:08.974Z",
+      "accountNumberType": "phone",
+      "id": "1b23d4e3-e4eb-4cfe-adf1-3058721978de",
+      "country": "GH",
+      "name": "MTN Mobile Money",
+      "countryAccountNumberType": "GHPHONE",
+      "channelType": "momo"
+    },
+    {
+      "accountNumberType": "phone",
+      "channelIds": [
+        "415ae56f-24f9-476a-9f18-6a656b952db2",
+        "2cb75e87-7a02-48cb-bee8-93f38b96dbc9"
+      ],
+      "code": "GLO",
+      "country": "GH",
+      "countryAccountNumberType": "GHPHONE",
+      "id": "e981768b-19b3-4ef5-ad03-a2195f0d87df",
+      "name": "Glo",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "Habib Bank Limited",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-03-11T15:10:55.853Z",
+      "status": "active",
+      "channelIds": [
+        "f1195cf5-2257-4f3a-b189-8049ca59bde8"
+      ],
+      "createdAt": "2026-03-11T15:10:55.853Z",
+      "accountNumberType": "bank",
+      "id": "44021ad6-06c1-49ee-b31b-c31684074c90",
+      "country": "LK",
+      "name": "Habib Bank Limited",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "Mobicash",
+      "tempDisabledFor": [],
+      "updatedAt": "2025-03-20T08:35:39.968Z",
+      "status": "inactive",
+      "channelIds": [
+        "71102521-eeee-44f2-b866-048630da9f24",
+        "71da12a5-8f0a-4879-a729-8e01c91836e6"
+      ],
+      "createdAt": "2025-03-20T08:35:39.968Z",
+      "accountNumberType": "phone",
+      "id": "769c009c-470d-48a0-a876-707e8891c67c",
+      "country": "BF",
+      "name": "Mobicash",
+      "countryAccountNumberType": "BFPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "1007",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-02-17T12:47:31.225Z",
+      "status": "active",
+      "channelIds": [
+        "41ce671d-b8c6-40c1-ad09-de045bbc9c09",
+        "cf1bc084-d739-4c0f-a1e1-5814c8c8ba04"
+      ],
+      "createdAt": "2026-02-16T15:20:41.555Z",
+      "accountNumberType": "bank",
+      "id": "dfd3284d-bd50-4e67-95a3-220d122d57ab",
+      "country": "CO",
+      "name": "Bancolombia",
+      "countryAccountNumberType": "COBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THAKAS4160",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:27:11.887Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-08-25T12:27:11.887Z",
+      "accountNumberType": "bank",
+      "id": "8362c996-1d3c-4b9e-90bd-9ad1417fcc51",
+      "country": "TH",
+      "name": "KASIKORNBANK PUBLIC COMPANY LTD",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "232",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "8e1bd085-5ed0-4adf-a16d-be819e599940",
+      "name": "Sterling Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2022",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:04:51.061Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T16:04:51.061Z",
+      "accountNumberType": "bank",
+      "id": "66152f36-9899-4e33-a9c5-f9b38f331442",
+      "country": "ID",
+      "name": "BANK BUMI ARTA",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2027",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:10:22.205Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T16:10:22.205Z",
+      "accountNumberType": "bank",
+      "id": "87b768fa-d5db-4085-833c-d016f86f6e9d",
+      "country": "ID",
+      "name": "BANK COMMONWEALTH",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2011",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:59:42.899Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T15:59:42.899Z",
+      "accountNumberType": "bank",
+      "id": "5d8733d4-0e9e-4881-aad6-790fcfd820da",
+      "country": "ID",
+      "name": "BANK BRI AGRONIAGA",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "Mtn Mobile Money BJ",
+      "updatedAt": "2023-06-08T15:33:10.072Z",
+      "status": "active",
+      "channelIds": [
+        "13ba87e5-cfce-4380-90cd-76f41d05c419",
+        "1997a129-32f1-4aa7-8f2a-edaf3a0bb0a5",
+        "2005a129-32f1-4aa7-8f2a-edaf3a0bb0a5",
+        "96aca824-d6f8-44d6-b150-28a8172f1ec8"
+      ],
+      "createdAt": "2022-12-19T00:50:34.599Z",
+      "accountNumberType": "phone",
+      "id": "0fa8a1ec-0919-4261-877e-0046f98767d8",
+      "country": "BJ",
+      "name": "Mtn Mobile Money BJ",
+      "countryAccountNumberType": "BJPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0009",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:20:57.669Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:20:57.669Z",
+      "accountNumberType": "bank",
+      "id": "66f88dc6-d9c6-400a-b12e-f248c053c672",
+      "country": "IN",
+      "name": "ANDHRA BANK",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "Orange Money",
+      "updatedAt": "2023-06-08T15:33:10.072Z",
+      "status": "active",
+      "channelIds": [
+        "fbd1276a-8709-44e0-ac1d-9b41656591cd",
+        "9c94cad1-ffc4-4211-ae69-e62c72827d01"
+      ],
+      "createdAt": "2022-12-19T00:50:34.599Z",
+      "accountNumberType": "phone",
+      "id": "945e170a-2c42-4b58-a5c2-cd6962c1af7f",
+      "country": "BF",
+      "name": "Orange Money",
+      "countryAccountNumberType": "BFPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBAN03",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:46:18.057Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T15:46:18.057Z",
+      "accountNumberType": "bank",
+      "id": "5f76bd6c-fb0a-4d42-b789-4fcb3aea128f",
+      "country": "PH",
+      "name": "BANGKOK BANK PUBIC CO. LTD.",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "phone",
+      "channelIds": [
+        "415ae56f-24f9-476a-9f18-6a656b952db2",
+        "2cb75e87-7a02-48cb-bee8-93f38b96dbc9"
+      ],
+      "code": "AIR",
+      "country": "GH",
+      "countryAccountNumberType": "GHPHONE",
+      "id": "fff0ac9b-b870-4270-ac96-0f57602f9b2f",
+      "name": "AirtelTigo",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "momo"
+    },
+    {
+      "code": "587000",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "20ce6610-b6ce-4896-844c-cc51a6cbeca4",
+      "country": "ZA",
+      "name": "Hsbc Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "ManualMX",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-04-21T07:49:18.904Z",
+      "status": "inactive",
+      "channelIds": [
+        "b2aad790-79eb-4584-9d00-ed2f136d4799",
+        "bb4c0220-1d3b-4eac-b615-c3602c7625da"
+      ],
+      "createdAt": "2026-04-21T07:49:18.904Z",
+      "accountNumberType": "bank",
+      "id": "737258c0-0709-42bc-b23d-9b75e9754378",
+      "country": "MX",
+      "name": "Manual",
+      "countryAccountNumberType": "MXBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "LKACen3177",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:45:08.303Z",
+      "status": "active",
+      "channelIds": [
+        "11338934-1924-453b-b977-d269fd18863c"
+      ],
+      "createdAt": "2026-08-25T12:45:08.303Z",
+      "accountNumberType": "bank",
+      "id": "066c7045-fcde-4a9b-9629-8198327ce311",
+      "country": "LK",
+      "name": "CENTRAL FINANCE PLC ",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "phone",
+      "channelIds": [
+        "b1fcd635-3231-435a-9c57-ef954751b0c6",
+        "a57cf139-fdae-4cb4-b614-92e1fb13eea6"
+      ],
+      "code": "AIRTEL_OAPI_ZMB",
+      "country": "ZM",
+      "countryAccountNumberType": "ZMPHONE",
+      "createdAt": "2023-03-22T16:59:32.789Z",
+      "id": "20823163-f55c-4fa5-8cdb-d59c5289a137",
+      "name": "Airtel",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2029",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:12:59.202Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T16:12:59.202Z",
+      "accountNumberType": "bank",
+      "id": "0c804325-ccd8-4d80-8edb-8d3c70fdb52c",
+      "country": "ID",
+      "name": "BANK DBS INDONESIA",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0014",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:25:18.491Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:25:18.491Z",
+      "accountNumberType": "bank",
+      "id": "bf5a8232-e101-4de8-a10f-b19937d6bdea",
+      "country": "IN",
+      "name": "AXIS BANK",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "Mobile Wallet",
+      "updatedAt": "2023-06-08T15:33:10.071Z",
+      "status": "active",
+      "channelIds": [
+        "79da4d6e-1c42-4aac-ae7d-422730528f96",
+        "353b1e71-f6f1-48f5-bc11-26af091c62fd"
+      ],
+      "createdAt": "2023-03-22T18:07:08.974Z",
+      "accountNumberType": "phone",
+      "id": "cc2883ed-e431-444d-9264-8b7c1684b998",
+      "country": "CM",
+      "name": "Mobile Wallet",
+      "countryAccountNumberType": "CMPHONE",
+      "channelType": "momo"
+    },
+    {
+      "code": "Togocell",
+      "updatedAt": "2023-06-08T15:33:10.072Z",
+      "status": "active",
+      "channelIds": [
+        "ad2da441-fa81-4bee-a3ce-f958a530be80",
+        "603c84e5-d219-444b-a5bb-40f756291ebe",
+        "9445456d-8d18-4308-b78c-efa5e2eef0ec",
+        "3955a441-fa81-4bee-a3ce-f958a530be80"
+      ],
+      "createdAt": "2022-12-19T00:50:34.599Z",
+      "accountNumberType": "phone",
+      "id": "5bf33a07-5641-4eb3-a014-16c14ee4b846",
+      "country": "TG",
+      "name": "Togocell",
+      "countryAccountNumberType": "TGPHONE",
+      "channelType": "momo"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "044",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "5f1af11b-305f-4420-8fce-65ed2725a409",
+      "name": "Access Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "code": "430000",
+      "updatedAt": "2023-09-25T14:48:05.577Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.577Z",
+      "accountNumberType": "bank",
+      "id": "ad54749f-be0c-45ec-9a77-edfa3848099e",
+      "country": "ZA",
+      "name": "African Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "800000",
+      "updatedAt": "2023-09-25T14:48:05.577Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.577Z",
+      "accountNumberType": "bank",
+      "id": "d12062c8-6ed7-479a-80cd-ebbff16ef1b4",
+      "country": "ZA",
+      "name": "Albaraka Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": {
+        "All Branches": "1101",
+        "Francistown Branch": "1102",
+        "Gaborone West Branch": "1103",
+        "Palapye Branch": "1104"
+      },
+      "tempDisabledFor": [],
+      "updatedAt": "2024-07-29T15:41:24.684Z",
+      "status": "active",
+      "channelIds": [
+        "1239227d-f33a-4d7a-8520-0a0cf41988fb",
+        "602060c6-b4af-49a4-b8fd-2fdd0dbf13ce"
+      ],
+      "createdAt": "2024-07-29T15:41:24.684Z",
+      "accountNumberType": "bank",
+      "id": "bc54ef2a-d7d1-45d9-a888-260522a7162b",
+      "country": "BW",
+      "name": "Bank Of Baroda Botswana",
+      "countryAccountNumberType": "BWBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0001",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:13:16.430Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:13:16.430Z",
+      "accountNumberType": "bank",
+      "id": "1a3fa646-2e66-4fce-bc49-efecf7cbe244",
+      "country": "IN",
+      "name": "ABHYUDAYA COOPERATIVE BANK LIMITED",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "072",
+      "tempDisabledFor": [],
+      "updatedAt": "2025-10-15T14:25:26.807Z",
+      "status": "active",
+      "channelIds": [
+        "b52b5458-cbba-4bea-80cb-ea540c870c62"
+      ],
+      "createdAt": "2025-10-15T14:25:26.807Z",
+      "accountNumberType": "bank",
+      "id": "822171e1-b310-45ad-b9ee-c0bab2265949",
+      "country": "MX",
+      "name": "Automated SPEI - Arcus",
+      "countryAccountNumberType": "MXBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0016",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:26:35.591Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:26:35.591Z",
+      "accountNumberType": "bank",
+      "id": "8abef61d-64e3-411a-b68f-64dd6435a2cb",
+      "country": "IN",
+      "name": "BANDHAN BANK LIMITED",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0004",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:16:45.069Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:16:45.069Z",
+      "accountNumberType": "bank",
+      "id": "71114d3a-1005-48a0-83ff-306d344a6e24",
+      "country": "IN",
+      "name": "AHMEDABAD MERCANTILE COOPERATIVE BANK",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "432000",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "dd16186e-9fc4-4537-a59f-91686c6413fa",
+      "country": "ZA",
+      "name": "Jp Morgan Chase Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THABAN4159",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:22:12.931Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-08-25T12:22:12.931Z",
+      "accountNumberType": "bank",
+      "id": "24ad775a-588f-4622-a979-2013c5f85334",
+      "country": "TH",
+      "name": "BANGKOK BANK PUBLIC COMPANY LTD",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "phone",
+      "channelIds": [
+        "46cf71c9-42c9-4815-8f1f-12989296aadf",
+        "4a5e6cec-a02e-47a3-8b2f-071a5c50be64"
+      ],
+      "code": "AIRTEL_UGANDA",
+      "country": "UG",
+      "countryAccountNumberType": "UGPHONE",
+      "createdAt": "2023-03-22T17:03:11.214Z",
+      "id": "04a3083a-567c-4a2b-aa39-fa8f19e64341",
+      "name": "Airtel Mobile Money",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "momo"
+    },
+    {
+      "code": "490991",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "d79e89b6-ca84-4bf2-aed7-c48e297c2f22",
+      "country": "ZA",
+      "name": "Mtn Banking",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "082",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "125df772-0bd9-4ad2-8b10-ff377f8cfad1",
+      "name": "Keystone Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLAsi146",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:43:29.223Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T15:43:29.223Z",
+      "accountNumberType": "bank",
+      "id": "0c318284-06b0-4a4a-950e-4ab460ceefa4",
+      "country": "PH",
+      "name": "ASIA UNITED BANK (AUB)",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IDBCADIGI",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:09:04.821Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T16:09:04.821Z",
+      "accountNumberType": "bank",
+      "id": "2eb7a608-05ef-4f04-af85-d429e7ea463c",
+      "country": "ID",
+      "name": "BANK CENTRAL ASIA DIGITAL (BLUBCA)",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "679000",
+      "updatedAt": "2023-09-25T14:48:05.577Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.577Z",
+      "accountNumberType": "bank",
+      "id": "0941a3e5-6f9a-4e93-83b0-72de9a34d82b",
+      "country": "ZA",
+      "name": "Bidvest Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0002",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:14:01.469Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:14:01.469Z",
+      "accountNumberType": "bank",
+      "id": "cc23b150-106a-4ea4-b4fb-2a8f610748b5",
+      "country": "IN",
+      "name": "ABU DHABI COMMERCIAL BANK",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "032",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "fa316206-dacc-4e87-a80a-5f539a719c56",
+      "name": "Union Bank of Nigeria",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "035",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "135e8f0b-3c9a-404c-9b98-65c4d3af4d0f",
+      "name": "Wema Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "code": "632005",
+      "updatedAt": "2023-09-25T14:48:05.577Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.577Z",
+      "accountNumberType": "bank",
+      "id": "7c56fe9b-e36f-4c0b-9baa-d734b8633dff",
+      "country": "ZA",
+      "name": "Absa Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "431",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-02-12T12:33:00.923Z",
+      "status": "active",
+      "channelIds": [
+        "763e0450-1bb6-424a-8129-6291c6437b",
+        "86445089-3b76-47ba-8d3b-1673afff97b"
+      ],
+      "createdAt": "2026-02-12T12:33:00.923Z",
+      "accountNumberType": "bank",
+      "id": "25aa7aac-5073-455b-87f7-4f18a86f95e2",
+      "country": "AR",
+      "name": "Coinag",
+      "countryAccountNumberType": "ARBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBAN05",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:34:28.483Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T16:34:28.483Z",
+      "accountNumberType": "bank",
+      "id": "1e7ad23a-659f-4ff2-ac50-78049544e3c2",
+      "country": "PH",
+      "name": "BANK OF FLORIDA",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "462005",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "09c5d41b-e062-4b2f-b031-818732337358",
+      "country": "ZA",
+      "name": "Old Mutual",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLAGR",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:33:42.160Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T15:33:42.160Z",
+      "accountNumberType": "bank",
+      "id": "fef95ac2-5c37-4227-9953-d9a3714a7f90",
+      "country": "PH",
+      "name": "AGRIBUSINESS RURAL BANK, INC",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "470010",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "d80b8a29-c084-4624-8f89-3339be2161eb",
+      "country": "ZA",
+      "name": "Capitec Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "214",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "600a5df5-c28c-435c-b3be-19dbed0ee402",
+      "name": "First City Monument Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "LKAKan3178",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T13:03:19.387Z",
+      "status": "active",
+      "channelIds": [
+        "11338934-1924-453b-b977-d269fd18863c"
+      ],
+      "createdAt": "2026-08-25T13:03:19.387Z",
+      "accountNumberType": "bank",
+      "id": "3f089e6f-3e89-48a0-958d-730b06875ffc",
+      "country": "LK",
+      "name": "KANRICH FINANCE LIMITED",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLAL",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:41:07.217Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T15:41:07.217Z",
+      "accountNumberType": "bank",
+      "id": "32754db8-f2a4-4d87-8799-44cd7f3c52fa",
+      "country": "PH",
+      "name": "AL-AMANAH ISLAMIC BANK ",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THATHE4169",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:29:13.750Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-08-25T12:29:13.750Z",
+      "accountNumberType": "bank",
+      "id": "fa44c326-ced7-4dd0-b5c1-a8fbbb6cee6a",
+      "country": "TH",
+      "name": "THE GOVERNMENT SAVINGS BANK",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "Mobile Money",
+      "tempDisabledFor": [],
+      "updatedAt": "2025-05-14T08:54:11.776Z",
+      "status": "active",
+      "channelIds": [
+        "6ccbecb8-40a3-48d9-b21c-5ed761c3fd71",
+        "dff1d266-f71c-4fed-badb-5b7b79b4de40"
+      ],
+      "createdAt": "2024-12-18T08:43:36.016Z",
+      "accountNumberType": "phone",
+      "id": "1d6a7158-ba12-4db4-9ffe-9b2d3de79ea0",
+      "country": "BW",
+      "name": "Mobile Money",
+      "countryAccountNumberType": "BWPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "ManualAR",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-04-21T07:52:34.684Z",
+      "status": "active",
+      "channelIds": [
+        "5afc28a3-9f55-40c5-926d-f5bd4b592af7",
+        "0aab8c0a-816c-475c-8083-a6bbb83366ea",
+        "86445089-3b76-47ba-8d3b-1673afff97b"
+      ],
+      "createdAt": "2026-04-21T07:52:34.684Z",
+      "accountNumberType": "bank",
+      "id": "76cc1532-1c87-457f-a84b-85bfbbb7e649",
+      "country": "AR",
+      "name": "Manual",
+      "countryAccountNumberType": "ARBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "790005",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "70b4c91a-0dfd-457c-8604-10fa28fcb00d",
+      "country": "ZA",
+      "name": "Unibank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBIN01",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:38:55.218Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T16:38:55.218Z",
+      "accountNumberType": "bank",
+      "id": "e97b9c0a-6d81-48ef-9a3f-88871dd6f0e2",
+      "country": "PH",
+      "name": "BINAN RURAL BANK INC",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBAN02",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:45:44.700Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T15:45:44.700Z",
+      "accountNumberType": "bank",
+      "id": "9096350e-becf-4e90-9f70-6831f418c156",
+      "country": "PH",
+      "name": "BANGKO NUESTRA SENORA DEL PILAR",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2008",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:48:48.321Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T15:48:48.321Z",
+      "accountNumberType": "bank",
+      "id": "fc02fd5f-8dd3-4605-9332-692152ff5c90",
+      "country": "ID",
+      "name": "BANGKOK BANK",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "LKASta3152",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T13:22:02.598Z",
+      "status": "active",
+      "channelIds": [
+        "11338934-1924-453b-b977-d269fd18863c"
+      ],
+      "createdAt": "2026-08-25T13:22:02.598Z",
+      "accountNumberType": "bank",
+      "id": "0115a278-7f84-43db-9cfc-453ef6ce7de2",
+      "country": "LK",
+      "name": "STATE BANK OF INDIA",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "phone",
+      "channelIds": [
+        "46cf71c9-42c9-4815-8f1f-12989296aadf",
+        "4a5e6cec-a02e-47a3-8b2f-071a5c50be64"
+      ],
+      "code": "MTN_UGANDA",
+      "country": "UG",
+      "countryAccountNumberType": "UGPHONE",
+      "createdAt": "2023-03-22T17:03:11.214Z",
+      "id": "9916cc93-1925-4e67-bf55-962e9eab24da",
+      "name": "MTN Mobile Money",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2003",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:09:44.027Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T16:09:44.027Z",
+      "accountNumberType": "bank",
+      "id": "49965873-ee51-4f06-8c80-710e28b6d800",
+      "country": "ID",
+      "name": "BANK CIMB NIAGA/CIMB NIAGA SYARIAH",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "584000",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "856ae78b-e29c-45d4-bc17-7988dc0bfbbb",
+      "country": "ZA",
+      "name": "Grinrod Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "Arcus",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-02-05T16:55:10.623Z",
+      "status": "active",
+      "channelIds": [
+        "e0048472-d1ed-43b9-a65f-62a876622cb7",
+        "b52b5458-cbba-4bea-80cb-ea540c870c62"
+      ],
+      "createdAt": "2026-02-05T16:55:10.623Z",
+      "accountNumberType": "bank",
+      "id": "9f3a7d6f-d941-4e3a-96ca-d888e69b3a6d",
+      "country": "MX",
+      "name": "Arcus",
+      "countryAccountNumberType": "MXBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLAUS",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:44:01.539Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T15:44:01.539Z",
+      "accountNumberType": "bank",
+      "id": "b2d20380-c78a-4332-99d0-5ad81b9e8559",
+      "country": "PH",
+      "name": "AUSTRALIA AND NEW ZEALAND BANK",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "706",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-02-10T13:22:20.955Z",
+      "status": "active",
+      "channelIds": [
+        "e0048472-d1ed-43b9-a65f-62a876622cb7",
+        "b52b5458-cbba-4bea-80cb-ea540c870c62"
+      ],
+      "createdAt": "2026-02-10T13:22:20.955Z",
+      "accountNumberType": "bank",
+      "id": "fe494b74-1450-4e90-8e5b-a27a15e27193",
+      "country": "MX",
+      "name": "ARCUS",
+      "countryAccountNumberType": "MXBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "033",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "75faa922-8a18-4c54-a357-6d6a670379a3",
+      "name": "United Bank for Africa",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "updatedAt": "2023-06-08T15:48:04.015Z",
+      "status": "active",
+      "channelIds": [
+        "1239227d-f33a-4d7a-8520-0a0cf41988fb",
+        "3afcad16-1f7c-469b-853e-57c216ef2f36",
+        "1937a7bd-c9c3-4ed9-b74e-ac11c97ef104",
+        "993f9ce7-f5ab-47f0-9ded-1169b25d8ae0",
+        "6fef21a2-b8f3-4515-bef5-63597ea0307f",
+        "0a9df144-564e-474e-a920-2f636000c4ce",
+        "218a9dfe-5031-46c9-a0a7-1a578cfb2f2d",
+        "65a69867-81e2-44c7-a97b-fcaaf5f38359",
+        "b7140c26-0c93-460b-85cf-bdb53af66ca0",
+        "aa11c087-d0c8-4f8d-b566-3625a7581a1f",
+        "05ec29bc-a6c0-4045-8ef1-8701fa991d12",
+        "5ff735fb-c0e5-4828-9c03-1bb189de5622",
+        "12b6d583-b5ad-440f-8185-02c67259b17d",
+        "48f72484-f2a5-4bef-8bc1-f57ccd1c837d",
+        "08a80804-0fe7-486d-bce0-ead90ee3b409",
+        "019c78ad-33bd-48ec-851e-076c4e5d64af",
+        "5feda1af-f05e-413f-a472-ab587fe31480",
+        "ddc30e71-58e4-4bb4-a22b-ef0293f176e4",
+        "81018280-e320-4c81-9b2f-6f636c2239d8",
+        "bd64a5e7-7e16-4459-aaab-4c349bc615d7",
+        "efff976c-a53b-4baa-b81b-ec26f2121c7d",
+        "a7d8cddd-f118-4390-b9b8-05ad190adeaa",
+        "1a57c6c1-5cc4-421a-8a39-b7818467e765"
+      ],
+      "createdAt": "2022-12-19T00:50:34.598Z",
+      "accountNumberType": "bank",
+      "id": "28281f21-4705-431f-a752-9a485628c76a",
+      "country": "ALL",
+      "name": "Manual Input",
+      "countryAccountNumberType": "ALLBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0020",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:28:53.013Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:28:53.013Z",
+      "accountNumberType": "bank",
+      "id": "719571a0-4fa4-4689-b72d-23e0403e77bb",
+      "country": "IN",
+      "name": "BANK OF BARODA",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "51001",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "8372b386-cfeb-4f14-8aab-2cd3729c4869",
+      "country": "ZA",
+      "name": "Standard Bank (South Africa)",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBAN07",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:35:40.447Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T16:35:40.447Z",
+      "accountNumberType": "bank",
+      "id": "ac744a33-e757-4085-8aeb-b53744ce2584",
+      "country": "PH",
+      "name": "BANK OF MONTALBAN INC",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "580105",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "beb8b374-5f59-4afd-8133-10c08294fa0c",
+      "country": "ZA",
+      "name": "Investec Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THASIA4163",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-07-24T14:42:28.640Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-07-24T14:42:28.640Z",
+      "accountNumberType": "bank",
+      "id": "69a2debc-0f7a-4729-a045-41a4d5a99993",
+      "country": "TH",
+      "name": "SIAM COMMERCIAL BANK PUBLIC COMPANY LTD",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2030",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:13:35.763Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T16:13:35.763Z",
+      "accountNumberType": "bank",
+      "id": "a57151b2-a94b-4e8a-838c-8314766aeb72",
+      "country": "ID",
+      "name": "BANK DINAR INDONESIA",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "076",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "6ef18cb4-1c34-4129-84c4-e626a6a73d10",
+      "name": "Skye Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0003",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:14:43.614Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:14:43.614Z",
+      "accountNumberType": "bank",
+      "id": "b78cb80b-fd5d-4718-9f5b-35ac7541d7e6",
+      "country": "IN",
+      "name": "ADITYA BIRLA IDEA PAYMENTS BANK",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THABAN4172",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:22:56.449Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-08-25T12:22:56.449Z",
+      "accountNumberType": "bank",
+      "id": "aa46f9d5-cafc-4f1f-b783-80c9bfb9a66e",
+      "country": "TH",
+      "name": "BANK FOR AGRICULTURE AND AGRICULTURAL COOPERATIVES",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "TIGO",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-01-08T14:15:41.097Z",
+      "status": "active",
+      "channelIds": [
+        "18ef89ef-d91d-4961-94ce-9eda333db910",
+        "eba441c9-199a-4e91-94a3-e019c4f145f9",
+        "68cf3217-3128-4e6b-aa54-034ebdf40b15",
+        "a0ee98b2-46d0-478a-83f8-c43226478e5f",
+        "656d4e72-7849-4fd6-b0a0-8631c8adf704"
+      ],
+      "createdAt": "2024-08-15T11:27:30.984Z",
+      "accountNumberType": "phone",
+      "id": "f131ff5b-3518-4f9f-b151-cd76bb2f43f2",
+      "country": "TZ",
+      "name": "TIGO",
+      "countryAccountNumberType": "TZPHONE",
+      "channelType": "momo"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "050",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "754202b6-da04-5f18-a86a-e5b2dd86bbb5",
+      "name": "Ecobank Nigeria",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THABan4168",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:23:40.371Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-08-25T12:23:40.371Z",
+      "accountNumberType": "bank",
+      "id": "53daf255-9d12-4aac-986c-fd0178e13330",
+      "country": "TH",
+      "name": "BANK OF AYUDHYA PUBLIC COMPANY LIMITED ",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "410506",
+      "updatedAt": "2023-09-25T14:48:05.577Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.577Z",
+      "accountNumberType": "bank",
+      "id": "2688c2a6-2903-41de-b512-77ae1946850b",
+      "country": "ZA",
+      "name": "Bank of Athens",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "215",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "5dcfa62b-5cfa-4e59-aae4-95f7fecdeaa6",
+      "name": "Unity Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "063",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "b1a1bf8a-15fa-4454-a0fa-38a813a56c5a",
+      "name": "Diamond Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2020",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:59:02.839Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T15:59:02.839Z",
+      "accountNumberType": "bank",
+      "id": "6ef9885b-d313-4742-9791-6b39b3a7df72",
+      "country": "ID",
+      "name": "BANK BNP PARIBAS",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2013",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:56:12.823Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T15:56:12.823Z",
+      "accountNumberType": "bank",
+      "id": "c182b3a3-c37c-420e-a93f-309f91159a20",
+      "country": "ID",
+      "name": "BANK ANZ INDONESIA",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0013",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:24:45.795Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:24:45.795Z",
+      "accountNumberType": "bank",
+      "id": "5fef006a-addb-42e5-8d8f-6fbcac62fdb6",
+      "country": "IN",
+      "name": "AUSTRALIA AND NEW ZEALAND BANKING GROUP LIMITED",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "Hatton National Bank PLC",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-03-11T15:11:27.910Z",
+      "status": "active",
+      "channelIds": [
+        "f1195cf5-2257-4f3a-b189-8049ca59bde8"
+      ],
+      "createdAt": "2026-03-11T15:11:27.910Z",
+      "accountNumberType": "bank",
+      "id": "3de51a46-b39a-4d5d-8c83-864855bdd413",
+      "country": "LK",
+      "name": "Hatton National Bank PLC",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": {
+        "Kariakoo Branch": "0",
+        "Mbeya Branch": "0",
+        "Main Branch": "0",
+        "Industrial Branch": "0",
+        "Peninsula Branch": "0",
+        "Arusha Branch": "0",
+        "Mwanza Branch": "0",
+        "Moshi Branch": "0",
+        "Centre Branch": "0"
+      },
+      "updatedAt": "2023-10-24T17:43:53.279Z",
+      "status": "inactive",
+      "channelIds": [
+        "65a69867-81e2-44c7-a97b-fcaaf5f38359"
+      ],
+      "createdAt": "2023-10-24T17:43:53.279Z",
+      "accountNumberType": "bank",
+      "id": "aa200e62-f9cf-43cd-87b4-efb8c14078bd",
+      "country": "GA",
+      "name": "Stanbic Bank Gabon Limited",
+      "countryAccountNumberType": "GABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "590000",
+      "updatedAt": "2023-09-25T14:48:05.577Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.577Z",
+      "accountNumberType": "bank",
+      "id": "b747826c-1384-42a1-9eaf-c1b47e0d675d",
+      "country": "ZA",
+      "name": "Barclays Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THAKRU4161",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:28:31.447Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-08-25T12:28:31.447Z",
+      "accountNumberType": "bank",
+      "id": "ad713100-3adc-438f-80c8-a54b287b7fab",
+      "country": "TH",
+      "name": "KRUNG THAI BANK PUBLIC COMPANY LTD",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "023",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "d5212d1c-e9bb-4db6-8dc0-aefe3a925a65",
+      "name": "Citibank Nigeria",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "code": "0",
+      "status": "active",
+      "channelIds": [
+        "993f9ce7-f5ab-47f0-9ded-1169b25d8ae0",
+        "58f33225-f76b-457c-a0f1-c8a5009e6030"
+      ],
+      "accountNumberType": "bank",
+      "id": "1fe644bd-0703-434c-a952-62e6f44e61b0",
+      "country": "CD",
+      "name": "Access Bank DRC",
+      "countryAccountNumberType": "CDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2017",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:57:17.960Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T15:57:17.960Z",
+      "accountNumberType": "bank",
+      "id": "54dc58a3-02ee-4209-837f-e08797aecab8",
+      "country": "ID",
+      "name": "BANK BJB",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBAN01",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:44:32.004Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T15:44:32.004Z",
+      "accountNumberType": "bank",
+      "id": "20960579-da55-4243-a721-6d8b5e5e19b4",
+      "country": "PH",
+      "name": "BANGKO KABAYAN",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "280061",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "6a67c771-bc70-4ca2-a1e3-de633fb44507",
+      "country": "ZA",
+      "name": "First National Bank Lesotho",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "TNM_MWI",
+      "tempDisabledFor": [],
+      "updatedAt": "2024-01-23T20:18:51.158Z",
+      "status": "active",
+      "channelIds": [
+        "7b317104-d142-44b6-8096-312ea0fb30a0",
+        "88c80c44-23a8-4729-9e36-7be766effefb"
+      ],
+      "createdAt": "2024-01-23T20:18:51.158Z",
+      "accountNumberType": "phone",
+      "id": "ac522946-3d5d-488e-bf73-583b8d8de908",
+      "country": "MW",
+      "name": "TNM",
+      "countryAccountNumberType": "MWPHONE",
+      "channelType": "momo"
+    },
+    {
+      "code": "460005",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "5cf565d5-cf10-473d-8586-b713383cfe99",
+      "country": "ZA",
+      "name": "SA Post Bank (Post Office)",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "068",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "98b219a0-2f80-4f2a-9d7d-487d348f9ea4",
+      "name": "Standard Chartered Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "code": "Wave",
+      "updatedAt": "2023-06-08T15:33:10.072Z",
+      "status": "active",
+      "channelIds": [
+        "50d03c41-2c8a-4a31-a2ca-d05a924d7816",
+        "402e5d5e-95a5-45b8-8340-d9d56ba861b3",
+        "3e381284-bf53-42de-b3b0-7717be128981"
+      ],
+      "createdAt": "2022-12-19T00:50:34.599Z",
+      "accountNumberType": "phone",
+      "id": "617d2647-4800-40d2-b361-a826e0813b63",
+      "country": "SN",
+      "name": "Wave",
+      "countryAccountNumberType": "SNPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0058",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-07-24T14:29:56.477Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-07-24T14:29:56.477Z",
+      "accountNumberType": "bank",
+      "id": "6c10b4e6-6f5a-48dc-afe8-d6e91bef171f",
+      "country": "IN",
+      "name": "STATE BANK OF INDIA",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "LKACit3144",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:45:42.499Z",
+      "status": "active",
+      "channelIds": [
+        "11338934-1924-453b-b977-d269fd18863c"
+      ],
+      "createdAt": "2026-08-25T12:45:42.499Z",
+      "accountNumberType": "bank",
+      "id": "2a8a7dfc-f0ab-484a-bdee-7ac9a633a0da",
+      "country": "LK",
+      "name": "CITI BANK",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2142",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:55:32.838Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T15:55:32.838Z",
+      "accountNumberType": "bank",
+      "id": "35d7212d-219e-4e25-9794-db3b6dd688f4",
+      "country": "ID",
+      "name": "BANK AMAR INDONESIA",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THAALL78",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:21:34.752Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-08-25T12:21:34.752Z",
+      "accountNumberType": "bank",
+      "id": "608a4dec-c88c-41e9-8b8c-c543c10a86b2",
+      "country": "TH",
+      "name": "ALL BANKS",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PIX",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-02-16T12:45:24.508Z",
+      "status": "active",
+      "channelIds": [
+        "58ad472a-838d-4065-84f3-69c321ce4428",
+        "3ac35299-ab5f-40cd-be9d-9e5f5eeb8aad"
+      ],
+      "createdAt": "2026-02-16T12:45:24.508Z",
+      "accountNumberType": "bank",
+      "id": "184c73d3-7ed4-4cf9-9b7a-7347bb9b2f67",
+      "country": "BR",
+      "name": "PIX",
+      "countryAccountNumberType": "BRBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "678910",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "6e06071b-86ef-44f7-b052-e6dab3383be1",
+      "country": "ZA",
+      "name": "Tyme Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2004",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:12:23.163Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T16:12:23.163Z",
+      "accountNumberType": "bank",
+      "id": "ba78699d-64d4-4eb5-b1e4-519c5b6e222a",
+      "country": "ID",
+      "name": "BANK DANAMON",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBan149",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-07-24T14:37:05.422Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-07-24T14:37:05.422Z",
+      "accountNumberType": "bank",
+      "id": "5530b854-15a7-4be5-b35b-0cd9238da861",
+      "country": "PH",
+      "name": "BANK OF THE PHILIPPINE ISLANDS (BPI)",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "090866",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "status": "active",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "accountNumberType": "bank",
+      "id": "7b7a95ab-3a2e-45dc-9179-7e3693b79889",
+      "country": "NG",
+      "name": "BANK78 MFB",
+      "countryAccountNumberType": "NGBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "phone",
+      "channelIds": [
+        "415ae56f-24f9-476a-9f18-6a656b952db2",
+        "2cb75e87-7a02-48cb-bee8-93f38b96dbc9"
+      ],
+      "code": "VOD",
+      "country": "GH",
+      "countryAccountNumberType": "GHPHONE",
+      "id": "a84f929b-7b0a-475f-b735-db8feba4fe8e",
+      "name": "Vodafone",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0018",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:27:44.614Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:27:44.614Z",
+      "accountNumberType": "bank",
+      "id": "e16812e3-020d-48f3-81de-63f28a8b1080",
+      "country": "IN",
+      "name": "BANK OF AMERICA",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "327",
+      "bankId": "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+      "updatedAt": "2024-08-15T11:27:31.178Z",
+      "status": "active",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "createdAt": "2024-08-15T11:27:31.178Z",
+      "accountNumberType": "bank",
+      "seerbitId": "000000000000",
+      "id": "e5d96690-40d3-48f4-a745-b9e74566edc4",
+      "country": "NG",
+      "name": "Paga",
+      "countryAccountNumberType": "NGBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0015",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:25:59.171Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:25:59.171Z",
+      "accountNumberType": "bank",
+      "id": "a11005f3-9b63-4616-8fe2-f54385135ed4",
+      "country": "IN",
+      "name": "B N P PARIBAS",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBDO152",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:38:15.078Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T16:38:15.078Z",
+      "accountNumberType": "bank",
+      "id": "f7cda4cb-d69f-4da4-a385-19a29d42cc53",
+      "country": "PH",
+      "name": "BDO UNIBANK",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "M PESA",
+      "updatedAt": "2023-06-08T15:33:10.072Z",
+      "status": "active",
+      "channelIds": [
+        "ca4367f8-c228-4fd1-a6f2-90b08b2c0db1",
+        "0bad92c4-c3d1-4c1d-882c-482d6bd34d8e"
+      ],
+      "createdAt": "2022-12-19T00:50:34.599Z",
+      "accountNumberType": "phone",
+      "id": "60ecbed0-000b-466c-b6d0-5fed5d8123ab",
+      "country": "CD",
+      "name": "M PESA",
+      "countryAccountNumberType": "CDPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "BANCO DEL AUSTRO",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-03-10T10:44:35.897Z",
+      "status": "active",
+      "channelIds": [
+        "cb069f98-ba3f-43cd-b204-b5e620a91696"
+      ],
+      "createdAt": "2026-03-10T10:44:35.897Z",
+      "accountNumberType": "bank",
+      "id": "70e8a076-0517-46eb-8ea5-6c3e21a58d46",
+      "country": "EC",
+      "name": "BANCO DEL AUSTRO",
+      "countryAccountNumberType": "ECBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2024",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:08:18.584Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T16:08:18.584Z",
+      "accountNumberType": "bank",
+      "id": "8174ffdc-eaa3-4c76-b358-59331221fe3d",
+      "country": "ID",
+      "name": "BANK CENTRAL ASIA (BCA) SYARIAH",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2019",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:58:28.079Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T15:58:28.079Z",
+      "accountNumberType": "bank",
+      "id": "ceac9ebd-1dc7-426a-8483-7237d7d2d1c9",
+      "country": "ID",
+      "name": "BANK BNI SYARIAH",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "Public Bank",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-03-11T15:13:21.551Z",
+      "status": "active",
+      "channelIds": [
+        "f1195cf5-2257-4f3a-b189-8049ca59bde8"
+      ],
+      "createdAt": "2026-03-11T15:13:21.551Z",
+      "accountNumberType": "bank",
+      "id": "0711d938-6d52-46d6-9bff-54bbce2577f0",
+      "country": "LK",
+      "name": "Public Bank",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THAKIA",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:27:47.686Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-08-25T12:27:47.686Z",
+      "accountNumberType": "bank",
+      "id": "34e4214a-4cd8-44be-a748-efc39bf379d2",
+      "country": "TH",
+      "name": "KIATNAKIN PHATRA BANK PUBLIC COMPANY LIMITED",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "LKANat3153",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T13:12:32.204Z",
+      "status": "active",
+      "channelIds": [
+        "11338934-1924-453b-b977-d269fd18863c"
+      ],
+      "createdAt": "2026-08-25T13:12:32.204Z",
+      "accountNumberType": "bank",
+      "id": "02f54833-625f-43d1-801c-f859fd416e79",
+      "country": "LK",
+      "name": "NATIONS TRUST BANK PLC",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "431010",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "97641d84-6b7c-405c-8aa2-5795758af247",
+      "country": "ZA",
+      "name": "Ubank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "280164",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "f88442aa-acda-4bbf-863a-ce4f14bee064",
+      "country": "ZA",
+      "name": "First National Bank Swaziland",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "250655",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "dc9beb81-3398-4dc1-bc84-70cc7c61b5fc",
+      "country": "ZA",
+      "name": "First National Bank (South Africa)",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "222026",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "23031ff8-896e-48c1-8181-97e8afd7eaf8",
+      "country": "ZA",
+      "name": "RMB Private Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "410506",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "0e718e23-d176-48da-893d-610ada51fbd5",
+      "country": "ZA",
+      "name": "South African Bank of Athens Limited",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "588000",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "d6489301-247f-4c7e-930f-440549aaf250",
+      "country": "ZA",
+      "name": "Vbs Mutual Bank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "Commercial Bank of Ceylon PLC",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-03-11T15:10:26.209Z",
+      "status": "active",
+      "channelIds": [
+        "f1195cf5-2257-4f3a-b189-8049ca59bde8"
+      ],
+      "createdAt": "2026-03-11T15:10:26.209Z",
+      "accountNumberType": "bank",
+      "id": "4fe225fd-e021-45ed-aaa1-7972cbbd9493",
+      "country": "LK",
+      "name": "Commercial Bank of Ceylon PLC",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "M PESA",
+      "tempDisabledFor": [],
+      "updatedAt": "2024-08-12T12:29:48.902Z",
+      "status": "active",
+      "channelIds": [
+        "a3f3a711-c50e-4e53-b867-7d1d148cd43b",
+        "71700f34-c42a-4b61-96a4-db79f6d5684b",
+        "8618a32a-4080-426f-b474-b4ca740bfd0a",
+        "cebda160-9966-4485-8d36-6205d516b050"
+      ],
+      "createdAt": "2023-03-22T18:07:08.974Z",
+      "accountNumberType": "phone",
+      "id": "7ea6df5c-6bba-46b2-a7e6-f511959e7edb",
+      "country": "KE",
+      "name": "Mobile Wallet (M-PESA)",
+      "countryAccountNumberType": "KEPHONE",
+      "channelType": "momo"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "070",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "d2bbb2b8-0db8-4b33-bd7e-3fe792839fb7",
+      "name": "Fidelity Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "code": "679000",
+      "updatedAt": "2023-09-25T14:48:05.578Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.578Z",
+      "accountNumberType": "bank",
+      "id": "572e73ba-890d-4320-abca-fa8e73cddb09",
+      "country": "ZA",
+      "name": "Discovery Bank Limited",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "Moov",
+      "tempDisabledFor": [],
+      "updatedAt": "2025-03-20T08:39:12.011Z",
+      "status": "active",
+      "channelIds": [
+        "13ba87e5-cfce-4380-90cd-76f41d05c419",
+        "1997a129-32f1-4aa7-8f2a-edaf3a0bb0a5",
+        "96aca824-d6f8-44d6-b150-28a8172f1ec8",
+        "2005a129-32f1-4aa7-8f2a-edaf3a0bb0a5"
+      ],
+      "createdAt": "2025-03-20T08:39:12.011Z",
+      "accountNumberType": "phone",
+      "id": "b2985db4-d005-4d80-a20a-5bcb13603478",
+      "country": "BJ",
+      "name": "Moov",
+      "countryAccountNumberType": "BJPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2018",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:57:57.120Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T15:57:57.120Z",
+      "accountNumberType": "bank",
+      "id": "464c21f9-9215-4388-bd3a-682f10b2dc45",
+      "country": "ID",
+      "name": "BANK BJB SYARIAH",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "683000",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "8d198bdb-e007-4646-b945-48192a91dc79",
+      "country": "ZA",
+      "name": "Sasfin Bank Limited",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBAN06",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:35:06.361Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T16:35:06.361Z",
+      "accountNumberType": "bank",
+      "id": "f08cc71b-869f-438a-83f2-69ddb08a5440",
+      "country": "PH",
+      "name": "BANK OF MAKATI",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "Airtel",
+      "tempDisabledFor": [],
+      "updatedAt": "2025-11-10T12:52:49.415Z",
+      "status": "active",
+      "channelIds": [
+        "e3e2c76b-f51c-4500-8031-e91f4b658b01",
+        "f3aa82a6-320c-4a33-83b9-b84e405e86cc"
+      ],
+      "createdAt": "2025-11-10T12:52:49.415Z",
+      "accountNumberType": "phone",
+      "id": "129a642c-c6c5-44c0-a239-de020a7fc7b4",
+      "country": "GA",
+      "name": "Airtel",
+      "countryAccountNumberType": "GAPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "VODACOM",
+      "tempDisabledFor": [],
+      "updatedAt": "2024-07-24T14:09:44.280Z",
+      "status": "active",
+      "channelIds": [
+        "eba441c9-199a-4e91-94a3-e019c4f145f9",
+        "18ef89ef-d91d-4961-94ce-9eda333db910",
+        "656d4e72-7849-4fd6-b0a0-8631c8adf704"
+      ],
+      "createdAt": "2024-07-24T14:09:44.280Z",
+      "accountNumberType": "phone",
+      "id": "b54a0fae-b9c5-43bd-aedd-db897945c18d",
+      "country": "TZ",
+      "name": "VODACOM",
+      "countryAccountNumberType": "TZPHONE",
+      "channelType": "momo"
+    },
+    {
+      "code": "980172",
+      "updatedAt": "2023-09-25T14:48:05.577Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:48:05.577Z",
+      "accountNumberType": "bank",
+      "id": "64e2e540-cad7-4a0d-8a36-866009a1fc0c",
+      "country": "ZA",
+      "name": "Bank Of Namibia",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "T PESA",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-06-10T15:11:08.476Z",
+      "status": "active",
+      "channelIds": [
+        "02b348c5-7635-400d-aebc-a6c09a3c765b",
+        "171212d1-5360-4b27-ad61-25c246d0da6e",
+        "656d4e72-7849-4fd6-b0a0-8631c8adf704",
+        "18ef89ef-d91d-4961-94ce-9eda333db910"
+      ],
+      "createdAt": "2026-06-10T15:11:08.476Z",
+      "accountNumberType": "phone",
+      "id": "b20d713d-a0b1-4910-90ec-501d685eee60",
+      "country": "TZ",
+      "name": "T PESA",
+      "countryAccountNumberType": "TZPHONE",
+      "channelType": "momo"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "011",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "790567b6-da04-5f18-a86a-e5b2dd86bbb5",
+      "name": "First Bank of Nigeria",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2129",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T15:56:46.940Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T15:56:46.940Z",
+      "accountNumberType": "bank",
+      "id": "4764c295-be62-4199-ad6f-6dead73719f5",
+      "country": "ID",
+      "name": "BANK ARTA NIAGA KENCANA",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "PHLBan149",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:36:15.842Z",
+      "status": "active",
+      "channelIds": [
+        "109b40ff-887c-4441-9c0b-19bd6b4be18f"
+      ],
+      "createdAt": "2026-08-25T16:36:15.842Z",
+      "accountNumberType": "bank",
+      "id": "89ce41ef-c783-4bd4-b1d9-4c9424023b74",
+      "country": "PH",
+      "name": "BANK OF THE PHILIPPINE ISLANDS (BPI)",
+      "countryAccountNumberType": "PHBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "801000",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "3e5cc193-e17d-40b2-ba77-44a8ca095c34",
+      "country": "ZA",
+      "name": "State Bank Of India",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2001",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-07-24T14:33:48.357Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-07-24T14:33:48.357Z",
+      "accountNumberType": "bank",
+      "id": "06bb800c-9e5e-4a6b-9381-3b524d1aa5b6",
+      "country": "ID",
+      "name": "BANK CENTRAL ASIA (BCA)",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "bank",
+      "channelIds": [
+        "fe8f4989-3bf6-41ca-9621-ffe2bc127569",
+        "af944f0c-ba70-47c7-86dc-1bad5a6ab4e4",
+        "2f156ffd-d4c6-477d-b0a2-02c646efd7a9"
+      ],
+      "code": "014",
+      "country": "NG",
+      "countryAccountNumberType": "NGBANK",
+      "id": "d659aee4-674a-40dc-b5b3-31387d4b5d1c",
+      "name": "Mainstreet Bank",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "bank"
+    },
+    {
+      "accountNumberType": "phone",
+      "channelIds": [
+        "656d4e72-7849-4fd6-b0a0-8631c8adf704",
+        "18ef89ef-d91d-4961-94ce-9eda333db910"
+      ],
+      "code": "Mobile Wallet",
+      "country": "TZ",
+      "countryAccountNumberType": "TZPHONE",
+      "createdAt": "2023-03-22T16:59:32.789Z",
+      "id": "7692c976-15ee-41fc-a8d2-0d74afc4a16a",
+      "name": "Mobile Wallet",
+      "status": "active",
+      "updatedAt": "2023-06-08T15:18:44.135Z",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THACIT4164",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:25:31.847Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-08-25T12:25:31.847Z",
+      "accountNumberType": "bank",
+      "id": "d16b0996-cdaf-4331-a30f-df59e8b0b63b",
+      "country": "TH",
+      "name": "CITIBANK, N.A.",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "THAIND4177",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T12:26:12.808Z",
+      "status": "active",
+      "channelIds": [
+        "8da73d8b-97da-4eea-8105-a128ad3a0f2e"
+      ],
+      "createdAt": "2026-08-25T12:26:12.808Z",
+      "accountNumberType": "bank",
+      "id": "aa7c782e-ea45-4782-882f-d937f50fdd7d",
+      "country": "TH",
+      "name": "INDUSTRIAL AND COMMERCIAL BANK OF CHINA (THAI)",
+      "countryAccountNumberType": "THBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0011",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:23:32.453Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:23:32.453Z",
+      "accountNumberType": "bank",
+      "id": "de6971dc-ad46-495e-8372-d2431a898c3d",
+      "country": "IN",
+      "name": "APNA SAHAKARI BANK LIMITED",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "HALOPESA",
+      "tempDisabledFor": [],
+      "updatedAt": "2024-08-15T11:27:31.388Z",
+      "status": "active",
+      "channelIds": [
+        "18ef89ef-d91d-4961-94ce-9eda333db910",
+        "eba441c9-199a-4e91-94a3-e019c4f145f9",
+        "656d4e72-7849-4fd6-b0a0-8631c8adf704"
+      ],
+      "createdAt": "2024-08-15T11:27:31.388Z",
+      "accountNumberType": "phone",
+      "id": "6de725c9-254e-4e89-a6d5-7f83501c23e9",
+      "country": "TZ",
+      "name": "HALOPESA",
+      "countryAccountNumberType": "TZPHONE",
+      "channelType": "momo"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "IND0006",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-09-15T16:17:52.909Z",
+      "status": "active",
+      "channelIds": [
+        "c80020db-7529-455b-91b9-e9d482d6246d"
+      ],
+      "createdAt": "2026-09-15T16:17:52.909Z",
+      "accountNumberType": "bank",
+      "id": "d33c0b02-545c-4805-85a1-b05e37a5bfca",
+      "country": "IN",
+      "name": "AKOLA JANATA COMMERCIAL COOPERATIVE BANK",
+      "countryAccountNumberType": "INBANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "LKASey3158",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T13:19:19.120Z",
+      "status": "active",
+      "channelIds": [
+        "11338934-1924-453b-b977-d269fd18863c"
+      ],
+      "createdAt": "2026-08-25T13:19:19.120Z",
+      "accountNumberType": "bank",
+      "id": "0ea9fbbf-cea4-4978-8ffd-28490c7771c1",
+      "country": "LK",
+      "name": "SEYLAN BANK PLC",
+      "countryAccountNumberType": "LKBANK",
+      "channelType": "bank"
+    },
+    {
+      "code": "460005",
+      "updatedAt": "2023-09-25T14:50:51.758Z",
+      "status": "active",
+      "channelIds": [
+        "1cd9ece9-461a-4157-9140-35c9c2e69c3d",
+        "b3c6151a-6076-47af-920f-5aff74bb906e"
+      ],
+      "createdAt": "2023-09-25T14:50:51.758Z",
+      "accountNumberType": "bank",
+      "id": "8b4514c1-c472-4a66-9390-af634d72d46b",
+      "country": "ZA",
+      "name": "Postbank",
+      "countryAccountNumberType": "ZABANK",
+      "channelType": "bank"
+    },
+    {
+      "featureFlagEnabled": [],
+      "code": "2021",
+      "tempDisabledFor": [],
+      "updatedAt": "2026-08-25T16:04:14.928Z",
+      "status": "active",
+      "channelIds": [
+        "d4b65e25-aac0-442c-bddc-4c3e19edbe93"
+      ],
+      "createdAt": "2026-08-25T16:04:14.928Z",
+      "accountNumberType": "bank",
+      "id": "2587943b-19ba-4b56-8f3b-a92468cf62a1",
+      "country": "ID",
+      "name": "BANK BUKOPIN",
+      "countryAccountNumberType": "IDBANK",
+      "channelType": "bank"
+    }
+  ]
+}

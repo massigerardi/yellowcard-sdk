@@ -1,0 +1,18 @@
+{
+  "code": "Wave",
+  "updatedAt": "2023-06-08T15:33:10.072Z",
+  "status": "active",
+  "channelIds": [
+    "33a82864-6460-43d7-9fc0-911f9bd8d50a",
+    "2452c27c-7c49-442c-b6f8-cde03f03f9ba",
+    "8b302864-6460-43d7-9fc0-911f9bd8a091",
+    "b990a165-c7d8-4d35-9084-bd2f813aaf70"
+  ],
+  "createdAt": "2022-12-19T00:50:34.599Z",
+  "accountNumberType": "phone",
+  "id": "8d18204e-b51f-4554-815d-71586d0dac13",
+  "country": "CI",
+  "name": "Wave",
+  "countryAccountNumberType": "CIPHONE",
+  "channelType": "momo"
+}
