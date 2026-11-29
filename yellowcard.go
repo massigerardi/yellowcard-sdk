@@ -7,7 +7,7 @@
 //	if err != nil {
 //		log.Fatal(err)
 //	}
-//	rates, err := client.Rates.List(ctx, yellowcard.RatesParams{})
+//	rates, err := client.ReferenceData.ListRates(ctx, yellowcard.RateListParams{})
 //
 // # Optional booleans
 //
@@ -32,11 +32,11 @@ const (
 
 // Client is the entry point for all YellowCard API operations.
 type Client struct {
-	http     *httpClient
-	Payments *PaymentsService
-	Rates    *RatesService
-	Networks *NetworksService
-	Accounts *AccountsService
+	http          *httpClient
+	Payments      *PaymentsService
+	ReferenceData *ReferenceDataService
+	Networks      *NetworksService
+	Accounts      *AccountsService
 }
 
 // New creates a new YellowCard API client. It returns an error, and no client,
@@ -61,7 +61,7 @@ func New(apiKey, secretKey string, opts ...Option) (*Client, error) {
 	hc := newHTTPClient(apiKey, secretKey, cfg)
 	c := &Client{http: hc}
 	c.Payments = &PaymentsService{client: hc}
-	c.Rates = &RatesService{client: hc}
+	c.ReferenceData = &ReferenceDataService{client: hc}
 	c.Networks = &NetworksService{client: hc}
 	c.Accounts = &AccountsService{client: hc}
 	return c, nil

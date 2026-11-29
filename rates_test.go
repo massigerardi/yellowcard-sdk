@@ -3,65 +3,155 @@ package yellowcard
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
-	"net/http/httptest"
 	"testing"
+	"time"
+
+	"github.com/shopspring/decimal"
 )
 
-func TestRatesService_List(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/business/rates" {
-			t.Errorf("path = %s, want /business/rates", r.URL.Path)
-		}
-		if r.URL.Query().Get("currency") != "USD" {
-			t.Errorf("currency = %q, want \"USD\"", r.URL.Query().Get("currency"))
-		}
-		json.NewEncoder(w).Encode(map[string]interface{}{
-			"rates": []Rate{
-				{Code: "GHS", Buy: 12.5, Sell: 12.0},
-				{Code: "NGN", Buy: 1600.0, Sell: 1580.0},
-			},
-		})
-	}))
-	defer srv.Close()
+func TestReferenceDataService_ListRates(t *testing.T) {
+	client, server := newFakeServer(t, map[string]fakeRoute{
+		"GET /business/rates": {status: http.StatusOK, fixture: "spec/get-rates.json"},
+	})
 
-	svc := &RatesService{client: newTestHTTPClient(srv)}
-	rates, err := svc.List(context.Background(), "USD")
+	rates, err := client.ReferenceData.ListRates(context.Background(), RateListParams{Currency: "NGN", Locale: "NG"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(rates) != 2 {
-		t.Fatalf("len = %d, want 2", len(rates))
+
+	requests := server.recorded()
+	if len(requests) != 1 {
+		t.Fatalf("recorded %d requests, want 1", len(requests))
 	}
-	if rates[0].Code != "GHS" {
-		t.Errorf("rates[0].Code = %q, want \"GHS\"", rates[0].Code)
+	if requests[0].Method != http.MethodGet || requests[0].RequestURI != "/business/rates?currency=NGN&locale=NG" {
+		t.Errorf("request = %s %s, want GET /business/rates?currency=NGN&locale=NG", requests[0].Method, requests[0].RequestURI)
 	}
-	if rates[0].Buy != 12.5 {
-		t.Errorf("rates[0].Buy = %f, want 12.5", rates[0].Buy)
+
+	if len(rates) != 1 {
+		t.Fatalf("len(rates) = %d, want 1", len(rates))
 	}
-	if rates[0].Sell != 12.0 {
-		t.Errorf("rates[0].Sell = %f, want 12.0", rates[0].Sell)
+	rate := rates[0]
+	if !rate.Buy.Equal(decimal.NewFromInt(1600)) {
+		t.Errorf("Buy = %s, want 1600", rate.Buy)
+	}
+	if !rate.Sell.Equal(decimal.NewFromInt(1550)) {
+		t.Errorf("Sell = %s, want 1550", rate.Sell)
+	}
+	if rate.Locale != "NG" {
+		t.Errorf("Locale = %q, want %q", rate.Locale, "NG")
+	}
+	if rate.RateID != "NGN-USD" {
+		t.Errorf("RateID = %q, want %q", rate.RateID, "NGN-USD")
+	}
+	if rate.Code != "NGN" {
+		t.Errorf("Code = %q, want %q", rate.Code, "NGN")
+	}
+	wantUpdatedAt := time.Date(2024, time.February, 13, 10, 8, 57, 0, time.UTC)
+	if !rate.UpdatedAt.Time.Equal(time.UnixMilli(1707818937000)) || !rate.UpdatedAt.Time.Equal(wantUpdatedAt) {
+		t.Errorf("UpdatedAt = %s, want %s", rate.UpdatedAt.Time, wantUpdatedAt)
+	}
+	if rate.UpdatedAt.Location() != time.UTC {
+		t.Errorf("UpdatedAt location = %s, want UTC", rate.UpdatedAt.Location())
 	}
 }
 
-func TestRatesService_List_RequiresCurrency(t *testing.T) {
-	svc := &RatesService{client: newTestHTTPClient(httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {})))}
-	_, err := svc.List(context.Background(), "")
-	if err == nil {
-		t.Fatal("expected error for empty currency, got nil")
+func TestReferenceDataService_ListRates_OptionalFilters(t *testing.T) {
+	tests := []struct {
+		name    string
+		params  RateListParams
+		wantURI string
+	}{
+		{name: "no filters", params: RateListParams{}, wantURI: "/business/rates"},
+		{name: "currency only", params: RateListParams{Currency: "NGN"}, wantURI: "/business/rates?currency=NGN"},
+		{name: "locale only", params: RateListParams{Locale: "NG"}, wantURI: "/business/rates?locale=NG"},
+		{name: "currency needing escape", params: RateListParams{Currency: "N&G="}, wantURI: "/business/rates?currency=N%26G%3D"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			client, server := newFakeServer(t, map[string]fakeRoute{
+				"GET /business/rates": {status: http.StatusOK, fixture: "spec/get-rates.json"},
+			})
+			if _, err := client.ReferenceData.ListRates(context.Background(), tt.params); err != nil {
+				t.Fatal(err)
+			}
+			requests := server.recorded()
+			if len(requests) != 1 {
+				t.Fatalf("recorded %d requests, want 1", len(requests))
+			}
+			if requests[0].Method != http.MethodGet || requests[0].RequestURI != tt.wantURI {
+				t.Errorf("request = %s %s, want GET %s", requests[0].Method, requests[0].RequestURI, tt.wantURI)
+			}
+		})
 	}
 }
 
-func TestRatesService_List_Error(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusUnauthorized)
-		json.NewEncoder(w).Encode(map[string]string{"code": "UNAUTHORIZED", "message": "invalid key"})
-	}))
-	defer srv.Close()
+func TestRate_DecodesFractionalRatesAndMilliseconds(t *testing.T) {
+	const body = `{"buy":1612.345678,"sell":1598.1,"locale":"NG","rateId":"NGN-USD","code":"NGN","updatedAt":1707818937123}`
+	var rate Rate
+	if err := json.Unmarshal([]byte(body), &rate); err != nil {
+		t.Fatal(err)
+	}
+	if !rate.Buy.Equal(decimal.RequireFromString("1612.345678")) {
+		t.Errorf("Buy = %s, want 1612.345678", rate.Buy)
+	}
+	if !rate.Sell.Equal(decimal.RequireFromString("1598.1")) {
+		t.Errorf("Sell = %s, want 1598.1", rate.Sell)
+	}
+	if !rate.UpdatedAt.Time.Equal(time.UnixMilli(1707818937123)) {
+		t.Errorf("UpdatedAt = %s, want %s", rate.UpdatedAt.Time, time.UnixMilli(1707818937123).UTC())
+	}
+}
 
-	svc := &RatesService{client: newTestHTTPClient(srv)}
-	_, err := svc.List(context.Background(), "USD")
+func TestReferenceDataService_ListRates_APIError(t *testing.T) {
+	client, _ := newFakeServer(t, map[string]fakeRoute{
+		"GET /business/rates": {status: http.StatusUnauthorized},
+	})
+
+	rates, err := client.ReferenceData.ListRates(context.Background(), RateListParams{})
 	if !IsUnauthorized(err) {
-		t.Errorf("expected IsUnauthorized, got: %v", err)
+		t.Errorf("IsUnauthorized(%v) = false, want true", err)
+	}
+	var apiErr *APIError
+	if !errors.As(err, &apiErr) {
+		t.Errorf("errors.As(%v, *APIError) = false, want true", err)
+	}
+	if rates != nil {
+		t.Errorf("rates = %v, want nil", rates)
+	}
+}
+
+// TestSandboxListRates lists rates against the sandbox without a filter
+// (CD-27) and with a currency query (CD-1), and checks that every rate has a
+// decoded UpdatedAt (CD-8).
+func TestSandboxListRates(t *testing.T) {
+	client := sandboxClient(t)
+	cases := []struct {
+		name   string
+		params RateListParams
+	}{
+		{name: "NoFilter", params: RateListParams{}},
+		{name: "CurrencyNGN", params: RateListParams{Currency: "NGN"}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			rates, err := client.ReferenceData.ListRates(t.Context(), tc.params)
+			if err != nil {
+				t.Fatalf("ListRates(%+v): %v", tc.params, err)
+			}
+			if len(rates) == 0 {
+				t.Fatalf("ListRates(%+v) returned 0 rates, want at least 1", tc.params)
+			}
+			zeroUpdatedAt := 0
+			for _, rate := range rates {
+				if rate.UpdatedAt.IsZero() {
+					zeroUpdatedAt++
+				}
+			}
+			if zeroUpdatedAt > 0 {
+				t.Errorf("ListRates(%+v): %d of %d rates have a zero UpdatedAt", tc.params, zeroUpdatedAt, len(rates))
+			}
+		})
 	}
 }
