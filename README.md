@@ -47,14 +47,14 @@ for _, r := range rates {
 
 ### Networks and channels
 
-Discover supported networks and payment channels (mobile money, bank transfer, etc.), optionally filtered by ISO country code.
+Discover supported networks and payment channels (mobile money, bank transfer, etc.), optionally filtered by ISO country code. The channel filter, `Country`, is optional; leave it empty to list every channel.
 
 ```go
 // Supported networks
 networks, err := client.Networks.List(ctx, "GH")
 
 // Payment channels
-channels, err := client.Networks.Channels(ctx, "GH")
+channels, err := client.ReferenceData.ListChannels(ctx, yellowcard.ChannelListParams{Country: "GH"})
 for _, ch := range channels {
     fmt.Printf("%s — %s (%s, %s)\n", ch.ID, ch.ChannelType, ch.Currency, ch.Status)
 }
