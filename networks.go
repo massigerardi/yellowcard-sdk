@@ -1,7 +1,10 @@
 package yellowcard
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
+	"fmt"
 	"net/url"
 )
 
@@ -29,16 +32,38 @@ const (
 	NetworkStatusInactive NetworkStatus = "inactive"
 )
 
+// NetworkCode is a network or bank code. The API sends either a single code
+// string, decoded into Value, or an object of per-branch codes keyed by branch
+// name, decoded into Branches. Only one of the two is set.
+type NetworkCode struct {
+	Value    string
+	Branches map[string]string
+}
+
+// UnmarshalJSON decodes a code string into Value or an object of per-branch
+// codes into Branches.
+func (c *NetworkCode) UnmarshalJSON(data []byte) error {
+	target := any(&c.Value)
+	if bytes.HasPrefix(data, []byte("{")) {
+		target = &c.Branches
+	}
+	if err := json.Unmarshal(data, target); err != nil {
+		return fmt.Errorf("yellowcard: invalid network code %s: %w", data, err)
+	}
+	return nil
+}
+
 // Network is a bank, mobile-money or app network as returned by
 // GET /business/networks. Use ID as the networkId when building a destination.
-// Code may be a per-branch code, and ChannelType is empty for app networks.
+// Code holds either one code or per-branch codes, and ChannelType is empty for
+// app networks.
 type Network struct {
 	ID                       string            `json:"id"`
 	Name                     string            `json:"name"`
 	Country                  string            `json:"country"` // ISO-3166 alpha-2
 	ChannelIDs               []string          `json:"channelIds"`
 	TempDisabledFor          []string          `json:"tempDisabledFor"`
-	Code                     string            `json:"code"` // network or bank code, possibly per branch
+	Code                     NetworkCode       `json:"code"`
 	AccountNumberType        AccountNumberType `json:"accountNumberType"`
 	Status                   NetworkStatus     `json:"status"` // filter out NetworkStatusInactive
 	BankID                   string            `json:"bankId"`

@@ -41,7 +41,7 @@ func TestReferenceDataService_ListNetworks(t *testing.T) {
 		{"ID", network.ID, "018f2c9a-3b7e-7c21-a9d4-2f6b1e8c0a55"},
 		{"Name", network.Name, "First Bank of Nigeria"},
 		{"Country", network.Country, "NG"},
-		{"Code", network.Code, "FIRSTBANK"},
+		{"Code.Value", network.Code.Value, "FIRSTBANK"},
 		{"BankID", network.BankID, "011"},
 		{"SeerbitID", network.SeerbitID, "58"},
 	}
@@ -137,6 +137,33 @@ func TestNetwork_DecodesFieldsMissingFromSpecExample(t *testing.T) {
 	}
 	if unknownStatusNetwork.Status != NetworkStatus("paused") {
 		t.Errorf("Status = %q, want %q", unknownStatusNetwork.Status, "paused")
+	}
+}
+
+func TestNetwork_DecodesCodeString(t *testing.T) {
+	var network Network
+	if err := json.Unmarshal([]byte(`{"code":"FIRSTBANK"}`), &network); err != nil {
+		t.Fatal(err)
+	}
+	if network.Code.Value != "FIRSTBANK" {
+		t.Errorf("Code.Value = %q, want %q", network.Code.Value, "FIRSTBANK")
+	}
+	if network.Code.Branches != nil {
+		t.Errorf("Code.Branches = %v, want nil", network.Code.Branches)
+	}
+}
+
+func TestNetwork_DecodesPerBranchCodes(t *testing.T) {
+	var network Network
+	if err := json.Unmarshal([]byte(`{"code":{"Changamwe":"52","Migori":"34"}}`), &network); err != nil {
+		t.Fatal(err)
+	}
+	expectedBranches := map[string]string{"Changamwe": "52", "Migori": "34"}
+	if !reflect.DeepEqual(network.Code.Branches, expectedBranches) {
+		t.Errorf("Code.Branches = %v, want %v", network.Code.Branches, expectedBranches)
+	}
+	if network.Code.Value != "" {
+		t.Errorf("Code.Value = %q, want empty", network.Code.Value)
 	}
 }
 
