@@ -14,6 +14,7 @@ All notable changes to this project are documented in this file. The format is b
 - Credential redaction in `fmt` and `slog` output of `Client`.
 - `docs/GAP-REPORT.md` and `docs/CONTRACT-DECISIONS.md`.
 - `ReferenceData` service with `ListRates` and `RateListParams` (optional `currency` and `locale`).
+- `ReferenceData.ListCryptoChannels` lists crypto channels (`GET /business/channels/crypto`) as `CryptoChannel` values, with `Networks` keyed by network name and buy/sell limits per local currency as `Amount`.
 
 ### Changed
 
