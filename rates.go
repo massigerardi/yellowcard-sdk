@@ -2,36 +2,49 @@ package yellowcard
 
 import (
 	"context"
-	"fmt"
 	"net/url"
-	"time"
 )
-
-// RatesService handles exchange rate lookups.
-type RatesService struct{ client *httpClient }
 
 const pathRates = "/business/rates"
 
-// Rate represents a currency exchange rate quote.
+// Rate is an exchange rate quote. Buy and Sell are local-currency units per
+// 1 USD, inclusive of margin. UpdatedAt arrives as Unix milliseconds (CD-8).
 type Rate struct {
-	Buy       float64   `json:"buy"`
-	Sell      float64   `json:"sell"`
+	Buy       Amount    `json:"buy"`
+	Sell      Amount    `json:"sell"`
 	Locale    string    `json:"locale"`
-	RateId    string    `json:"rateId"`
+	RateID    string    `json:"rateId"`
 	Code      string    `json:"code"`
-	UpdatedAt time.Time `json:"updatedAt"`
+	UpdatedAt Timestamp `json:"updatedAt"`
 }
 
-// List returns current exchange rates, optionally filtered.
-func (s *RatesService) List(ctx context.Context, currency string) ([]Rate, error) {
-	if currency == "" {
-		return nil, fmt.Errorf("currency is required")
+// RateListParams filters ListRates. Both fields are optional, and an empty
+// field is not sent (CD-27). Currency is a currency code such as NGN, and
+// Locale is a locale or country code such as NG.
+type RateListParams struct {
+	Currency string
+	Locale   string
+}
+
+// values returns the non-empty filters as query parameters.
+func (p RateListParams) values() url.Values {
+	query := url.Values{}
+	if p.Currency != "" {
+		query.Set("currency", p.Currency)
 	}
-	q := url.Values{}
-	q.Set("currency", currency)
+	if p.Locale != "" {
+		query.Set("locale", p.Locale)
+	}
+	return query
+}
+
+// ListRates returns the current exchange rates, optionally filtered by
+// currency and locale.
+// https://sandbox.api.yellowcard.io/business/rates
+func (s *ReferenceDataService) ListRates(ctx context.Context, params RateListParams) ([]Rate, error) {
 	path := pathRates
-	if len(q) > 0 {
-		path += "?" + q.Encode()
+	if query := params.values().Encode(); query != "" {
+		path += "?" + query
 	}
 	var resp struct {
 		Rates []Rate `json:"rates"`
