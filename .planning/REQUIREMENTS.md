@@ -27,7 +27,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **FND-01**: Module declares `go 1.26` and depends on `github.com/shopspring/decimal` v1.6.0 as its only runtime dependency. Build, vet and offline tests pass on Go 1.26 and 1.27.
 - [x] **FND-02**: Every request is signed with `YcHmacV1` over the exact path and body bytes of the request actually sent. The body hash is appended only for POST/PUT requests that have a body. One timestamp string is used in both the header and the signature. Known-answer vectors generated outside Go (openssl) in `testdata/` pin the result.
 - [x] **FND-03**: Developer creates a client with `New(apiKey, secretKey, opts...) (*Client, error)`. It validates the base URL (https only, except localhost) and strips trailing slashes. `WithSandbox()` targets `https://sandbox.api.yellowcard.io`. The default HTTP client has a 30s timeout. The client sends a versioned `User-Agent`, never follows redirects, and caps response body size.
-- [ ] **FND-04**: Developer gets `*APIError{StatusCode, Code, Message, RawBody, Method, Path}` for HTTP >= 400. `StatusCode` always comes from the HTTP response, never from the body. `IsNotFound`, `IsUnauthorized`, `IsForbidden`, `IsValidation`, `IsInvalidState` and `IsExpired` also work on wrapped errors.
+- [x] **FND-04**: Developer gets `*APIError{StatusCode, Code, Message, RawBody, Method, Path}` for HTTP >= 400. `StatusCode` always comes from the HTTP response, never from the body. `IsNotFound`, `IsUnauthorized`, `IsForbidden`, `IsValidation`, `IsInvalidState` and `IsExpired` also work on wrapped errors.
 - [x] **FND-05**: Developer works with an `Amount` type (wraps `decimal.Decimal`). It decodes JSON numbers and strings, encodes as a JSON number, and never touches the decimal package's global settings. Developer also works with a `Timestamp` type that decodes both Unix-millisecond and ISO-8601 values.
 - [x] **FND-06**: Shared enums (`Status`, `EventType`, `ChannelType`, `CustomerType`, `AccountType`) are open-set string types with type-prefixed constants. Unknown values decode without error. Request fields that must be sent when `false` (`directSettlement`, `active`) use one documented pattern.
 - [x] **FND-07**: Every user-supplied path segment is escaped with `url.PathEscape`, and every query is built with `url.Values`. Endpoint paths are exact constants, including trailing slashes (for example `/business/sends/` vs `/business/sends/{id}`). Existing services are migrated to this pattern.
@@ -187,7 +187,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | FND-01 | Phase 1 | Complete |
 | FND-02 | Phase 1 | Complete |
 | FND-03 | Phase 1 | Complete |
-| FND-04 | Phase 1 | Pending |
+| FND-04 | Phase 1 | Complete |
 | FND-05 | Phase 1 | Complete |
 | FND-06 | Phase 1 | Complete |
 | FND-07 | Phase 1 | Complete |
