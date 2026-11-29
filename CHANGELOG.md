@@ -28,6 +28,7 @@ All notable changes to this project are documented in this file. The format is b
 - `Client.Networks.Channels` replaced by `Client.ReferenceData.ListChannels` (breaking).
 - `Channel` now decodes every documented field of `GET /business/channels` (vendor, ramp type, channel type, fees and limits as `Amount`, settlement, statuses, Unix-ms timestamps); `Name` and `Type` were removed (breaking).
 - `Client.Networks`/`NetworksService.List` replaced by `Client.ReferenceData.ListNetworks` and `NetworkListParams` (optional `country` and `channelId`); it decodes the `networks` envelope, and `Network` now carries every documented field with `Timestamp` times, `ID`/`ChannelIDs` naming and the new `NetworkStatus` and `AccountNumberType` enums (breaking).
+- `Client.Accounts`/`AccountsService.List` replaced by `Client.ReferenceData.ListAccountBalances` (breaking); `Account` is renamed `AccountBalance`, `Available` is `Amount` instead of `float64`, and `CurrencyType` is the new open-set `CurrencyType` enum (`fiat`, `crypto`, `stock`).
 
 ### Fixed
 
