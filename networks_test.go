@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"os"
+	"path/filepath"
 	"reflect"
 	"testing"
 	"time"
@@ -235,4 +237,43 @@ func firstNetworkChannelID(networks []Network) string {
 		}
 	}
 	return ""
+}
+
+func TestNetworkModel(t *testing.T) {
+	t.Run("Unmarshal network", func(t *testing.T) {
+		filepath := filepath.Join("mockdata", "network.json")
+		var network Network
+		content, err := os.ReadFile(filepath)
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		err = json.Unmarshal(content, &network)
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		if network.ID == "" {
+			t.Error("ID should not be empty")
+		}
+	})
+	t.Run("Unmarshal networks", func(t *testing.T) {
+		filepath := filepath.Join("mockdata", "networks.json")
+		var networks struct {
+			Networks []Network `json:"networks"`
+		}
+		content, err := os.ReadFile(filepath)
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		err = json.Unmarshal(content, &networks)
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		if networks.Networks == nil || len(networks.Networks) == 0 {
+			t.Error("Networks should not be empty")
+		}
+	})
 }
