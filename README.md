@@ -77,7 +77,7 @@ for _, ch := range channels {
 
 ### Country config
 
-Get the receive and send availability, limits and channel types for one country and currency. Both `Country` and `Currency` are required; an empty value fails locally with a `*ValidationError` before any request is sent, and a `ReceiveMax`/`SendMax` of 0 means unlimited.
+Both `Country` and `Currency` are required, an empty value fails locally with a `*ValidationError` before any request is sent, and a `ReceiveMax`/`SendMax` of 0 means unlimited.
 
 ```go
 config, err := client.ReferenceData.GetCountryConfig(ctx, yellowcard.CountryConfigGetParams{Country: "NG", Currency: "NGN"})
