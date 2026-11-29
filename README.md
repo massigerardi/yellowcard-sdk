@@ -118,12 +118,14 @@ payment, err = client.Payments.Cancel(ctx, payment.Id)
 payment, err = client.Payments.Refund(ctx, payment.Id)
 ```
 
-### Accounts
+### Account balances
+
+`ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `Amount`.
 
 ```go
-accounts, err := client.Accounts.List(ctx)
-for _, a := range accounts {
-    fmt.Printf("%s: %.2f %s\n", a.CurrencyType, a.Available, a.Currency)
+balances, err := client.ReferenceData.ListAccountBalances(ctx)
+for _, b := range balances {
+    fmt.Printf("%s: %s %s\n", b.CurrencyType, b.Available, b.Currency)
 }
 ```
 

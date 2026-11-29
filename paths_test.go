@@ -93,9 +93,9 @@ func TestServicePaths_ReferenceData(t *testing.T) {
 			wantURI:    "/business/channels",
 		},
 		{
-			name: "Accounts.List",
+			name: "ReferenceData.ListAccountBalances",
 			call: func(ctx context.Context, client *httpClient) error {
-				_, err := (&AccountsService{client: client}).List(ctx)
+				_, err := (&ReferenceDataService{client: client}).ListAccountBalances(ctx)
 				return err
 			},
 			wantMethod: http.MethodGet,
