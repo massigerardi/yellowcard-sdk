@@ -33,7 +33,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **FND-07**: Every user-supplied path segment is escaped with `url.PathEscape`, and every query is built with `url.Values`. Endpoint paths are exact constants, including trailing slashes (for example `/business/sends/` vs `/business/sends/{id}`). Existing services are migrated to this pattern.
 - [x] **FND-08**: Offline test harness: a route-based fake server serves verbatim spec JSON from `testdata/` and checks each request's signature with an independent reference signer. The pattern is documented so every later requirement's tests use it.
 - [x] **FND-09**: Sandbox test harness: `internal/dotenv` loads `.env.test`, and variables already set in the environment win. Sandbox tests run only with `YC_SANDBOX=1` (mutating tests also need `YC_SANDBOX_WRITE=1`) and skip with a clear message otherwise. A `uniqueSequenceID(t)` helper is provided, and `.env.test.example` is committed.
-- [ ] **FND-10**: Developer can call any endpoint through an exported signed `Client.Do(ctx, method, path, body, out)`. A sandbox test proves that a signed GET (`/business/account`) succeeds against the sandbox. This is the foundations gate.
+- [x] **FND-10**: Developer can call any endpoint through an exported signed `Client.Do(ctx, method, path, body, out)`. A sandbox test proves that a signed GET (`/business/account`) succeeds against the sandbox. This is the foundations gate.
 - [x] **FND-11**: `Client` and every credential-bearing type never print the secret key through `%v`, `%+v`, `%#v` or `slog`. Tests check each formatter.
 
 ### Reference Data (Payments API docs section)
@@ -193,7 +193,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | FND-07 | Phase 1 | Complete |
 | FND-08 | Phase 1 | Complete |
 | FND-09 | Phase 1 | Complete |
-| FND-10 | Phase 1 | Pending |
+| FND-10 | Phase 1 | Complete |
 | FND-11 | Phase 1 | Complete |
 | REF-01 | Phase 2 | Pending |
 | REF-02 | Phase 2 | Pending |
