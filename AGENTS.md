@@ -72,6 +72,9 @@ Variables already set in the environment take precedence over `.env.test`.
   helper (CD-14).
 - Escape every user-supplied path segment with `url.PathEscape`. Build every
   query with `url.Values`. Paths are exact constants, including trailing slashes.
+- `url.PathEscape` leaves an empty string, `.` and `..` unchanged, so service
+  methods reject an empty or dot-segment ID with `*ValidationError` before they
+  build the path.
 - The SDK never retries requests, never auto-generates `sequenceId`, never
   caches, never logs.
 - No new runtime dependencies beyond `shopspring/decimal` without a recorded
@@ -88,6 +91,22 @@ Variables already set in the environment take precedence over `.env.test`.
 - Enum constants are prefixed with their type (`StatusComplete`,
   `ChannelTypeBank`, `EventTypeSendComplete`), never bare words like `Retail`.
 - Go initialisms: `ID`, `URL`, `API` (`SequenceID`, not `SequenceId`).
+
+## Code style
+
+- D-01: Write the minimum code, with no speculative abstractions. Make
+  surgical edits.
+- D-02: Keep functions and files small and cohesive. State the trade-offs
+  before a non-obvious architecture change.
+- D-03: A function does one thing. Names say what a variable contains or what
+  a function does. No abbreviations except Go initialisms (`ID`, `URL`, `API`)
+  and the existing receiver names.
+- D-04: No commented-out code. Handle every error explicitly.
+- D-05: Keep files under 300 lines. Group imports stdlib / external / internal.
+
+Two exceptions to "handle every error" are accepted: ignoring the return of
+`hash.Hash.Write` (documented never to fail), and `defer resp.Body.Close()`
+after the body has been fully read.
 
 ## Testing rules (reviewers enforce these)
 
@@ -107,6 +126,27 @@ Variables already set in the environment take precedence over `.env.test`.
 6. Mutation check: flipping one JSON tag or path segment must make a test fail.
 7. Credentials and PII must not appear in `%v`, `%+v`, `%#v` or `slog` output.
    Test each formatter for types that carry them.
+
+### Fake server and fixtures
+
+- Spec fixtures live in `testdata/spec/<operation-slug>.json`, where the slug
+  is the docs page slug, e.g. `get-account`.
+- A fixture is copied verbatim from the spec's response example. When the spec
+  has only per-property `example` values, the fixture is assembled from exactly
+  those values, with nothing invented.
+- Signing vectors live in `testdata/signing/`, with `generate.sh` as
+  provenance.
+- Routes are a `map[string]fakeRoute` keyed exactly `METHOD /escaped/path`,
+  with no query and a significant trailing slash. Each route has a status and
+  a fixture path relative to `testdata/`.
+- `newFakeServer(t, routes)` returns a `*Client` built by `New` plus the
+  `*fakeServer`.
+- Request bodies are asserted by decoding `recorded()[i].Body` into
+  `map[string]any`.
+- `refSign` verifies every request, so an unknown route or a bad signature
+  fails the test. Never add a bypass.
+- New test helpers need names that are unique within package `yellowcard`,
+  because parallel factory jobs share the package.
 
 ## Definition of Done (per requirement)
 
