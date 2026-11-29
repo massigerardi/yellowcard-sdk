@@ -45,6 +45,7 @@ Sandbox (opt-in, hits `https://sandbox.api.yellowcard.io`):
 cp .env.test.example .env.test   # fill in YC_API_KEY / YC_SECRET_KEY (never commit .env.test)
 YC_SANDBOX=1 go test -count=1 -run Sandbox ./...
 YC_SANDBOX=1 YC_SANDBOX_WRITE=1 go test -count=1 -run Sandbox ./...   # also state-changing tests
+go run ./examples/referencedata   # human-run smoke check, from the repository root, uses .env.test
 ```
 
 Always use `-count=1` for sandbox runs (the test cache would replay stale passes).

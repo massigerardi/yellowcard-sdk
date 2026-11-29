@@ -232,6 +232,18 @@ cd examples/quickstart
 go run main.go
 ```
 
+The Reference Data example calls every `ReferenceData` method against the
+sandbox and prints NGN rates, active NG channels and networks, crypto channels,
+the NG/NGN country config and your account balances. It only targets the
+sandbox. Run it from the repository root:
+
+```bash
+cp .env.test.example .env.test   # fill in your sandbox YC_API_KEY and YC_SECRET_KEY
+go run ./examples/referencedata
+```
+
+Variables already exported in the shell win over `.env.test`.
+
 ## License
 
 See [LICENSE](LICENSE.md).
