@@ -43,7 +43,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **REF-03**: Developer can list crypto channels (`GET /business/channels/crypto`), with the networks map keyed by network name.
 - [x] **REF-04**: Developer can list networks with optional country and channelId filters (`GET /business/networks`), decoding the `{"networks": [...]}` envelope.
 - [ ] **REF-05**: Developer can get the per-country payment config for a country and currency (`GET /business/country/config`). Both values are required and validated locally.
-- [ ] **REF-06**: Developer can get account balances (`GET /business/account`), with each balance as an `Amount` and its currency type.
+- [x] **REF-06**: Developer can get account balances (`GET /business/account`), with each balance as an `Amount` and its currency type.
 - [ ] **REF-07**: Developer can run `examples/referencedata` against the sandbox using `.env.test`.
 
 ### Receives (Africa)
@@ -200,7 +200,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | REF-03 | Phase 2 | Complete |
 | REF-04 | Phase 2 | Complete |
 | REF-05 | Phase 2 | Pending |
-| REF-06 | Phase 2 | Pending |
+| REF-06 | Phase 2 | Complete |
 | REF-07 | Phase 2 | Pending |
 | RCV-01 | Phase 3 | Pending |
 | RCV-02 | Phase 3 | Pending |
