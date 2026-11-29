@@ -18,7 +18,10 @@
 // docs/CONTRACT-DECISIONS.md CD-14.
 package yellowcard
 
-import "errors"
+import (
+	"context"
+	"errors"
+)
 
 const (
 	// DefaultBaseURL is the production API origin.
@@ -62,4 +65,14 @@ func New(apiKey, secretKey string, opts ...Option) (*Client, error) {
 	c.Networks = &NetworksService{client: hc}
 	c.Accounts = &AccountsService{client: hc}
 	return c, nil
+}
+
+// Do sends a signed request to any endpoint, including ones the SDK does not
+// wrap yet. path must start with /, include the /business prefix and use
+// already-escaped segments (url.PathEscape). A query string is allowed and is
+// never signed (CD-1, CD-22). A non-nil body is JSON-encoded once, and a
+// non-nil out receives the decoded JSON response. A non-2xx response returns
+// *APIError. Do never retries.
+func (c *Client) Do(ctx context.Context, method, path string, body, out any) error {
+	return c.http.do(ctx, method, path, body, out)
 }

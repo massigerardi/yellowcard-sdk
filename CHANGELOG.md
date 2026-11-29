@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to this project are documented in this file. The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- `Client.Do` sends a signed request to any endpoint, with the path checked before any request is built.
+- `Amount` and `Timestamp` types for money and time fields.
+- `Status`, `EventType`, `ChannelType`, `CustomerType` and `AccountType` open-set enums with type-prefixed constants.
+- `IsForbidden`, `IsValidation`, `IsInvalidState` and `IsExpired` predicates and the `ValidationError` type.
+- `RawBody`, `Method` and `Path` fields on `APIError`.
+- Credential redaction in `fmt` and `slog` output of `Client`.
+- `docs/GAP-REPORT.md` and `docs/CONTRACT-DECISIONS.md`.
+
+### Changed
+
+- `New` now returns `(*Client, error)` and validates the base URL (breaking).
+- The module requires Go 1.26 and depends on `shopspring/decimal` v1.6.0.
+- Requests send a `User-Agent`, never follow redirects, cap response bodies at 10 MiB and time out after 30s by default.
+- `IsNotFound` and the other predicates now match wrapped errors.
+
+### Fixed
+
+- Request signing covers the exact path and body sent: the query is excluded, the body hash is added only for POST or PUT with a body, and the timestamp is millisecond UTC.
+- The sandbox host is `sandbox.api.yellowcard.io`.
+- The receive sequence-id and list paths match the spec.
+- Path segments and queries are escaped.
+- `APIError.StatusCode` always comes from the HTTP response.
+
+### Removed
+
+- The bare constants `Retail`, `Institution`, `Bank` and `Momo` (use `CustomerTypeRetail`, `CustomerTypeInstitution`, `ChannelTypeBank` and `ChannelTypeMomo`).

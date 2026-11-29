@@ -112,6 +112,15 @@ for _, a := range accounts {
 }
 ```
 
+### Any endpoint
+
+`Client.Do` sends a signed request to any endpoint, including ones the SDK does not wrap yet. The path must start with `/`, include the `/business` prefix and use already-escaped segments (`url.PathEscape`); a query string is allowed and is never signed. A non-2xx response returns `*APIError`, and `Do` never retries.
+
+```go
+var out map[string]any
+err := client.Do(ctx, http.MethodGet, "/business/account", nil, &out)
+```
+
 ## Error handling
 
 Every non-2xx response is returned as `*yellowcard.APIError` with these fields:
