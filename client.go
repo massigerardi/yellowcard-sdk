@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 	"time"
 )
 
@@ -49,6 +50,9 @@ func refuseRedirect(*http.Request, []*http.Request) error {
 // do executes an authenticated API request and decodes the JSON response into out.
 // Pass nil body for GET/DELETE requests. Pass a non-nil value to serialize as JSON.
 func (c *httpClient) do(ctx context.Context, method, path string, body, out any) error {
+	if !strings.HasPrefix(path, "/") {
+		return fmt.Errorf("yellowcard: path %q must start with /", path)
+	}
 	var bodyBytes []byte
 	if body != nil {
 		var err error
@@ -58,6 +62,7 @@ func (c *httpClient) do(ctx context.Context, method, path string, body, out any)
 		}
 	}
 
+	// String joining, not url.Parse, keeps a //host path on the configured host.
 	req, err := http.NewRequestWithContext(ctx, method, c.baseURL+path, bytes.NewReader(bodyBytes))
 	if err != nil {
 		return fmt.Errorf("yellowcard: build request: %w", err)
