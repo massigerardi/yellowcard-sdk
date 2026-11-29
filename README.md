@@ -45,6 +45,19 @@ for _, r := range rates {
 }
 ```
 
+### Crypto channels
+
+List the supported crypto assets; each channel's `Networks` map is keyed by network name, such as `TRC20`.
+
+```go
+cryptoChannels, err := client.ReferenceData.ListCryptoChannels(ctx)
+for _, ch := range cryptoChannels {
+    for name, network := range ch.Networks {
+        fmt.Printf("%s on %s: address must match %s\n", ch.Code, name, network.AddressRegex)
+    }
+}
+```
+
 ### Networks and channels
 
 Discover supported networks and payment channels (mobile money, bank transfer, etc.), optionally filtered by ISO country code. The channel filter, `Country`, is optional; leave it empty to list every channel.

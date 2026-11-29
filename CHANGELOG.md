@@ -16,6 +16,7 @@ All notable changes to this project are documented in this file. The format is b
 - `ReferenceData` service with `ListRates` and `RateListParams` (optional `currency` and `locale`).
 - `ReferenceData.ListChannels` and `ChannelListParams` (optional `country`).
 - `RampType`, `ChannelStatus` and `SettlementType` open-set enums for payment channels.
+- `ReferenceData.ListCryptoChannels` lists crypto channels (`GET /business/channels/crypto`) as `CryptoChannel` values, with `Networks` keyed by network name and buy/sell limits per local currency as `Amount`.
 
 ### Changed
 
