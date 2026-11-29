@@ -48,27 +48,27 @@ func TestServicePaths_ReferenceData(t *testing.T) {
 			wantURI:    "/business/rates?currency=USD",
 		},
 		{
-			name: "Networks.List no country",
+			name: "ReferenceData.ListNetworks no country",
 			call: func(ctx context.Context, client *httpClient) error {
-				_, err := (&NetworksService{client: client}).List(ctx, "")
+				_, err := (&ReferenceDataService{client: client}).ListNetworks(ctx, NetworkListParams{})
 				return err
 			},
 			wantMethod: http.MethodGet,
 			wantURI:    "/business/networks",
 		},
 		{
-			name: "Networks.List country",
+			name: "ReferenceData.ListNetworks country",
 			call: func(ctx context.Context, client *httpClient) error {
-				_, err := (&NetworksService{client: client}).List(ctx, "GH")
+				_, err := (&ReferenceDataService{client: client}).ListNetworks(ctx, NetworkListParams{Country: "GH"})
 				return err
 			},
 			wantMethod: http.MethodGet,
 			wantURI:    "/business/networks?country=GH",
 		},
 		{
-			name: "Networks.List country needing escape",
+			name: "ReferenceData.ListNetworks country needing escape",
 			call: func(ctx context.Context, client *httpClient) error {
-				_, err := (&NetworksService{client: client}).List(ctx, "G&H=")
+				_, err := (&ReferenceDataService{client: client}).ListNetworks(ctx, NetworkListParams{Country: "G&H="})
 				return err
 			},
 			wantMethod: http.MethodGet,
