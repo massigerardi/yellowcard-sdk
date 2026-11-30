@@ -170,6 +170,24 @@ default:
 }
 ```
 
+List: `client.Receives.List` sends `GET /business/receives/` and returns the receives in the order the server sends them. The server lists the last 24 hours unless both `StartDate` and `EndDate` are set. Zero-value filters are not sent, so the server applies its own defaults (100 per page, sorted by `createdAt`, newest first).
+
+```go
+collections, err := client.Receives.List(ctx, yellowcard.ReceiveListParams{
+    StartDate: time.Now().Add(-7 * 24 * time.Hour),
+    EndDate:   time.Now(),
+    PerPage:   20,
+    SortBy:    yellowcard.DateFieldCreatedAt,
+    OrderBy:   yellowcard.SortOrderDesc,
+})
+if err != nil {
+    log.Fatal(err)
+}
+for _, collection := range collections {
+    fmt.Println(collection.ID, collection.Status, collection.CreatedAt)
+}
+```
+
 ### Account balances
 
 `ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `Amount`.
