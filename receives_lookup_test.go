@@ -114,7 +114,9 @@ func TestReceivesService_GetRejectsUnsafeID(t *testing.T) {
 // TestReceivesService_GetNotFound uses spec/receive-not-found.json, which is
 // assembled from the per-property examples of the get-receive 404 schema
 // (code NotFoundError, message "resource not found"), because the spec has no
-// full 404 response example.
+// full 404 response example. The sandbox sends code CollectionNotFoundError
+// instead (2026-11-30, recorded in the CD Error codes table). IsNotFound is
+// status-based (CD-15), so both codes match it.
 func TestReceivesService_GetNotFound(t *testing.T) {
 	const wantURI = "/business/receive/1239227d-f33a-4d7a-8520-0a0cf41988fb"
 	client, server := newFakeServer(t, map[string]fakeRoute{
