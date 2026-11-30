@@ -131,6 +131,21 @@ if yellowcard.IsNotFound(err) {
 }
 ```
 
+Accept and deny: a receive submitted without `ForceAccept` waits in `pending_approval` until you accept it. `Accept` releases it for processing, and `Deny` moves it to `denied`. Both send a POST with no body and return the updated `Collection`. A receive in the wrong state returns an error for which `yellowcard.IsInvalidState` is true.
+
+```go
+collection, err := client.Receives.Accept(ctx, id)
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println(collection.Status)
+
+collection, err = client.Receives.Deny(ctx, id)
+if yellowcard.IsInvalidState(err) {
+    // the receive is no longer awaiting approval
+}
+```
+
 Cancel and refund: `Cancel` cancels a receive that is `pending` or `processing` (if the payment arrives after the cancel, YellowCard refunds it), and `Refund` refunds a `complete` receive to the payer. Both send a POST with no body and return the updated `Collection`. A receive in any other state returns an error for which `yellowcard.IsInvalidState` is true. That error is also a 400, so check `IsInvalidState` before `IsValidation`.
 
 ```go
