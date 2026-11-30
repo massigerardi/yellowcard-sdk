@@ -131,6 +131,21 @@ if yellowcard.IsNotFound(err) {
 }
 ```
 
+Accept and deny: a receive submitted without `ForceAccept` waits in `pending_approval` until you accept it. `Accept` releases it for processing, and `Deny` moves it to `denied`. Both send a POST with no body and return the updated `Collection`. A receive in the wrong state returns an error for which `yellowcard.IsInvalidState` is true.
+
+```go
+collection, err := client.Receives.Accept(ctx, id)
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println(collection.Status)
+
+collection, err = client.Receives.Deny(ctx, id)
+if yellowcard.IsInvalidState(err) {
+    // the receive is no longer awaiting approval
+}
+```
+
 ### Account balances
 
 `ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `Amount`.

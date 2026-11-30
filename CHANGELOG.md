@@ -23,6 +23,7 @@ All notable changes to this project are documented in this file. The format is b
 - `Client.Receives` (`ReceivesService`) for the Receives docs section, and the `Collection` response type with every documented receive field (`CollectionRecipient`, `CollectionSource`, `CollectionBankInfo`, `CollectionTravelRuleData`, `CollectionMetaData`, `ReceiveSettlementInfo`).
 - `ReceivesService.Submit` submits a receive (`POST /business/receive`) with the Africa request shape `ReceiveSubmitParams` (with `ReceiveRecipient` and `ReceiveSource`); the public `ReceiveSubmitParams.Validate` checks required fields, the request enums, amount xor localAmount, the momo source, `redirectUrl` and `settlementInfo` locally, and Submit sends nothing when it fails.
 - `ReceivesService.Get` and `ReceivesService.GetBySequenceID` get a receive by ID (`GET /business/receive/{id}`) or by sequence ID (`GET /business/receive/sequence-id/{id}`), with no `/v2` prefix; a 404 matches `IsNotFound`.
+- `ReceivesService.Accept` and `ReceivesService.Deny` accept or deny a receive awaiting approval (`POST /business/receive/{id}/accept|deny`) with a bodyless POST, returning the updated `Collection`.
 
 ### Changed
 
