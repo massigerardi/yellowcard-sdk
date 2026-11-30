@@ -1,0 +1,193 @@
+# Yellow Card Payments API Documentation
+
+> Yellow Card’s Payment API enables foreign enterprises to automatically disburse fiat money to their African customers.
+
+## Guides: Getting Started
+- [Welcome to Yellow Card](https://docs.yellowcard.engineering/docs/getting-started.md): Here, you'll find complete API references, step-by-step guides, and end-to-end workflow examples to help you integrate our payment infrastructure quickly and confidently.
+- [Onboard with us](https://docs.yellowcard.engineering/docs/getting-started-api.md): A guide to kick start your partnership with Yellow Card.
+- [Getting Started](https://docs.yellowcard.engineering/docs/getting-started-1.md): This guide walks you through the essential steps to start using Yellow Card's API - from securing your account to making your first API call. Follow these steps in order to set up your development…
+- [Going Live](https://docs.yellowcard.engineering/docs/go-live-api.md): A helpful list of checks to perform before launching your Yellow Card integration.
+
+## Guides: THE BASICS
+- [Making a Receive](https://docs.yellowcard.engineering/docs/making-a-collection.md): A comprehensive guide for building an effortless user experience to enable you to receive local fiat from your customers.
+- [Making a Send](https://docs.yellowcard.engineering/docs/disbursement-user-journey.md): A comprehensive guide for building an effortless user experience to enable you to send local fiat to your customers.
+
+## Guides: Use Cases
+- [Send Cross-Border Remittances](https://docs.yellowcard.engineering/docs/send-cross-border-remittances.md): Let your customers send money internationally at lower costs
+- [Pay Global Suppliers & Invoices](https://docs.yellowcard.engineering/docs/pay-global-suppliers-invoices.md): Settle international invoices without expensive wire transfers
+- [Accept Stablecoin payments](https://docs.yellowcard.engineering/docs/accept-stablecoin-payments.md): Let customers pay you directly in cryptocurrency
+- [Accept Local Currency Payments](https://docs.yellowcard.engineering/docs/accept-local-currency-payments.md): Collect local payments while holding value in stable assets
+- [Offer Dedicated Accounts to Your Clients](https://docs.yellowcard.engineering/docs/offer-dedicated-accounts.md): Give each client a unique account number, with a separate balance to collect into and pay out from
+- [Enable Customers To Buy & Sell Digital Assets](https://docs.yellowcard.engineering/docs/buy-sell-digital-assets.md): Let customers pay in local currency and receive digital assets or pay in digital asset and receive local currency.
+- [Enable Full Digital Asset Wallet Functionality](https://docs.yellowcard.engineering/docs/digital-asset-wallet-functionality.md): Offer complete digital asset management for your business or customers
+- [Manage Treasury and FX Conversions](https://docs.yellowcard.engineering/docs/manage-treasury-fx-conversions.md): Convert balances between Stablecoins and local currencies at a known rate
+- [Access to USD/EUR (Coming soon)](https://docs.yellowcard.engineering/docs/access-to-usdeur.md): Receive USD/EUR, or local currency from your customer and send USD/EUR to recipient
+
+## Guides: Supporting Documentation
+- [Authentication](https://docs.yellowcard.engineering/docs/authentication-api.md): Learn how to authenticate your API requests using API keys.
+- [Environments](https://docs.yellowcard.engineering/docs/environments-api.md)
+- [Sandbox Testing](https://docs.yellowcard.engineering/docs/sandbox-testing-api.md): A quick guide on how to complete an end-to-end test in the sandbox environment
+- [Coverage Map 🌍](https://docs.yellowcard.engineering/docs/coverage-api.md): We currently support over 20+ countries across Africa, Latin America, and Asia with various payment methods to allow customers the most convenient choice to on-and-off ramp.
+  - [Africa](https://docs.yellowcard.engineering/docs/africa.md): We currently support 20 countries in Africa with various payment methods to allow customers the most convenient choice to on and off ramp stables.
+  - [Latin America](https://docs.yellowcard.engineering/docs/latin-america.md)
+  - [Asia](https://docs.yellowcard.engineering/docs/asia.md): We currently support 6 countries in Asia for sends, with local bank transfer payouts in local currency as well as USD.
+- [Transaction Limits](https://docs.yellowcard.engineering/docs/api-transaction-limits.md): These are the minimum and maximum limits per transaction through the supported channels.
+- [Channels](https://docs.yellowcard.engineering/docs/channels-api.md): Understand our channels
+- [Networks](https://docs.yellowcard.engineering/docs/networks.md): Understand our Networks
+- [Using Rates Data](https://docs.yellowcard.engineering/docs/using-rates-data.md): Understanding our Rates
+- [KYC Metadata](https://docs.yellowcard.engineering/docs/kyc-metadata.md): To adhere to regulation we are required to collect the KYC metadata of the recipient (receives) and sender (sends). These customer details are only used for any official regulatory reasons.
+- [Webhooks](https://docs.yellowcard.engineering/docs/webhooks-api.md): Notifications for Transaction events
+- [Events](https://docs.yellowcard.engineering/docs/events-api.md): Events for the lifecycle of a payment
+- [Errors](https://docs.yellowcard.engineering/docs/errors-api.md): The Yellow Card API returns clear, structured error responses to help you quickly diagnose issues during integration or in production. Errors follow a consistent format and include an HTTP status…
+- [List Receive](https://docs.yellowcard.engineering/docs/list-collections-guide-api.md): Get a list of receive requests
+- [Payment Reasons](https://docs.yellowcard.engineering/docs/payment-reasons-api.md)
+- [Send and Receive Error Codes](https://docs.yellowcard.engineering/docs/error-codes.md)
+- [Cancellation & Refunds: Receive Requests](https://docs.yellowcard.engineering/docs/cancellation-refunds-collection-requests.md)
+
+## Guides: Features
+- [Request for Quote (RFQ)](https://docs.yellowcard.engineering/docs/request-for-quote.md): Convert your USD Stablecoins balance to local currency or visa versa with a customised quote.
+- [Convert Currencies](https://docs.yellowcard.engineering/docs/direct-settlement.md): Receive and send in local currency or crypocurrency in one transaction
+- [Convert Fiat Currencies](https://docs.yellowcard.engineering/docs/convert-fiat-currencies.md): Receive and send funds in local currency
+- [Wallet Infrastructure Guide](https://docs.yellowcard.engineering/docs/wallet-infrastructure-guide.md): Create and manage Stablecoin vaults
+  - [Travel rule for custody sends](https://docs.yellowcard.engineering/docs/travel-rule-for-custody-sends.md): Sending crypto out of a custody vault requires you to host an endpoint Yellow Card calls for your end customer's identity. This guide explains why.
+  - [The travel rule webhook](https://docs.yellowcard.engineering/docs/the-travel-rule-webhook.md): The contract your endpoint must implement for Yellow Card to resolve the originator on a custody send.
+  - [Gas fees and the Gas Station for custody sends](https://docs.yellowcard.engineering/docs/gas-station-for-custody-sends.md): How network (gas) fees work when you send crypto out of a custody vault, and how the Yellow Card Gas Station can cover them for you.
+- [Virtual Accounts](https://docs.yellowcard.engineering/docs/virtual-accounts.md): Receive and send USD, EUR, GBP and other local currencies through dedicated bank accounts.
+  - [Create Virtual Accounts](https://docs.yellowcard.engineering/docs/creating-a-virtual-account.md): Create and manage virtual bank accounts for your business.
+  - [Initiate Sends](https://docs.yellowcard.engineering/docs/initiating-sends.md): Send local and international currencies directly from your virtual accounts.
+  - [Webhooks](https://docs.yellowcard.engineering/docs/webhooks.md): Receive real-time notifications for virtual account status changes, receives, and sends.
+
+## Guides: SECURITY
+- [Integration Security Guide](https://docs.yellowcard.engineering/docs/integration-security-guide.md): Security Best Practices for Integrating Yellow Card's API
+
+## Guides: Dashboard
+- [Balance Top up and Pay out](https://docs.yellowcard.engineering/docs/settlement-api.md): Topping up your account balance and paying out any surplus balance.
+- [SSO](https://docs.yellowcard.engineering/docs/sso.md): Single Sign-On (SSO) Integration Guide for the Treasury Portal
+
+## Guides: GLOSSARY
+- [API Glossary](https://docs.yellowcard.engineering/docs/api-glossary.md): Understand our terminology
+
+## Guides: MCP Server
+- [MCP](https://docs.yellowcard.engineering/docs/mcp.md)
+
+## API Reference: Payments API
+- [Get Channels](https://docs.yellowcard.engineering/reference/get-channels.md): Lists the fiat payment channels (bank, mobile-money and OTC rails) available to the partner. `status` reflects the API-side availability; a `max` of `0` means the channel has no upper transaction…
+- [Get Networks](https://docs.yellowcard.engineering/reference/get-networks.md): Lists the payout/collection networks (banks and mobile-money operators) for a country or channel. Use the returned `id` as the `networkId` when building a destination.
+- [Get Rates](https://docs.yellowcard.engineering/reference/get-rates.md): Returns the partner buy/sell rates (local-currency units per 1 USD, inclusive of margin). Filter by currency or locale to narrow the results.
+- [Get Account Balances](https://docs.yellowcard.engineering/reference/get-account.md): Returns the partner available balances across fiat and crypto wallets.
+- [Resolve Bank Account](https://docs.yellowcard.engineering/reference/resolve-bank-account.md): Resolves a bank account number against a network to confirm the account holder name before creating a payout.
+- [Get API Quote](https://docs.yellowcard.engineering/reference/api-quote.md): Returns an indicative buy/sell quote for a crypto amount or local amount on a given channel, including the fee breakdown and applicable limits.
+- [Get Crypto Channels](https://docs.yellowcard.engineering/reference/get-channels-crypto.md): Lists the supported cryptocurrencies and their per-network configuration, including buy/sell limits per local currency.
+- [Get Country Config](https://docs.yellowcard.engineering/reference/get-country-config.md): Returns receive/send availability, per-ramp-type limits and supported channel types for a country + currency, aggregated from the active API channels. A `receiveMax`/`sendMax` of `0` means unlimited.
+
+## API Reference: Sends
+- [Submit Send Request - Africa](https://docs.yellowcard.engineering/reference/submit-send-africa.md): Pay out to bank and mobile-money recipients in Africa.
+- [Submit Send Request - LATAM](https://docs.yellowcard.engineering/reference/submit-send-latam.md): Pay out to recipients in Latin America.
+- [Submit Send Request - Asia](https://docs.yellowcard.engineering/reference/submit-send-asia.md): Pay out to recipients in Asia local-currency corridors.
+- [Submit Send Request - USD](https://docs.yellowcard.engineering/reference/submit-send-usd.md): Pay out USD to business recipients in Sri Lanka, Ecuador, Cambodia and Ethiopia.
+- [Accept Send Request](https://docs.yellowcard.engineering/reference/accept-send.md): Approves a payment awaiting approval and releases it for processing.
+- [Deny Send Request](https://docs.yellowcard.engineering/reference/deny-send.md): Rejects a payment awaiting approval; the payment moves to `denied` and no funds are moved.
+- [Fail Send Pending Liquidity](https://docs.yellowcard.engineering/reference/fail-pending-liquidity-send.md): Force-fails a payment that is stuck in `pending_liquidity` or `pending_provider`, moving it to `failed` so it can be retried or reconciled.
+- [Lookup Send](https://docs.yellowcard.engineering/reference/get-send.md): Retrieves a single payment by its Yellowcard ID.
+- [Lookup Send by sequenceId](https://docs.yellowcard.engineering/reference/get-send-by-sequence-id.md): Retrieves a payment by the partner-supplied `sequenceId` used when it was created.
+- [List Sends](https://docs.yellowcard.engineering/reference/list-sends.md): Lists payments, filterable by date range and sortable. Use the date and pagination query parameters to page through results.
+
+## API Reference: Receives
+- [Submit Receive Request - Africa](https://docs.yellowcard.engineering/reference/submit-receive-africa.md): Collect local currency from payers in Africa.
+- [Submit Receive Request - Latin America](https://docs.yellowcard.engineering/reference/submit-receive-latin-america.md): Collect local currency from payers in Latin America.
+- [Accept Receive Request](https://docs.yellowcard.engineering/reference/accept-receive.md): Approves a collection awaiting approval and releases it for processing.
+- [Deny Receive Request](https://docs.yellowcard.engineering/reference/deny-receive.md): Rejects a collection awaiting approval; it moves to `denied`.
+- [Cancel Receive Request](https://docs.yellowcard.engineering/reference/cancel-receive.md): Cancels a collection that has not yet completed; it moves to `cancelled`.
+- [Refund Receive Request](https://docs.yellowcard.engineering/reference/refund-receive.md): Refunds a completed collection back to the payer; the collection moves through `pending_refund` → `refund_processing` → `refunded`.
+- [Lookup Receive](https://docs.yellowcard.engineering/reference/get-receive.md): Retrieves a single collection by its Yellowcard ID.
+- [Lookup Receive by sequenceId](https://docs.yellowcard.engineering/reference/get-receive-by-sequence-id.md): Retrieves a collection by the partner-supplied `sequenceId` used when it was created.
+- [List Receives](https://docs.yellowcard.engineering/reference/list-receives.md): Lists collections, filterable by date range and sortable.
+
+## API Reference: Fiat Conversion
+- [Submit Fiat Conversion Request](https://docs.yellowcard.engineering/reference/initiate-fiat-conversion.md): Collects funds in one currency and disburses them in another in a single atomic request, using USD as the pivot. Creates a linked collection and payment; if either leg fails the other is expired.
+- [Accept/Deny Fiat Conversion Request](https://docs.yellowcard.engineering/reference/process-fiat-conversion.md): Accepts or denies a pending fiat settlement. `accept` releases the collection leg; `deny` denies the collection and marks the disbursement denied.
+- [Lookup Fiat Conversion by sequenceId](https://docs.yellowcard.engineering/reference/get-fiat-conversion.md): Retrieves the collection (`receive`) and payment (`send`) legs of a fiat settlement by the collection sequence ID.
+
+## API Reference: Fees
+- [Get Fee Config](https://docs.yellowcard.engineering/reference/get-transaction-fee-config.md): Returns the service and partner fee schedules that apply to a transaction type, country, currency and channel type.
+
+## API Reference: Webhooks
+- [Create Webhook](https://docs.yellowcard.engineering/reference/create-webhook.md): Registers a webhook endpoint. Set `state` to a specific payment state to fire only on that transition, or leave it empty to fire on all events.
+- [Update Webhook](https://docs.yellowcard.engineering/reference/update-webhook.md): Updates an existing webhook by ID.
+- [Delete Webhook](https://docs.yellowcard.engineering/reference/remove-webhook.md): Deletes a webhook endpoint by ID.
+- [List Webhooks](https://docs.yellowcard.engineering/reference/list-webhooks.md): Lists the partner registered webhook endpoints.
+
+## API Reference: Crypto Sends
+- [Submit Crypto Send Request](https://docs.yellowcard.engineering/reference/initiate-crypto-conversion.md): Converts fiat wallet balance to crypto and sends it — to an external wallet address, an internal receiving wallet, or as a walletless payout. External sends require `travelRuleInfo`.
+- [Lookup Crypto Send](https://docs.yellowcard.engineering/reference/get-crypto-conversion.md): Retrieves a single settlement by its ID.
+- [Lookup Crypto Send by sequenceId](https://docs.yellowcard.engineering/reference/get-crypto-conversion-by-sequence-id.md): Retrieves a settlement by the partner-supplied `sequenceId`.
+- [List Crypto Sends](https://docs.yellowcard.engineering/reference/list-crypto-conversions.md): Lists settlements, filterable by date range and sortable.
+
+## API Reference: Wallets as a Service - Vaults
+- [Create Vault](https://docs.yellowcard.engineering/reference/create-vault.md): Creates a custody vault to hold crypto assets under the partner.
+- [Get Vaults](https://docs.yellowcard.engineering/reference/get-vaults.md): Lists the partner custody vaults.
+- [Get Vault by ID](https://docs.yellowcard.engineering/reference/get-vault.md): Returns a vault and its per-asset balances and deposit addresses.
+- [Get Asset Config](https://docs.yellowcard.engineering/reference/get-crypto-config.md): Returns the cryptocurrencies and networks supported by custody (USDT, USDC, CUSD, PYUSD).
+- [Generate Address](https://docs.yellowcard.engineering/reference/generate-address.md): Generates (or returns the existing) deposit address for a token in a vault. The `token` is CURRENCY_NETWORK, e.g. USDT_TRC20.
+
+## API Reference: Wallets as a Service - Transactions
+- [Create Send Transaction](https://docs.yellowcard.engineering/reference/create-send.md): Sends crypto from a vault to an internal vault, an external blockchain address, or the partner USD balance. External sends require `travelRuleData`, `countryCode` and `senderDetails`; USD_BALANCE…
+- [Get Transaction by ID](https://docs.yellowcard.engineering/reference/get-custody-send.md): Retrieves a custody send by transaction ID or sequence ID.
+- [Get Fee](https://docs.yellowcard.engineering/reference/estimate-fee.md): Estimates the on-chain network (gas) fee for a token send, returned in the network native asset.
+- [Get Transactions](https://docs.yellowcard.engineering/reference/list-transactions.md): Lists custody transactions with cursor pagination, filterable by vault, token, status, addresses, hash and date range.
+- [Get Reconciliation Report](https://docs.yellowcard.engineering/reference/get-consolidated-recon.md): Returns a reconciliation report over a date range: opening/closing balances per token and the transactions in between.
+- [Get Travel Rule Config](https://docs.yellowcard.engineering/reference/get-travel-rule-config.md): Returns the travel-rule configuration for a country: the minimum amount that triggers it, repair behaviour, timeout action and the required data fields.
+- [Create or Update Callback Config](https://docs.yellowcard.engineering/reference/create-callback-config.md): Registers or updates the custody callback endpoint and its API key. Yellowcard calls this endpoint to fetch the KYC identity of a vault owner on demand, for travel-rule reporting.
+- [Get Callback Config](https://docs.yellowcard.engineering/reference/get-callback-config.md): Returns the partner custody callback configuration (the endpoint Yellowcard calls to fetch vault-owner KYC for travel rule). The API key is not returned.
+
+## API Reference: Wallets as a Service - Fiat Wallets
+- [Create Wallet](https://docs.yellowcard.engineering/reference/create-sub-wallet.md): Creates a fiat ledger sub-account (NGN, KES, ZAR, UGX or USD) that holds a spendable balance used for both collection and disbursement. Set `createVirtualAccount` to provision a linked virtual bank…
+- [Get Wallets](https://docs.yellowcard.engineering/reference/get-sub-wallets.md): Lists the partner sub-wallets with cursor pagination. Set `withVirtualAccount` to include linked virtual account data.
+- [Get Wallet by sequenceId](https://docs.yellowcard.engineering/reference/get-sub-wallet-by-sequence.md): Retrieves a sub-wallet by its partner sequence ID and currency.
+- [Get Wallet by ID](https://docs.yellowcard.engineering/reference/get-sub-wallet-by-id.md): Retrieves a sub-wallet by its unique ID.
+- [Update Wallet](https://docs.yellowcard.engineering/reference/update-sub-wallet.md): Updates a sub-wallet name, metadata or active status.
+
+## API Reference: RFQ
+- [Create RFQ](https://docs.yellowcard.engineering/reference/create-rfq.md): Creates a request-for-quote for a conversion that needs manual trader pricing. The RFQ starts at `RFQ_CREATED`; poll or listen for `RFQ_QUOTE_SENT`, then accept before `quoteExpiresAt`.
+- [Get RFQs](https://docs.yellowcard.engineering/reference/list-rfqs.md): Lists the partner RFQs with cursor pagination.
+- [Get RFQ](https://docs.yellowcard.engineering/reference/get-rfq.md): Retrieves a single RFQ by ID.
+- [Accept RFQ](https://docs.yellowcard.engineering/reference/accept-rfq.md): Accepts a sent quote (only valid from `RFQ_QUOTE_SENT` and before `quoteExpiresAt`); the RFQ moves to `RFQ_ACCEPTED` and the transfer begins.
+- [Reject RFQ](https://docs.yellowcard.engineering/reference/reject-rfq.md): Rejects a sent quote; the RFQ moves to `RFQ_REJECTED_BY_CUSTOMER`.
+- [Simulate RFQ Action (Sandbox only)](https://docs.yellowcard.engineering/reference/simulate-rfq.md): Drives an RFQ without a real trader by simulating an admin action — `quote` (from RFQ_PENDING_REVIEW, requires `rate`), `reject`, or `cancel`. (sandbox and staging only).
+- [Auto Convert](https://docs.yellowcard.engineering/reference/auto-convert.md): Executes a synchronous conversion at the quoted `default`/`extended`-tier rate, or returns `400 RfqRequiredError` when the amount falls into the `rfq` tier and needs a manual quote via POST /rfq.
+- [Check Conversion Eligibility](https://docs.yellowcard.engineering/reference/check-eligibility.md): Checks whether a conversion can be auto-executed, and returns the applicable tier, limits and fees. When `requiresRfq` is true, create an RFQ instead.
+- [Get Conversions](https://docs.yellowcard.engineering/reference/list-conversions.md): Lists executed conversions with cursor pagination, filterable by status, currency, type and creation-date range.
+- [Get Conversion](https://docs.yellowcard.engineering/reference/get-conversion.md): Retrieves a single conversion by ID.
+
+## API Reference: Virtual Accounts
+- [List Virtual Accounts](https://docs.yellowcard.engineering/reference/list-virtual-accounts.md): Lists the partner virtual bank accounts (virtualbank-service backed) with cursor pagination, filterable by currency, status and account type.
+- [Get Virtual Account by ID](https://docs.yellowcard.engineering/reference/get-virtual-account-by-id.md): Retrieves a virtual bank account by its unique ID.
+- [Get Onboarding Status](https://docs.yellowcard.engineering/reference/get-virtual-bank-onboardings.md): Returns the partner virtual-bank onboarding records per provider, including status and per-currency issuance limits.
+- [Simulate Deposit (Sandbox only)](https://docs.yellowcard.engineering/reference/simulate-deposit.md): Simulates an inbound deposit to a virtual bank account so partners can test collection flows. (sandbox and staging only).
+
+## API Reference: Receive Accounts - Latin America
+- [Create Receive Account](https://docs.yellowcard.engineering/reference/create-receive-account.md): Creates a LatAm virtual account (MXN, ARS, BRL or COP). The `alias` must be alphanumeric and unique to the partner — letters and numbers only, no spaces or special characters.
+- [Get Receive Account](https://docs.yellowcard.engineering/reference/get-receive-account.md): Retrieves a virtual account by its deposit alias and fiat currency, including the deposit field list (e.g. CLABE for MXN).
+
+## Recipes
+- [Authentication (Javascript, Python, Go)](https://docs.yellowcard.engineering/recipes/authentication-javascript-python-go.md)
+- [Submit your first  Send Request in Latin America](https://docs.yellowcard.engineering/recipes/recipe-title.md)
+- [Submit your first Receive Request in Latin America](https://docs.yellowcard.engineering/recipes/submit-your-first-collection-request-in-latin-america.md)
+- [Submit your first receive request](https://docs.yellowcard.engineering/recipes/submit-your-first-collection-request.md)
+- [Submit your first Custody Send](https://docs.yellowcard.engineering/recipes/submit-your-first-custody-send.md)
+- [Submit your first Send Request in Asia](https://docs.yellowcard.engineering/recipes/submit-your-first-payment-request-in-asia.md)
+- [Submit your first Send Request](https://docs.yellowcard.engineering/recipes/submit-your-first-payment-request.md)
+- [Submit your first USD/EUR Send Request](https://docs.yellowcard.engineering/recipes/submit-your-first-usdeur-send-request.md)
+- [Working with webhooks](https://docs.yellowcard.engineering/recipes/working-with-webhooks.md)
+
+## Changelog
+- [v1.0.37](https://docs.yellowcard.engineering/changelog/v1038.md)
+- [v1.0.36](https://docs.yellowcard.engineering/changelog/v1029.md)
+- [v1.0.28](https://docs.yellowcard.engineering/changelog/v1028.md)
+- [v1.0.27](https://docs.yellowcard.engineering/changelog/v1027.md)
+- [v1.0.26](https://docs.yellowcard.engineering/changelog/v1026.md)
+- [v1.0.25](https://docs.yellowcard.engineering/changelog/v1025.md)
+- [v1.0.24](https://docs.yellowcard.engineering/changelog/v1024.md)
+- [v1.0.23](https://docs.yellowcard.engineering/changelog/v1023.md)
+- [v1.0.22](https://docs.yellowcard.engineering/changelog/v1022.md)
+- [v1.0.21](https://docs.yellowcard.engineering/changelog/v1021.md)

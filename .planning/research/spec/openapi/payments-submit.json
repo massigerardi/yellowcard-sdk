@@ -1,0 +1,1818 @@
+{
+  "openapi": "3.0.0",
+  "servers": [
+    {
+      "url": "https://sandbox.api.yellowcard.io",
+      "description": "Yellowcard Sandbox Server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Payments"
+    }
+  ],
+  "security": [
+    {
+      "YcHmacV1": []
+    },
+    {
+      "YcTimestamp": []
+    }
+  ],
+  "paths": {
+    "/business/payments": {
+      "post": {
+        "tags": [
+          "Payments"
+        ],
+        "summary": "Submit a payment",
+        "operationId": "submitPayment",
+        "description": "Creates a payout to a bank or mobile-money recipient. Required fields vary by region (Africa, Asia, LatAm, USD).\n\n**USD payouts:** only `customerType: institution` is supported. The `sender` needs only `businessName` and `businessId` (required) and `email` (recommended). The retail KYC fields (`name`, `idType`, `idNumber`, `dob`, `address`, `country`, `phone`) are not used for USD payouts.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sender": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "example": "Adaeze Okafor",
+                        "description": "Full legal name of the sender. Required when `customerType` is `retail`.",
+                        "x-regions": [
+                          "africa",
+                          "asia",
+                          "latam"
+                        ]
+                      },
+                      "country": {
+                        "type": "string",
+                        "example": "NG",
+                        "description": "ISO-3166 alpha-2 country code of the sender. Required when `customerType` is `retail`.",
+                        "x-regions": [
+                          "africa",
+                          "asia",
+                          "latam"
+                        ]
+                      },
+                      "phone": {
+                        "type": "string",
+                        "example": "+2348031234567",
+                        "description": "Sender phone number in international format. Required when `customerType` is `retail` and recommended when `customerType` is `institution`.",
+                        "x-regions": [
+                          "africa",
+                          "asia",
+                          "latam"
+                        ]
+                      },
+                      "address": {
+                        "type": "string",
+                        "example": "14 Awolowo Road, Ikoyi, Lagos",
+                        "description": "Sender address. Required when `customerType` is `retail`.",
+                        "x-regions": [
+                          "africa",
+                          "asia",
+                          "latam"
+                        ]
+                      },
+                      "dob": {
+                        "type": "string",
+                        "example": "05/14/1990",
+                        "description": "Date of birth in MM/DD/YYYY format. Required when `customerType` is `retail`.",
+                        "x-regions": [
+                          "africa",
+                          "asia",
+                          "latam"
+                        ]
+                      },
+                      "email": {
+                        "type": "string",
+                        "example": "adaeze.okafor@example.com",
+                        "description": "Sender email. Required when `customerType` is `retail` and recommended when `customerType` is `institution`.",
+                        "x-region-overrides": {
+                          "usd": {
+                            "description": "Sender business email. Recommended for USD payouts."
+                          }
+                        }
+                      },
+                      "idNumber": {
+                        "type": "string",
+                        "example": "22212345678",
+                        "description": "Government-issued ID number. Required when `customerType` is `retail`.",
+                        "x-regions": [
+                          "africa",
+                          "asia",
+                          "latam"
+                        ]
+                      },
+                      "idType": {
+                        "type": "string",
+                        "example": "BVN",
+                        "description": "ID document type (e.g. BVN, NIN, PASSPORT). Required when `customerType` is `retail`.",
+                        "x-regions": [
+                          "africa",
+                          "asia",
+                          "latam"
+                        ]
+                      },
+                      "additionalIdType": {
+                        "type": "string",
+                        "example": "PASSPORT",
+                        "description": "Second ID document type. Required together with `additionalIdNumber` for Nigerian senders.",
+                        "x-regions": [
+                          "africa"
+                        ]
+                      },
+                      "additionalIdNumber": {
+                        "type": "string",
+                        "example": "A01234567",
+                        "description": "Second government-issued ID number. Required for Nigerian senders.",
+                        "x-regions": [
+                          "africa"
+                        ]
+                      },
+                      "businessName": {
+                        "type": "string",
+                        "example": "Okafor Trading Ltd",
+                        "description": "Registered business name. Required when `customerType` is `institution`.",
+                        "x-region-overrides": {
+                          "usd": {
+                            "description": "Registered business name. Required for USD payouts."
+                          }
+                        }
+                      },
+                      "businessId": {
+                        "type": "string",
+                        "example": "RC-1234567",
+                        "description": "Business registration number. Required when `customerType` is `institution`.",
+                        "x-region-overrides": {
+                          "usd": {
+                            "description": "Business registration number. Required for USD payouts."
+                          }
+                        }
+                      }
+                    },
+                    "description": "The originating party of the payment. **Note:** `businessName` and `businessId` are required when `customerType` is `institution`. **USD payouts** (always `institution`) need only `businessName` and `businessId` (required) and `email` (recommended) on the sender; the retail KYC fields (`name`, `idType`, `idNumber`, `dob`, `address`, `country`, `phone`) are not used.",
+                    "x-region-overrides": {
+                      "africa": {
+                        "description": "The originating party of the payment. **Note:** `businessName` and `businessId` are required when `customerType` is `institution`."
+                      },
+                      "asia": {
+                        "description": "The originating party of the payment. **Note:** `businessName` and `businessId` are required when `customerType` is `institution`."
+                      },
+                      "latam": {
+                        "description": "The originating party of the payment. **Note:** `businessName` and `businessId` are required when `customerType` is `institution`."
+                      },
+                      "usd": {
+                        "description": "The originating party of the payment. For USD payouts the sender is always a business: `businessName` and `businessId` are required and `email` is recommended. Retail KYC fields (`name`, `idType`, `idNumber`, `dob`, `address`, `country`, `phone`) are not used.",
+                        "required": [
+                          "businessName",
+                          "businessId"
+                        ]
+                      }
+                    }
+                  },
+                  "destination": {
+                    "type": "object",
+                    "properties": {
+                      "accountName": {
+                        "type": "string",
+                        "example": "Chidi Okonkwo",
+                        "description": "Name on the destination account."
+                      },
+                      "accountNumber": {
+                        "type": "string",
+                        "example": "0123456789",
+                        "description": "Recipient account number: bank account digits, or the mobile-money MSISDN for `momo` payouts.",
+                        "x-region-overrides": {
+                          "latam": {
+                            "description": "Recipient account number. MXN: a valid 18-digit CLABE. ARS: a CVU or CBU, exactly 22 digits. BRL: the PIX key, in the format set by `pixKeyType`."
+                          }
+                        }
+                      },
+                      "accountType": {
+                        "type": "string",
+                        "enum": [
+                          "bank",
+                          "momo"
+                        ],
+                        "example": "bank",
+                        "description": "Payout rail — a bank account or a mobile-money wallet."
+                      },
+                      "accountBank": {
+                        "type": "string",
+                        "example": "FIRSTBANK",
+                        "description": "Destination bank code or identifier."
+                      },
+                      "networkId": {
+                        "type": "string",
+                        "example": "018f2c9a-3b7e-7c21-a9d4-2f6b1e8c0a55",
+                        "description": "ID of the payout network (from GET /networks). Required for `momo` payouts, and as the bank code for MXN and COP.",
+                        "x-regions": [
+                          "africa",
+                          "latam"
+                        ]
+                      },
+                      "swiftCode": {
+                        "type": "string",
+                        "example": "SBIN0001234",
+                        "description": "Bank branch identifier. SWIFT/BIC for international bank payouts; required for IN (the IFSC code) and LK in LKR (the bank branch code).",
+                        "x-regions": [
+                          "asia"
+                        ]
+                      },
+                      "city": {
+                        "type": "string",
+                        "example": "Mumbai",
+                        "description": "Recipient city. Required for the ID, IN, PH, TH and LK (LKR) corridors; for IN and ID only letters, numbers and spaces are accepted.",
+                        "x-regions": [
+                          "asia"
+                        ]
+                      },
+                      "address": {
+                        "type": "string",
+                        "example": "42 MG Road",
+                        "description": "Recipient street address. Required for the ID, IN, PH, TH and LK (LKR) corridors; for IN only letters, numbers and spaces are accepted.",
+                        "x-regions": [
+                          "asia"
+                        ]
+                      },
+                      "state": {
+                        "type": "string",
+                        "example": "Metro Manila",
+                        "description": "Recipient state or province. Required for the PH corridor.",
+                        "x-regions": [
+                          "asia"
+                        ]
+                      },
+                      "postalCode": {
+                        "type": "string",
+                        "example": "1200",
+                        "description": "Recipient postal/zip code. Required for PH; optional for ID, IN, TH and LK (LKR), where it is forwarded to the payout provider when supplied.",
+                        "x-regions": [
+                          "asia"
+                        ]
+                      },
+                      "idType": {
+                        "type": "string",
+                        "example": "PASSPORT",
+                        "description": "Recipient KYC document type. Required for Indonesia, India, the Philippines, Thailand and Sri Lanka, where it must be one of PASSPORT, NATIONAL_ID, DRIVERS_LICENSE, TAX_ID, VOTER_ID or OTHER.",
+                        "x-regions": [
+                          "asia"
+                        ]
+                      },
+                      "idNumber": {
+                        "type": "string",
+                        "example": "1032456789",
+                        "description": "Number of the recipient's identification document, matching idType. Required for the ID, IN, PH, TH and LK (LKR) corridors.",
+                        "x-regions": [
+                          "asia"
+                        ]
+                      },
+                      "occupation": {
+                        "type": "string",
+                        "example": "Merchant",
+                        "description": "Recipient occupation. Required for the ID, IN, PH, TH and LK (LKR) corridors, where it must be one of EMPLOYEE, SELF_EMPLOYED, STUDENT, RETIRED, UNEMPLOYED, HOUSEWIFE or OTHER.",
+                        "x-regions": [
+                          "asia"
+                        ]
+                      },
+                      "businessName": {
+                        "type": "string",
+                        "example": "Okonkwo Imports Ltd",
+                        "description": "Recipient business name. Required for USD payouts.",
+                        "x-regions": [
+                          "usd"
+                        ]
+                      },
+                      "businessId": {
+                        "type": "string",
+                        "example": "RC-7654321",
+                        "description": "Recipient business registration number. Required for LK (USD).",
+                        "x-regions": [
+                          "usd"
+                        ]
+                      },
+                      "businessAddress": {
+                        "type": "string",
+                        "example": "5 Marina Street, Lagos Island, Lagos",
+                        "description": "Recipient business address. Required for KH in USD payouts.",
+                        "x-regions": [
+                          "usd"
+                        ]
+                      },
+                      "documentReferenceNumber": {
+                        "type": "string",
+                        "example": "INV-2026-00042",
+                        "description": "Invoice or supporting document reference. Required for USD payouts.",
+                        "x-regions": [
+                          "usd"
+                        ]
+                      },
+                      "taxId": {
+                        "type": "string",
+                        "example": "1234567890",
+                        "description": "Recipient tax ID. Required for EC in USD payouts.",
+                        "x-regions": [
+                          "latam",
+                          "usd"
+                        ]
+                      },
+                      "bankAccountType": {
+                        "type": "string",
+                        "enum": [
+                          "SAVINGS",
+                          "CHECKING",
+                          "DEPOSIT",
+                          "OTHERS"
+                        ],
+                        "example": "SAVINGS",
+                        "description": "Bank account category: SAVINGS, CHECKING, DEPOSIT or OTHERS. Required for EC in USD payouts.",
+                        "x-regions": [
+                          "latam",
+                          "usd"
+                        ]
+                      },
+                      "phoneNumber": {
+                        "type": "string",
+                        "example": "+51987654321",
+                        "description": "Recipient phone number in international format. Required for LK (USD) and EC.",
+                        "x-regions": [
+                          "latam",
+                          "usd"
+                        ],
+                        "x-region-overrides": {
+                          "latam": {
+                            "description": "Recipient phone number in international format. Required for EC in USD payouts."
+                          }
+                        }
+                      },
+                      "pixKeyType": {
+                        "type": "string",
+                        "enum": [
+                          "CPF",
+                          "CNPJ",
+                          "EMAIL",
+                          "PHONE",
+                          "RANDOM_KEY"
+                        ],
+                        "example": "CPF",
+                        "description": "PIX key type. Required for BRL. Determines the expected format of `destination.accountNumber`: CPF 11 digits, CNPJ 14 digits, EMAIL a valid email address, PHONE 10-11 digits, RANDOM_KEY a UUID (contains -).",
+                        "x-regions": [
+                          "latam"
+                        ]
+                      }
+                    },
+                    "description": "The recipient of the payment. Required fields vary by payout rail and country; resolve the account with POST /details/bank or /details/momo first."
+                  },
+                  "channelType": {
+                    "type": "string",
+                    "enum": [
+                      "bank",
+                      "momo"
+                    ],
+                    "example": "bank",
+                    "description": "Payout rail: `bank` or `momo` (mobile money). Required."
+                  },
+                  "sequenceId": {
+                    "type": "string",
+                    "example": "INV-2026-00042",
+                    "description": "Your unique reference for this payment (idempotency key)."
+                  },
+                  "amount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "example": 100,
+                    "description": "Value in USD. **Note:** supply either `amount` or `localAmount`, never both."
+                  },
+                  "localAmount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMinimum": true,
+                    "example": 160000,
+                    "description": "Value in local currency. **Note:** supply either `amount` or `localAmount`, never both."
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "gift",
+                      "bills",
+                      "groceries",
+                      "travel",
+                      "health",
+                      "entertainment",
+                      "housing",
+                      "school-fees",
+                      "other"
+                    ],
+                    "example": "bills",
+                    "description": "Purpose of the payment."
+                  },
+                  "currency": {
+                    "type": "string",
+                    "example": "NGN",
+                    "description": "Local currency code. Required."
+                  },
+                  "country": {
+                    "type": "string",
+                    "example": "NG",
+                    "description": "ISO-3166 alpha-2 country code. Two uppercase letters. Required."
+                  },
+                  "customerType": {
+                    "type": "string",
+                    "enum": [
+                      "retail",
+                      "institution"
+                    ],
+                    "example": "retail",
+                    "default": "retail",
+                    "description": "Customer type: `retail` (default) or `institution`. USD payouts only support `institution`.",
+                    "x-region-overrides": {
+                      "africa": {
+                        "description": "Customer type: `retail` (default) or `institution`."
+                      },
+                      "asia": {
+                        "description": "Customer type: `retail` (default) or `institution`."
+                      },
+                      "latam": {
+                        "description": "Customer type: `retail` (default) or `institution`."
+                      },
+                      "usd": {
+                        "description": "Must be `institution` for USD payouts.",
+                        "enum": [
+                          "institution"
+                        ],
+                        "example": "institution",
+                        "default": "institution"
+                      }
+                    }
+                  },
+                  "forceAccept": {
+                    "type": "boolean",
+                    "example": false,
+                    "description": "Auto-accept on creation, skipping manual approval. **Note:** unless `forceAccept` is true, the payment starts in `pending_approval` and must be accepted before it is processed."
+                  },
+                  "customerUID": {
+                    "type": "string",
+                    "example": "cust_84726"
+                  },
+                  "purposeOfRemittance": {
+                    "type": "string",
+                    "example": "FAMILY_SUPPORT",
+                    "description": "Purpose of the remittance. Required for Asia payouts (ID, IN, PH, TH, LK in LKR) and USD payouts (LK, EC, KH, ET); not used for Africa, or for LatAm local-currency payouts (MXN, ARS, BRL, COP). Accepted values depend on the corridor, and an invalid value is rejected with a 400 PaymentValidationError listing the accepted values.",
+                    "x-regions": [
+                      "asia",
+                      "latam",
+                      "usd"
+                    ],
+                    "x-region-overrides": {
+                      "asia": {
+                        "description": "Purpose of the remittance. Required for Asia payouts (ID, IN, PH, TH, LK in LKR). Accepts FAMILY_SUPPORT, EDUCATION, MEDICAL_TREATMENT, GIFT_AND_DONATION, CONSTRUCTION_EXPENSES, BUSINESS_EXPENSES, PAYMENT_FOR_GOODS_SERVICES, TRAVEL or OTHER."
+                      },
+                      "latam": {
+                        "description": "Purpose of the remittance. Required for EC (paid in USD); not used for MXN, ARS, BRL or COP. Accepts COMPUTER_SERVICES, FAMILY_SUPPORT, EDUCATION, GIFT_AND_DONATION, MEDICAL_TREATMENT, MAINTENANCE_EXPENSES, TRAVEL, SMALL_VALUE_REMITTANCE, LIBERALIZED_REMITTANCE, CONSTRUCTION_EXPENSES, HOTEL_ACCOMMODATION, ADVERTISING_EXPENSES, ADVISORY_FEES, BUSINESS_INSURANCE or INSURANCE_CLAIMS."
+                      },
+                      "usd": {
+                        "description": "Purpose of the remittance. Required for USD payouts (LK, EC, KH, ET). Accepts COMPUTER_SERVICES, FAMILY_SUPPORT, EDUCATION, GIFT_AND_DONATION, MEDICAL_TREATMENT, MAINTENANCE_EXPENSES, TRAVEL, SMALL_VALUE_REMITTANCE, LIBERALIZED_REMITTANCE, CONSTRUCTION_EXPENSES, HOTEL_ACCOMMODATION, ADVERTISING_EXPENSES, ADVISORY_FEES, BUSINESS_INSURANCE or INSURANCE_CLAIMS."
+                      }
+                    }
+                  },
+                  "identificationType": {
+                    "type": "string",
+                    "example": "cc",
+                    "description": "Recipient KYC document type. Required for COP. One of cc (citizenship ID), nit (tax ID), ce (foreigner ID), pa (passport), ppt (temporary protection permit), ti (identity card), rc (civil registry), te (foreigner card), die (foreign ID document) or nd (no document).",
+                    "x-regions": [
+                      "latam"
+                    ]
+                  },
+                  "identificationNumber": {
+                    "type": "string",
+                    "example": "1032456789",
+                    "description": "Recipient KYC document number, matching `identificationType`. Required for COP.",
+                    "x-regions": [
+                      "latam"
+                    ]
+                  },
+                  "accountType": {
+                    "type": "string",
+                    "enum": [
+                      "cc",
+                      "ch",
+                      "dp"
+                    ],
+                    "example": "ch",
+                    "default": "ch",
+                    "description": "Recipient account type. Optional, COP only; defaults to ch when omitted. One of cc (checking account), ch (savings account) or dp (electronic deposit). Not to be confused with `destination.accountType` (bank or momo).",
+                    "x-regions": [
+                      "latam"
+                    ]
+                  },
+                  "cuit": {
+                    "type": "string",
+                    "example": "20123456789",
+                    "description": "Argentine tax ID (CUIT/CUIL), 11 digits. Required for ARS.",
+                    "x-regions": [
+                      "latam"
+                    ]
+                  }
+                },
+                "required": [
+                  "sender",
+                  "destination",
+                  "sequenceId",
+                  "reason",
+                  "channelType",
+                  "country",
+                  "currency"
+                ],
+                "x-one-of": [
+                  [
+                    "amount",
+                    "localAmount"
+                  ]
+                ],
+                "x-region-overrides": {
+                  "asia": {
+                    "required": [
+                      "sender",
+                      "destination",
+                      "sequenceId",
+                      "reason",
+                      "channelType",
+                      "country",
+                      "currency",
+                      "purposeOfRemittance"
+                    ]
+                  },
+                  "usd": {
+                    "required": [
+                      "sender",
+                      "destination",
+                      "sequenceId",
+                      "reason",
+                      "channelType",
+                      "country",
+                      "currency",
+                      "customerType",
+                      "purposeOfRemittance"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "nigeriaBankTransfer": {
+                  "summary": "Nigeria (NGN) — bank payout",
+                  "value": {
+                    "sequenceId": "payment-ng-1",
+                    "channelType": "bank",
+                    "country": "NG",
+                    "currency": "NGN",
+                    "localAmount": 160000,
+                    "reason": "bills",
+                    "sender": {
+                      "name": "Adaeze Okafor",
+                      "country": "NG",
+                      "phone": "+2348031234567",
+                      "email": "adaeze.okafor@example.com"
+                    },
+                    "destination": {
+                      "accountType": "bank",
+                      "accountName": "Chidi Okonkwo",
+                      "accountNumber": "0123456789",
+                      "accountBank": "FIRSTBANK"
+                    }
+                  },
+                  "x-regions": [
+                    "africa"
+                  ]
+                },
+                "ghanaMobileMoney": {
+                  "summary": "Ghana (GHS) — mobile money payout",
+                  "value": {
+                    "sequenceId": "payment-gh-1",
+                    "channelType": "momo",
+                    "country": "GH",
+                    "currency": "GHS",
+                    "amount": 50,
+                    "reason": "gift",
+                    "sender": {
+                      "name": "Adaeze Okafor",
+                      "country": "NG",
+                      "phone": "+2348031234567",
+                      "email": "adaeze.okafor@example.com"
+                    },
+                    "destination": {
+                      "accountType": "momo",
+                      "accountName": "Kofi Mensah",
+                      "accountNumber": "+233201234567",
+                      "networkId": "018f2c9a-3b7e-7c21-a9d4-2f6b1e8c0a55"
+                    }
+                  },
+                  "x-regions": [
+                    "africa"
+                  ]
+                },
+                "brazilPix": {
+                  "summary": "Brazil (BRL) — PIX payout",
+                  "value": {
+                    "sequenceId": "payment-br-1",
+                    "channelType": "bank",
+                    "country": "BR",
+                    "currency": "BRL",
+                    "localAmount": 500,
+                    "reason": "bills",
+                    "sender": {
+                      "name": "Lucas Almeida",
+                      "country": "BR",
+                      "phone": "+5511987654321",
+                      "email": "lucas.almeida@example.com"
+                    },
+                    "destination": {
+                      "accountType": "bank",
+                      "accountName": "Lucas Almeida",
+                      "accountNumber": "0001234567",
+                      "pixKeyType": "CPF"
+                    }
+                  },
+                  "x-regions": [
+                    "latam"
+                  ]
+                },
+                "argentina": {
+                  "summary": "Argentina (ARS) — bank payout, cuit required",
+                  "value": {
+                    "sequenceId": "payment-ar-1",
+                    "channelType": "bank",
+                    "country": "AR",
+                    "currency": "ARS",
+                    "localAmount": 10000,
+                    "reason": "bills",
+                    "cuit": "20123456789",
+                    "sender": {
+                      "name": "Sofia Fernandez",
+                      "country": "AR",
+                      "phone": "+5491123456789",
+                      "email": "sofia.fernandez@example.com"
+                    },
+                    "destination": {
+                      "accountType": "bank",
+                      "accountName": "Sofia Fernandez",
+                      "accountNumber": "2850590940090418135201"
+                    }
+                  },
+                  "x-regions": [
+                    "latam"
+                  ]
+                },
+                "colombia": {
+                  "summary": "Colombia (COP) — bank payout, networkId and identification required",
+                  "value": {
+                    "sequenceId": "payment-co-1",
+                    "channelType": "bank",
+                    "country": "CO",
+                    "currency": "COP",
+                    "localAmount": 400000,
+                    "reason": "bills",
+                    "identificationType": "cc",
+                    "identificationNumber": "1032456789",
+                    "sender": {
+                      "name": "Camila Rojas",
+                      "country": "CO",
+                      "phone": "+573101234567",
+                      "email": "camila.rojas@example.com"
+                    },
+                    "destination": {
+                      "accountType": "bank",
+                      "accountName": "Camila Rojas",
+                      "accountNumber": "0123456789",
+                      "networkId": "018f2c9a-3b7e-7c21-a9d4-2f6b1e8c0a55"
+                    }
+                  },
+                  "x-regions": [
+                    "latam"
+                  ]
+                },
+                "ecuador": {
+                  "summary": "Ecuador (USD) — bank payout to a business, phoneNumber, taxId and bankAccountType required",
+                  "value": {
+                    "sequenceId": "payment-ec-1",
+                    "channelType": "bank",
+                    "customerType": "institution",
+                    "country": "EC",
+                    "currency": "USD",
+                    "amount": 100,
+                    "reason": "other",
+                    "purposeOfRemittance": "COMPUTER_SERVICES",
+                    "sender": {
+                      "businessName": "Okafor Trading Ltd",
+                      "businessId": "RC-1234567",
+                      "email": "accounts@okafortrading.example.com"
+                    },
+                    "destination": {
+                      "accountType": "bank",
+                      "accountName": "Andes Comercial S.A.",
+                      "accountNumber": "2200123456",
+                      "businessName": "Andes Comercial S.A.",
+                      "phoneNumber": "+593991234567",
+                      "taxId": "1790012345001",
+                      "bankAccountType": "SAVINGS",
+                      "documentReferenceNumber": "INV-2026-00042"
+                    }
+                  },
+                  "x-regions": [
+                    "latam",
+                    "usd"
+                  ]
+                },
+                "india": {
+                  "summary": "India (INR) — bank payout, swiftCode carries the IFSC code",
+                  "value": {
+                    "sequenceId": "payment-in-1",
+                    "channelType": "bank",
+                    "country": "IN",
+                    "currency": "INR",
+                    "amount": 15,
+                    "reason": "other",
+                    "purposeOfRemittance": "FAMILY_SUPPORT",
+                    "sender": {
+                      "name": "Rajesh Kumar",
+                      "country": "IN",
+                      "phone": "+919876543210",
+                      "email": "sender@example.com"
+                    },
+                    "destination": {
+                      "accountType": "bank",
+                      "accountName": "Rajesh Kumar",
+                      "accountNumber": "50100123456789",
+                      "swiftCode": "SBIN0001234",
+                      "city": "Mumbai",
+                      "address": "42 MG Road Andheri West Mumbai",
+                      "idType": "NATIONAL_ID",
+                      "idNumber": "ABCDE1234F",
+                      "occupation": "EMPLOYEE"
+                    }
+                  },
+                  "x-regions": [
+                    "asia"
+                  ]
+                },
+                "philippines": {
+                  "summary": "Philippines (PHP) — bank payout, state and postalCode required",
+                  "value": {
+                    "sequenceId": "payment-ph-1",
+                    "channelType": "bank",
+                    "country": "PH",
+                    "currency": "PHP",
+                    "amount": 15,
+                    "reason": "other",
+                    "purposeOfRemittance": "FAMILY_SUPPORT",
+                    "sender": {
+                      "name": "Maria Santos",
+                      "country": "PH",
+                      "phone": "+639171234567",
+                      "email": "sender@example.com"
+                    },
+                    "destination": {
+                      "accountType": "bank",
+                      "accountName": "Maria Santos",
+                      "accountNumber": "001234567890",
+                      "city": "Manila",
+                      "address": "123 Rizal Ave Makati City",
+                      "state": "Metro Manila",
+                      "postalCode": "1200",
+                      "idType": "NATIONAL_ID",
+                      "idNumber": "1234-5678901-2",
+                      "occupation": "EMPLOYEE"
+                    }
+                  },
+                  "x-regions": [
+                    "asia"
+                  ]
+                },
+                "sriLanka": {
+                  "summary": "Sri Lanka (USD) — bank payout to a business",
+                  "value": {
+                    "sequenceId": "payment-lk-1",
+                    "channelType": "bank",
+                    "customerType": "institution",
+                    "country": "LK",
+                    "currency": "USD",
+                    "amount": 500,
+                    "reason": "other",
+                    "purposeOfRemittance": "COMPUTER_SERVICES",
+                    "sender": {
+                      "businessName": "Okafor Trading Ltd",
+                      "businessId": "RC-1234567",
+                      "email": "accounts@okafortrading.example.com"
+                    },
+                    "destination": {
+                      "accountType": "bank",
+                      "accountName": "Perera Systems Pvt Ltd",
+                      "accountNumber": "1234567890",
+                      "businessName": "Perera Systems Pvt Ltd",
+                      "businessId": "PV-00123456",
+                      "phoneNumber": "+94771234567",
+                      "documentReferenceNumber": "INV-2026-00042"
+                    }
+                  },
+                  "x-regions": [
+                    "usd"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Payment created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "example": "ba7d68a4-9fab-51f7-b56c-985d335bd709",
+                      "description": "Unique payment identifier (UUID)."
+                    },
+                    "channelId": {
+                      "type": "string",
+                      "example": "05ec29bc-a6c0-4045-8ef1-8701fa991d12",
+                      "description": "Payout channel used (from GET /channels)."
+                    },
+                    "channelType": {
+                      "type": "string",
+                      "enum": [
+                        "p2p",
+                        "eft",
+                        "momo",
+                        "bank",
+                        "card",
+                        "yellowCardPin",
+                        "p2pmomo",
+                        "highvolumeotc"
+                      ],
+                      "example": "bank",
+                      "description": "Payout rail type of the channel used."
+                    },
+                    "partnerId": {
+                      "type": "string",
+                      "example": "00e9b0ed-5391-4cbe-a372-ae30836519f3",
+                      "description": "The partner that owns the payment."
+                    },
+                    "currency": {
+                      "type": "string",
+                      "example": "NGN",
+                      "description": "Local currency of the payout."
+                    },
+                    "country": {
+                      "type": "string",
+                      "example": "NG"
+                    },
+                    "amount": {
+                      "type": "number",
+                      "example": 100,
+                      "description": "Transaction value in USD (the API base currency)."
+                    },
+                    "convertedAmount": {
+                      "type": "number",
+                      "example": 160000,
+                      "description": "Payout value in local currency (amount × rate)."
+                    },
+                    "rate": {
+                      "type": "number",
+                      "example": 1600,
+                      "description": "Local-currency units per 1 USD applied to this payment."
+                    },
+                    "sender": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "example": "Adaeze Okafor",
+                          "description": "Full legal name of the sender."
+                        },
+                        "country": {
+                          "type": "string",
+                          "example": "NG",
+                          "description": "ISO-3166 alpha-2 country code of the sender."
+                        },
+                        "phone": {
+                          "type": "string",
+                          "example": "+2348031234567",
+                          "description": "Sender phone number in international format."
+                        },
+                        "address": {
+                          "type": "string",
+                          "example": "14 Awolowo Road, Ikoyi, Lagos"
+                        },
+                        "dob": {
+                          "type": "string",
+                          "example": "05/14/1990",
+                          "description": "Date of birth in MM/DD/YYYY format."
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": "adaeze.okafor@example.com"
+                        },
+                        "idNumber": {
+                          "type": "string",
+                          "example": "22212345678",
+                          "description": "Government-issued ID number."
+                        },
+                        "idType": {
+                          "type": "string",
+                          "example": "BVN",
+                          "description": "ID document type (e.g. BVN, NIN, PASSPORT)."
+                        },
+                        "additionalIdNumber": {
+                          "type": "string",
+                          "example": "A01234567"
+                        },
+                        "additionalIdType": {
+                          "type": "string",
+                          "example": "PASSPORT"
+                        },
+                        "businessName": {
+                          "type": "string",
+                          "example": "Okafor Trading Ltd",
+                          "description": "Registered business name when the sender is an institution."
+                        },
+                        "businessId": {
+                          "type": "string",
+                          "example": "RC-1234567",
+                          "description": "Business registration number."
+                        },
+                        "verifiableCredentials": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": true,
+                          "description": "Optional verifiable-credentials payload used for tbDEX flows."
+                        },
+                        "alias": {
+                          "type": "string",
+                          "example": "adaeze"
+                        }
+                      },
+                      "description": "The originating party of a transaction. For institutional customers, populate businessName and businessId."
+                    },
+                    "destination": {
+                      "type": "object",
+                      "properties": {
+                        "accountNumber": {
+                          "type": "string",
+                          "example": "0123456789",
+                          "description": "Recipient account number: bank account digits, or the mobile-money MSISDN for momo payouts."
+                        },
+                        "accountType": {
+                          "type": "string",
+                          "enum": [
+                            "bank",
+                            "momo"
+                          ],
+                          "example": "bank",
+                          "description": "Payout rail — a bank account or a mobile-money wallet."
+                        },
+                        "accountBank": {
+                          "type": "string",
+                          "example": "FIRSTBANK",
+                          "description": "Destination bank code or identifier."
+                        },
+                        "networkId": {
+                          "type": "string",
+                          "example": "018f2c9a-3b7e-7c21-a9d4-2f6b1e8c0a55",
+                          "description": "ID of the payout network (from GET /networks)."
+                        },
+                        "networkName": {
+                          "type": "string",
+                          "example": "First Bank of Nigeria"
+                        },
+                        "country": {
+                          "type": "string",
+                          "example": "NG"
+                        },
+                        "accountName": {
+                          "type": "string",
+                          "example": "Chidi Okonkwo",
+                          "description": "Name on the destination account."
+                        },
+                        "phoneNumber": {
+                          "type": "string",
+                          "example": "+2348039876543"
+                        },
+                        "branch": {
+                          "type": "string",
+                          "example": "Ikeja"
+                        },
+                        "branchCode": {
+                          "type": "string",
+                          "example": "011"
+                        },
+                        "swiftCode": {
+                          "type": "string",
+                          "example": "FBNINGLA",
+                          "description": "Bank branch identifier. SWIFT/BIC for international bank payouts; required for IN (the IFSC code, e.g. SBIN0001234) and LK (the bank branch code)."
+                        },
+                        "routingNumber": {
+                          "type": "string",
+                          "example": "021000021",
+                          "description": "US ABA routing number (USD destinations)."
+                        },
+                        "firstName": {
+                          "type": "string",
+                          "example": "Chidi"
+                        },
+                        "lastName": {
+                          "type": "string",
+                          "example": "Okonkwo"
+                        },
+                        "email": {
+                          "type": "string",
+                          "example": "chidi.okonkwo@example.com"
+                        },
+                        "phone": {
+                          "type": "string",
+                          "example": "+2348039876543"
+                        },
+                        "businessName": {
+                          "type": "string",
+                          "example": "Okonkwo Imports Ltd"
+                        },
+                        "businessId": {
+                          "type": "string",
+                          "example": "RC-7654321"
+                        },
+                        "businessAddress": {
+                          "type": "string",
+                          "example": "5 Marina Street, Lagos Island, Lagos"
+                        },
+                        "documentReferenceNumber": {
+                          "type": "string",
+                          "example": "INV-2026-00042"
+                        },
+                        "taxId": {
+                          "type": "string",
+                          "example": "1234567890"
+                        },
+                        "bankAccountType": {
+                          "type": "string",
+                          "example": "SAVINGS",
+                          "description": "Bank account category: SAVINGS, CHECKING, DEPOSIT or OTHERS."
+                        },
+                        "outboundTransactionType": {
+                          "type": "string",
+                          "example": "B2B"
+                        },
+                        "city": {
+                          "type": "string",
+                          "example": "Lagos",
+                          "description": "Recipient city. Required for the ID, IN, PH, TH and LK corridors; for IN and ID only letters, numbers and spaces are accepted."
+                        },
+                        "address": {
+                          "type": "string",
+                          "example": "5 Marina Street",
+                          "description": "Recipient street address. Required for the ID, IN, PH, TH and LK corridors; for IN only letters, numbers and spaces are accepted."
+                        },
+                        "state": {
+                          "type": "string",
+                          "example": "Lagos",
+                          "description": "Recipient state or province. Required for the PH corridor."
+                        },
+                        "postalCode": {
+                          "type": "string",
+                          "example": "101001",
+                          "description": "Recipient postal/zip code. Required for PH; optional for ID, IN, TH and LK, where it is forwarded to the payout provider when supplied."
+                        },
+                        "memo": {
+                          "type": "string",
+                          "example": "Invoice 42 settlement"
+                        },
+                        "sortCode": {
+                          "type": "string",
+                          "example": "04-00-04",
+                          "description": "UK-style sort code where applicable."
+                        },
+                        "bankName": {
+                          "type": "string",
+                          "example": "First Bank of Nigeria"
+                        },
+                        "bankAddress": {
+                          "type": "string",
+                          "example": "35 Marina, Lagos"
+                        },
+                        "bankCity": {
+                          "type": "string",
+                          "example": "Lagos"
+                        },
+                        "bankPostalCode": {
+                          "type": "string",
+                          "example": "101001"
+                        },
+                        "bankCountry": {
+                          "type": "string",
+                          "example": "NG"
+                        },
+                        "pixKeyType": {
+                          "type": "string",
+                          "enum": [
+                            "CPF",
+                            "CNPJ",
+                            "EMAIL",
+                            "PHONE",
+                            "RANDOM_KEY"
+                          ],
+                          "example": "CPF",
+                          "description": "Brazilian PIX key type (BRL payouts)."
+                        },
+                        "idType": {
+                          "type": "string",
+                          "example": "PASSPORT",
+                          "description": "Recipient KYC document type. Required for Indonesia, India, the Philippines, Thailand and Sri Lanka, where it must be one of PASSPORT, NATIONAL_ID, DRIVERS_LICENSE, TAX_ID, VOTER_ID or OTHER."
+                        },
+                        "idNumber": {
+                          "type": "string",
+                          "example": "1032456789",
+                          "description": "Number of the recipient's identification document, matching idType. Required for the ID, IN, PH, TH and LK corridors."
+                        },
+                        "occupation": {
+                          "type": "string",
+                          "example": "Merchant",
+                          "description": "Recipient occupation. Required for the ID, IN, PH, TH and LK corridors, where it must be one of EMPLOYEE, SELF_EMPLOYED, STUDENT, RETIRED, UNEMPLOYED, HOUSEWIFE or OTHER."
+                        }
+                      },
+                      "description": "The recipient of a payment. Required fields vary by payout rail and country; resolve the account with POST /details/bank or /details/momo first."
+                    },
+                    "sequenceId": {
+                      "type": "string",
+                      "example": "INV-2026-00042",
+                      "description": "Partner-supplied idempotency key for the payment."
+                    },
+                    "reason": {
+                      "type": "string",
+                      "enum": [
+                        "gift",
+                        "bills",
+                        "groceries",
+                        "travel",
+                        "health",
+                        "entertainment",
+                        "housing",
+                        "school-fees",
+                        "other"
+                      ],
+                      "example": "bills",
+                      "description": "Purpose of the payment, echoed from the request."
+                    },
+                    "sessionId": {
+                      "type": "string",
+                      "example": "sess_9f2c1a",
+                      "description": "Provider settlement session reference, when available."
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-04-12T09:15:30.000Z"
+                    },
+                    "updatedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-04-12T09:16:02.000Z"
+                    },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "example": "2026-04-12T09:45:30.000Z"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "pre_created",
+                        "created",
+                        "pending_approval",
+                        "pending_kyc",
+                        "process",
+                        "processing",
+                        "pending",
+                        "pending_refund",
+                        "pending_liquidity",
+                        "pending_provider",
+                        "pending_provider_liquidity",
+                        "refund_processing",
+                        "complete",
+                        "expired",
+                        "failed",
+                        "denied",
+                        "refunded",
+                        "cancelled",
+                        "rejected",
+                        "refund_failed",
+                        "pending_settlement",
+                        "pending_confirmation",
+                        "pending_hash_confirmation",
+                        "hash_confirmation_received",
+                        "settlement_pending",
+                        "settlement_processing",
+                        "settlement_complete",
+                        "settlement_failed",
+                        "pending_document",
+                        "document_completed"
+                      ],
+                      "example": "complete",
+                      "description": "Lifecycle state. Typical send flow: created → pending_approval → processing → pending_liquidity → pending_provider → complete."
+                    },
+                    "serviceFeeAmountUSD": {
+                      "type": "number",
+                      "example": 1.5,
+                      "description": "Yellowcard platform fee in USD."
+                    },
+                    "serviceFeeAmountLocal": {
+                      "type": "number",
+                      "example": 2400
+                    },
+                    "networkFeeAmountUSD": {
+                      "type": "number",
+                      "example": 0.25,
+                      "description": "Payment-rail/network fee in USD."
+                    },
+                    "networkFeeAmountLocal": {
+                      "type": "number",
+                      "example": 400
+                    },
+                    "partnerFeeAmountUSD": {
+                      "type": "number",
+                      "example": 0.5,
+                      "description": "Partner markup fee in USD."
+                    },
+                    "partnerFeeAmountLocal": {
+                      "type": "number",
+                      "example": 800
+                    },
+                    "forceAccept": {
+                      "type": "boolean",
+                      "example": false,
+                      "description": "When true, the payment auto-accepts on creation, skipping the manual approval step."
+                    },
+                    "directSettlement": {
+                      "type": "boolean",
+                      "example": false,
+                      "description": "When true, the partner settles the crypto leg via settlementInfo rather than drawing from their fiat balance."
+                    },
+                    "fiatSettlement": {
+                      "type": "boolean",
+                      "example": false,
+                      "description": "True when this payment is the disbursement leg of a fiat-to-fiat settlement."
+                    },
+                    "settlementInfo": {
+                      "type": "object",
+                      "properties": {
+                        "senderAddress": {
+                          "type": "string",
+                          "example": "TXFBqBbqJommqZf7BV8mxC6Dp5eGqx7c9E"
+                        },
+                        "senderAddresses": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "refundAddress": {
+                          "type": "string",
+                          "example": "TQ5NMqJjxvhjEqZ3S8f8k2W7cVn4bXpLmR"
+                        },
+                        "walletAddress": {
+                          "type": "string",
+                          "example": "TXFBqBbqJommqZf7BV8mxC6Dp5eGqx7c9E",
+                          "description": "Yellowcard-controlled address the partner sends crypto to for a direct settlement."
+                        },
+                        "cryptoCurrency": {
+                          "type": "string",
+                          "enum": [
+                            "USDT",
+                            "USDC",
+                            "PYUSD",
+                            "RLUSD",
+                            "EURC",
+                            "ETH"
+                          ],
+                          "example": "USDT"
+                        },
+                        "cryptoNetwork": {
+                          "type": "string",
+                          "enum": [
+                            "TRC20",
+                            "ERC20",
+                            "BASE",
+                            "POLYGON",
+                            "SOL",
+                            "XLM",
+                            "BTC",
+                            "TON",
+                            "XRP",
+                            "CELO",
+                            "AVAX",
+                            "ADA",
+                            "APTOS"
+                          ],
+                          "example": "TRC20"
+                        },
+                        "cryptoAmount": {
+                          "type": "number",
+                          "example": 100.5
+                        },
+                        "cryptoUSDRate": {
+                          "type": "number",
+                          "example": 1,
+                          "description": "Crypto-to-USD rate applied."
+                        },
+                        "originalQuoteUSD": {
+                          "type": "number",
+                          "example": 100
+                        },
+                        "originalQuoteCrypto": {
+                          "type": "number",
+                          "example": 100.5
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "example": "2026-04-12T09:30:00.000Z"
+                        },
+                        "transactionHash": {
+                          "type": "string",
+                          "example": "0x2f1a9c8e4b7d6a5f0c3e2d1b8a9f7e6d5c4b3a2f1e0d9c8b7a6f5e4d3c2b1a09"
+                        },
+                        "transactionHashes": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "refundTransactionHash": {
+                          "type": "string"
+                        },
+                        "refundSettlementId": {
+                          "type": "string",
+                          "example": "b3f1c2a4-8d7e-4f2a-9c1b-2e5d6a7f8b90"
+                        },
+                        "refundStatus": {
+                          "type": "string",
+                          "example": "complete"
+                        },
+                        "lnInvoice": {
+                          "type": "string",
+                          "description": "Lightning Network invoice, when the settlement rail is BTC Lightning."
+                        },
+                        "cryptoLocalRate": {
+                          "type": "number",
+                          "example": 1600
+                        },
+                        "sourceVaultId": {
+                          "type": "string",
+                          "example": "7b3e5c9a-2f14-4c8d-a1e6-9b0d3f2a1c45",
+                          "description": "Custody vault the crypto leg is debited from when the disbursement uses direct settlement, instead of the partner fiat balance."
+                        },
+                        "refundToSourceAddress": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "refundWalletTag": {
+                          "type": "string"
+                        }
+                      },
+                      "description": "Crypto settlement details for the transaction. Present when directSettlement is used."
+                    },
+                    "fiatWallet": {
+                      "type": "string",
+                      "example": "NGN",
+                      "description": "The partner fiat wallet funding this payment."
+                    },
+                    "errorCode": {
+                      "type": "string",
+                      "enum": [
+                        "EXPIRED",
+                        "INVALID_RECIPIENT",
+                        "VALIDATION_FAILED",
+                        "INVALID_NETWORK",
+                        "INVALID_CURRENCY",
+                        "INSUFFICIENT_BALANCE",
+                        "REFUSED",
+                        "GATEWAY_TIMEOUT",
+                        "PROVIDER_ERROR",
+                        "POSSIBLE_DUPLICATE",
+                        "NEGATIVE_CRYPTO_AMOUNT",
+                        "FRAUD_CHECK",
+                        "NAME_MISMATCH",
+                        "OTHER_ERROR",
+                        "RECEIVE_AMOUNT_MISMATCH",
+                        "REFUNDED",
+                        "REFUND_FAILED",
+                        "SERVICE_UNAVAILABLE"
+                      ],
+                      "example": "PROVIDER_ERROR",
+                      "description": "Failure reason, present when status is failed/denied."
+                    },
+                    "metaData": {
+                      "type": "object",
+                      "properties": {
+                        "isHighVolume": {
+                          "type": "boolean",
+                          "example": false
+                        },
+                        "multisigEnabled": {
+                          "type": "boolean",
+                          "example": false
+                        }
+                      },
+                      "additionalProperties": true,
+                      "description": "Partner-visible metadata. Internal pricing keys are stripped from responses."
+                    },
+                    "customerUID": {
+                      "type": "string",
+                      "example": "cust_84726",
+                      "description": "Partner-supplied identifier for their end customer."
+                    },
+                    "purposeOfRemittance": {
+                      "type": "string",
+                      "example": "BUSINESS_EXPENSES",
+                      "description": "Provider-specific remittance purpose (e.g. FAMILY_SUPPORT, EDUCATION, MEDICAL_TREATMENT, BUSINESS_EXPENSES, TRAVEL)."
+                    },
+                    "identificationType": {
+                      "type": "string",
+                      "example": "cc",
+                      "description": "Recipient KYC document type (LatAm payouts)."
+                    },
+                    "identificationNumber": {
+                      "type": "string",
+                      "example": "1032456789"
+                    },
+                    "cuit": {
+                      "type": "string",
+                      "example": "20123456789",
+                      "description": "Argentine tax ID (CUIT/CUIL) for ARS payouts."
+                    },
+                    "documentRequired": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "documentSource": {
+                      "type": "string",
+                      "enum": [
+                        "GENERATED",
+                        "PARTNER_UPLOADED"
+                      ],
+                      "example": "PARTNER_UPLOADED"
+                    },
+                    "generatedDocumentId": {
+                      "type": "string"
+                    },
+                    "totalCryptoReceived": {
+                      "type": "number",
+                      "example": 100.5
+                    },
+                    "fiatReceived": {
+                      "type": "number",
+                      "example": 160000,
+                      "description": "Local-currency amount received; populated on the submit-payment response."
+                    }
+                  },
+                  "description": "A payment (send) request. The apiKey field and internal pricing metadata are stripped from responses.",
+                  "example": {
+                    "id": "ba7d68a4-9fab-51f7-b56c-985d335bd709",
+                    "channelId": "05ec29bc-a6c0-4045-8ef1-8701fa991d12",
+                    "partnerId": "00e9b0ed-5391-4cbe-a372-ae30836519f3",
+                    "currency": "NGN",
+                    "country": "NG",
+                    "amount": 100,
+                    "convertedAmount": 160000,
+                    "rate": 1600,
+                    "sequenceId": "INV-2026-00042",
+                    "status": "complete",
+                    "createdAt": "2026-04-12T09:15:30.000Z",
+                    "updatedAt": "2026-04-12T09:16:02.000Z",
+                    "destination": {
+                      "accountNumber": "0123456789",
+                      "accountType": "bank",
+                      "accountBank": "FIRSTBANK",
+                      "accountName": "Chidi Okonkwo",
+                      "country": "NG"
+                    },
+                    "serviceFeeAmountUSD": 1.5,
+                    "serviceFeeAmountLocal": 2400,
+                    "partnerFeeAmountUSD": 0.5,
+                    "partnerFeeAmountLocal": 800
+                  }
+                },
+                "examples": {
+                  "southAfrica": {
+                    "summary": "South Africa (ZAR) — bank payout",
+                    "value": {
+                      "customerUID": "UUID-sandbox-customer",
+                      "forceAccept": true,
+                      "reason": "other",
+                      "partnerId": "0ea80c7f-a083-4fa1-a911-bab6ed0ce362",
+                      "fiatWallet": "USD",
+                      "settlementInfo": {},
+                      "directSettlement": false,
+                      "fiatSettlement": false,
+                      "partnerFeeAmountUSD": 0,
+                      "partnerFeeAmountLocal": 0,
+                      "totalCryptoReceived": 0,
+                      "status": "created",
+                      "amount": 100,
+                      "country": "ZA",
+                      "currency": "ZAR",
+                      "destination": {
+                        "accountName": "Successful Sandbox Customer",
+                        "accountNumber": "111111111",
+                        "accountType": "bank",
+                        "networkId": "7c56fe9b-e36f-4c0b-9baa-d734b8633dff",
+                        "networkName": "Absa Bank"
+                      },
+                      "sender": {
+                        "address": "Nairobi",
+                        "country": "KE",
+                        "dob": "01/01/1990",
+                        "email": "sandbox@example.com",
+                        "idNumber": "11111111",
+                        "idType": "passport",
+                        "name": "Successful Sandbox Customer",
+                        "phone": "+254111111111"
+                      },
+                      "sequenceId": "1578ee81-d593-4ed5-8727-2604b2403028-0006",
+                      "channelId": "b3c6151a-6076-47af-920f-5aff74bb906e",
+                      "id": "7f3a8749-1fea-5c35-8c59-29ea8bccf7f9",
+                      "convertedAmount": 1674,
+                      "rate": 16.74,
+                      "expiresAt": "2026-11-10T15:45:24.309Z",
+                      "documentRequired": false,
+                      "serviceFeeAmountUSD": 1.19,
+                      "serviceFeeAmountLocal": 20,
+                      "createdAt": "2026-11-10T15:35:24.310Z",
+                      "updatedAt": "2026-11-10T15:35:24.310Z"
+                    },
+                    "x-regions": [
+                      "africa"
+                    ]
+                  },
+                  "mexico": {
+                    "summary": "Mexico (MXN) — bank payout",
+                    "value": {
+                      "customerUID": "UUID-sandbox-customer",
+                      "forceAccept": true,
+                      "reason": "other",
+                      "partnerId": "0ea80c7f-a083-4fa1-a911-bab6ed0ce362",
+                      "fiatWallet": "USD",
+                      "settlementInfo": {},
+                      "directSettlement": false,
+                      "fiatSettlement": false,
+                      "partnerFeeAmountUSD": 0,
+                      "partnerFeeAmountLocal": 0,
+                      "totalCryptoReceived": 0,
+                      "status": "created",
+                      "amount": 100,
+                      "country": "MX",
+                      "currency": "MXN",
+                      "destination": {
+                        "accountName": "Successful Sandbox Customer",
+                        "accountNumber": "1111111111111111111111",
+                        "accountType": "bank",
+                        "networkId": "822171e1-b310-45ad-b9ee-c0bab2265949",
+                        "networkName": "Automated SPEI - Arcus"
+                      },
+                      "sender": {
+                        "address": "Nairobi",
+                        "country": "KE",
+                        "dob": "01/01/1990",
+                        "email": "sandbox@example.com",
+                        "idNumber": "11111111",
+                        "idType": "passport",
+                        "name": "Successful Sandbox Customer",
+                        "phone": "+254111111111"
+                      },
+                      "sequenceId": "1578ee81-d593-4ed5-8727-2604b2403028-0007",
+                      "channelId": "b52b5458-cbba-4bea-80cb-ea540c870c62",
+                      "id": "9ae55275-a08a-576f-9a9e-49afb9b67868",
+                      "convertedAmount": 1862,
+                      "rate": 18.62,
+                      "expiresAt": "2026-11-10T15:51:16.272Z",
+                      "documentRequired": false,
+                      "serviceFeeAmountUSD": 0.9,
+                      "serviceFeeAmountLocal": 16.76,
+                      "createdAt": "2026-11-10T15:41:16.272Z",
+                      "updatedAt": "2026-11-10T15:41:16.272Z"
+                    },
+                    "x-regions": [
+                      "latam"
+                    ]
+                  },
+                  "indonesia": {
+                    "summary": "Indonesia (IDR) — bank payout",
+                    "value": {
+                      "customerUID": "UUID-sandbox-customer",
+                      "forceAccept": true,
+                      "reason": "other",
+                      "partnerId": "0ea80c7f-a083-4fa1-a911-bab6ed0ce362",
+                      "fiatWallet": "USD",
+                      "settlementInfo": {},
+                      "directSettlement": false,
+                      "fiatSettlement": false,
+                      "partnerFeeAmountUSD": 0,
+                      "partnerFeeAmountLocal": 0,
+                      "totalCryptoReceived": 0,
+                      "status": "created",
+                      "amount": 100,
+                      "country": "ID",
+                      "currency": "IDR",
+                      "destination": {
+                        "accountName": "Successful Sandbox Customer",
+                        "accountNumber": "1111111111111111111111",
+                        "accountType": "bank",
+                        "networkId": "2144aaa1-08f9-447e-b12c-828260251001",
+                        "city": "Jurong West",
+                        "address": "78 Kampong Bahru Road",
+                        "idType": "PASSPORT",
+                        "idNumber": "A11223344",
+                        "occupation": "EMPLOYEE",
+                        "networkName": "BANK CAPITAL INDONESIA"
+                      },
+                      "purposeOfRemittance": "EDUCATION",
+                      "sender": {
+                        "address": "Nairobi",
+                        "country": "KE",
+                        "dob": "01/01/1990",
+                        "email": "sandbox@example.com",
+                        "idNumber": "11111111",
+                        "idType": "passport",
+                        "name": "Successful Sandbox Customer",
+                        "phone": "+254111111111"
+                      },
+                      "sequenceId": "1578ee81-d593-4ed5-8727-2604b2403028-0009",
+                      "channelId": "d4b65e25-aac0-442c-bddc-4c3e19edbe93",
+                      "id": "5e22227b-8bd1-5039-8ee8-3e513fb4ddb6",
+                      "convertedAmount": 1754991,
+                      "rate": 17549.91,
+                      "expiresAt": "2026-11-10T16:06:36.283Z",
+                      "documentRequired": false,
+                      "serviceFeeAmountUSD": 0.78,
+                      "serviceFeeAmountLocal": 13688.93,
+                      "createdAt": "2026-11-10T15:56:36.284Z",
+                      "updatedAt": "2026-11-10T15:56:36.284Z"
+                    },
+                    "x-regions": [
+                      "asia"
+                    ]
+                  },
+                  "ecuador": {
+                    "summary": "Ecuador (USD) — bank payout to a business",
+                    "value": {
+                      "customerUID": "UUID-sandbox-customer",
+                      "forceAccept": true,
+                      "reason": "other",
+                      "partnerId": "0ea80c7f-a083-4fa1-a911-bab6ed0ce362",
+                      "fiatWallet": "USD",
+                      "settlementInfo": {},
+                      "directSettlement": false,
+                      "fiatSettlement": false,
+                      "partnerFeeAmountUSD": 0,
+                      "partnerFeeAmountLocal": 0,
+                      "totalCryptoReceived": 0,
+                      "status": "created",
+                      "amount": 100,
+                      "country": "EC",
+                      "currency": "USD",
+                      "destination": {
+                        "accountName": "Successful Sandbox Customer",
+                        "accountNumber": "1111111111111111111111",
+                        "accountType": "bank",
+                        "networkId": "70e8a076-0517-46eb-8ea5-6c3e21a58d46",
+                        "phoneNumber": "+593111111111",
+                        "taxId": "11223344",
+                        "bankAccountType": "SAVINGS",
+                        "businessName": "Sandbox customer corp",
+                        "documentReferenceNumber": "INV-1122334455",
+                        "networkName": "BANCO DEL AUSTRO"
+                      },
+                      "purposeOfRemittance": "EDUCATION",
+                      "sender": {
+                        "email": "sandbox@example.com",
+                        "businessId": "11111111",
+                        "businessName": "Sandbox Corp"
+                      },
+                      "sequenceId": "1578ee81-d593-4ed5-8727-2604b2403028-0013",
+                      "channelId": "cb069f98-ba3f-43cd-b204-b5e620a91696",
+                      "id": "8be5066c-8227-5ecc-9edd-240025b3457b",
+                      "convertedAmount": 100,
+                      "rate": 1,
+                      "expiresAt": "2026-11-10T16:15:55.082Z",
+                      "documentRequired": true,
+                      "serviceFeeAmountUSD": 20.25,
+                      "serviceFeeAmountLocal": 20.25,
+                      "createdAt": "2026-11-10T16:05:55.086Z",
+                      "updatedAt": "2026-11-10T16:05:55.086Z"
+                    },
+                    "x-regions": [
+                      "usd"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "example": "ValidationError"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "invalid request parameters"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "example": "AuthenticationError"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "invalid apiKey signature combination"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "example": "InternalServerError"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "something went wrong"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-contract-note": "channelType, country and currency are documented as required and channelId is no longer documented. Runtime behaviour is unchanged: requests that send channelId instead of channelType are still accepted.",
+        "x-region-overrides": {
+          "africa": {
+            "description": "Creates a payout to a bank or mobile-money recipient. Required fields vary by region (Africa, Asia, LatAm, USD)."
+          },
+          "asia": {
+            "description": "Creates a payout to a bank or mobile-money recipient. Required fields vary by region (Africa, Asia, LatAm, USD)."
+          },
+          "latam": {
+            "description": "Creates a payout to a bank or mobile-money recipient. Required fields vary by region (Africa, Asia, LatAm, USD)."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "YcHmacV1": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization",
+        "description": "Format: YcHmacV1 <apiKeyId>:<signature>"
+      },
+      "YcTimestamp": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-YC-Timestamp",
+        "description": "ISO-8601 request timestamp; must be within 5 minutes of server time."
+      }
+    }
+  }
+}
