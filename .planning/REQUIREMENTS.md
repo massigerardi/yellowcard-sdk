@@ -53,7 +53,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **RCV-03**: Developer can get a receive by ID or by sequence ID (`GET /business/receive/{id}`, `/business/receive/sequence-id/{id}`, no `/v2` prefix).
 - [x] **RCV-04**: Developer can accept or deny a receive (`POST /business/receive/{id}/accept|deny`). Bodyless POST signing is verified against the sandbox.
 - [x] **RCV-05**: Developer can cancel or refund a receive (`POST /business/receive/{id}/cancel|refund`). An invalid-state response surfaces as `IsInvalidState`.
-- [ ] **RCV-06**: Developer can list receives with date, paging and sort filters (`GET /business/receives/`), decoding the `collections` envelope.
+- [x] **RCV-06**: Developer can list receives with date, paging and sort filters (`GET /business/receives/`), decoding the `collections` envelope.
 - [x] **RCV-07**: Developer can run `examples/receives` (submit, get, accept) against the sandbox using the sandbox magic values.
 
 ### Payments (payouts)
@@ -207,7 +207,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | RCV-03 | Phase 3 | Complete |
 | RCV-04 | Phase 3 | Complete |
 | RCV-05 | Phase 3 | Complete |
-| RCV-06 | Phase 3 | Pending |
+| RCV-06 | Phase 3 | Complete |
 | RCV-07 | Phase 3 | Complete |
 | PAY-01 | Phase 4 | Pending |
 | PAY-02 | Phase 4 | Pending |
