@@ -163,6 +163,11 @@ Plans:
 **Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 04-12-PLAN.md — SND-05: examples/sends (submit, get by sequence ID, accept) against the sandbox (wave 4, checkpoint)
 
+**Cross-cutting constraints:** <!-- gsd:generated -->
+- An empty, `.` or `..` id returns `*ValidationError` with Field `id` and sends no request
+- The example always targets the sandbox (`yellowcard.WithSandbox()`), loads credentials only from `.env.test` or the environment, takes no flags and no base URL, and exits with a clear message when credentials are missing
+- `go build ./...` and `go vet ./...` cover the example; README documents how to run it and CHANGELOG `[Unreleased]` has the Added line
+
 ### Phase 5: Fees, Quotes & Bank Resolution
 **Goal:** As a Go developer preparing a payout, I want to fetch fee configuration, request a quote and resolve a bank account, so that I can show exact costs and confirm the account holder before money moves.
 **Mode:** mvp
