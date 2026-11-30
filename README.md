@@ -91,6 +91,31 @@ fmt.Printf("send %s: %s to %s\n", config.Send, config.SendMin, config.SendMax)
 
 `client.Receives` covers the Receives docs section: collections (receives) in Africa. Every receive response decodes into `yellowcard.Collection`, one type that holds every documented receive field (CD-31). Money is `Amount`, times are `Timestamp` and the status is `Status`. Fields a response does not carry stay zero, and `SettlementInfo` is nil unless the response includes it.
 
+Submit: `client.Receives.Submit` sends `POST /business/receive` with the Africa request shape and returns the created `Collection`. `ReceiveSubmitParams.Validate` runs before any request, and a failure returns joined `*ValidationError` values (one per field, inspect them with `errors.As`) without sending anything. Set exactly one of `Amount` (USD) and `LocalAmount` (local currency). `SequenceID` is your idempotency key: the SDK never generates it and never retries, so after a timeout or a 5xx, look the receive up by sequence ID before you resubmit.
+
+```go
+collection, err := client.Receives.Submit(ctx, yellowcard.ReceiveSubmitParams{
+    SequenceID:   "order-1042", // your idempotency key
+    ChannelType:  yellowcard.ChannelTypeBank,
+    Country:      "NG",
+    Currency:     "NGN",
+    LocalAmount:  &yellowcard.Amount{Decimal: decimal.NewFromInt(80000)},
+    CustomerType: yellowcard.CustomerTypeRetail,
+    CustomerUID:  "cust_84726",
+    Recipient: yellowcard.ReceiveRecipient{
+        Name: "Adaeze Okafor", Country: "NG", Phone: "+2348031234567",
+        Email: "adaeze.okafor@example.com", Address: "14 Awolowo Road, Ikoyi, Lagos",
+        DateOfBirth: "05/14/1990", IDType: "BVN", IDNumber: "22212345678",
+        AdditionalIDType: "PASSPORT", AdditionalIDNumber: "A01234567",
+    },
+    Source: yellowcard.ReceiveSource{AccountType: yellowcard.AccountTypeBank, AccountName: "Adaeze Okafor"},
+})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println(collection.ID, collection.Status)
+```
+
 Look a receive up by its collection ID with `Get`, or by the `sequenceId` you submitted it with using `GetBySequenceID`. After a timeout or 5xx on submit, call `GetBySequenceID` before resubmitting, so you never create the receive twice. A receive that does not exist returns an error for which `yellowcard.IsNotFound` is true.
 
 ```go
