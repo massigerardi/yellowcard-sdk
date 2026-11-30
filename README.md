@@ -87,48 +87,9 @@ if err != nil {
 fmt.Printf("send %s: %s to %s\n", config.Send, config.SendMin, config.SendMax)
 ```
 
-### Payments
+### Receives
 
-```go
-// Create a receive payment
-payment, err := client.Payments.Create(ctx, yellowcard.ReceivePaymentRequest{
-    SequenceId:   "order-12345", // idempotency key you assign
-    Amount:       100,
-    Currency:     "USD",
-    Country:      "GH",
-    ChannelId:    "channel-id",
-    CustomerType: yellowcard.CustomerTypeRetail,
-    Reason:       "salary",
-    Recipient: yellowcard.Recipient{
-        Name:  "Jane Doe",
-        Phone: "0241234567",
-        Email: "jane@example.com",
-    },
-    Source: yellowcard.Source{
-        AccountNumber: "0241234567",
-        NetworkId:     "network-id",
-    },
-})
-
-// Fetch by ID
-payment, err = client.Payments.Get(ctx, payment.Id)
-
-// Fetch by your own sequence ID
-payment, err = client.Payments.GetBySequenceID(ctx, "order-12345")
-
-// List with filters
-payments, err := client.Payments.List(ctx, yellowcard.ReceiveQuery{
-    PerPage: 20,
-    OrderBy: yellowcard.Desc,
-    SortBy:  yellowcard.CreatedAt,
-})
-
-// Lifecycle actions
-payment, err = client.Payments.Accept(ctx, payment.Id)
-payment, err = client.Payments.Deny(ctx, payment.Id)
-payment, err = client.Payments.Cancel(ctx, payment.Id)
-payment, err = client.Payments.Refund(ctx, payment.Id)
-```
+`client.Receives` covers the Receives docs section: collections (receives) in Africa. Every receive response decodes into `yellowcard.Collection`, one type that holds every documented receive field (CD-31). Money is `Amount`, times are `Timestamp` and the status is `Status`. Fields a response does not carry stay zero, and `SettlementInfo` is nil unless the response includes it.
 
 ### Account balances
 
@@ -179,16 +140,17 @@ Check errors with the predicates. They also work on wrapped errors (`fmt.Errorf(
 `PaymentExpired` and `PaymentInvalidState` are 400 responses, so `IsValidation` is also true for them. Check `IsExpired` and `IsInvalidState` before `IsValidation`.
 
 ```go
-payment, err := client.Payments.Get(ctx, "unknown-id")
+var collection yellowcard.Collection
+err := client.Do(ctx, http.MethodGet, "/business/receive/unknown-id", nil, &collection)
 switch {
 case err == nil:
-    fmt.Println(payment.Status)
+    fmt.Println(collection.Status)
 case yellowcard.IsExpired(err), yellowcard.IsInvalidState(err):
-    // the payment can no longer be changed
+    // the receive can no longer be changed
 case yellowcard.IsValidation(err):
     // 400 or 422: fix the request
 case yellowcard.IsNotFound(err):
-    // 404: payment does not exist
+    // 404: receive does not exist
 case yellowcard.IsUnauthorized(err), yellowcard.IsForbidden(err):
     // 401 or 403: check your API key, secret and permissions
 default:

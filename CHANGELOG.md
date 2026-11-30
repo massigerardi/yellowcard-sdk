@@ -20,6 +20,7 @@ All notable changes to this project are documented in this file. The format is b
 - `ReferenceData.GetCountryConfig` gets the per-country payment config (`GET /business/country/config`) as a `CountryConfig` with `Amount` limits and the `CountryConfigStatus` enum; both `country` and `currency` in `CountryConfigGetParams` are required and checked locally with `*ValidationError`.
 - `examples/referencedata`, a runnable sandbox example of every Reference Data method that loads credentials from `.env.test`.
 - `sandbox` package (`github.com/ambulando/yellowcard-sdk/sandbox`) with YellowCard's documented sandbox-only magic values: success and failure bank accounts, momo numbers per country calling code, crypto addresses per network, and crypto-receive and refund name markers.
+- `Client.Receives` (`ReceivesService`) for the Receives docs section, and the `Collection` response type with every documented receive field (`CollectionRecipient`, `CollectionSource`, `CollectionBankInfo`, `CollectionTravelRuleData`, `CollectionMetaData`, `ReceiveSettlementInfo`).
 
 ### Changed
 
@@ -32,6 +33,7 @@ All notable changes to this project are documented in this file. The format is b
 - `Channel` now decodes every documented field of `GET /business/channels` (vendor, ramp type, channel type, fees and limits as `Amount`, settlement, statuses, Unix-ms timestamps); `Name` and `Type` were removed (breaking).
 - `Client.Networks`/`NetworksService.List` replaced by `Client.ReferenceData.ListNetworks` and `NetworkListParams` (optional `country` and `channelId`); it decodes the `networks` envelope, and `Network` now carries every documented field with `Timestamp` times, `ID`/`ChannelIDs` naming and the new `NetworkStatus` and `AccountNumberType` enums (breaking).
 - `Client.Accounts`/`AccountsService.List` replaced by `Client.ReferenceData.ListAccountBalances` (breaking); `Account` is renamed `AccountBalance`, `Available` is `Amount` instead of `float64`, and `CurrencyType` is the new open-set `CurrencyType` enum (`fiat`, `crypto`, `stock`).
+- `Client.Payments` (`PaymentsService`) is replaced by `Client.Receives` (`ReceivesService`), and receive responses decode into `Collection` instead of `Payment` (breaking).
 
 ### Fixed
 
@@ -44,3 +46,4 @@ All notable changes to this project are documented in this file. The format is b
 ### Removed
 
 - The bare constants `Retail`, `Institution`, `Bank` and `Momo` (use `CustomerTypeRetail`, `CustomerTypeInstitution`, `ChannelTypeBank` and `ChannelTypeMomo`).
+- `Payment`, `Recipient`, `Source`, `ReceivePaymentRequest`, `ReceiveQuery`, `SortRangeBy`, `OrderBy` and the bare constants `CreatedAt`, `UpdatedAt`, `Desc` and `Asc` (breaking).

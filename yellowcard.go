@@ -33,8 +33,8 @@ const (
 // Client is the entry point for all YellowCard API operations.
 type Client struct {
 	http          *httpClient
-	Payments      *PaymentsService
 	ReferenceData *ReferenceDataService
+	Receives      *ReceivesService
 }
 
 // New creates a new YellowCard API client. It returns an error, and no client,
@@ -58,8 +58,8 @@ func New(apiKey, secretKey string, opts ...Option) (*Client, error) {
 	cfg.baseURL = baseURL
 	hc := newHTTPClient(apiKey, secretKey, cfg)
 	c := &Client{http: hc}
-	c.Payments = &PaymentsService{client: hc}
 	c.ReferenceData = &ReferenceDataService{client: hc}
+	c.Receives = &ReceivesService{client: hc}
 	return c, nil
 }
 

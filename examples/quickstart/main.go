@@ -40,40 +40,4 @@ func main() {
 		}
 		fmt.Printf("channel: %s — %s (%s)\n", ch.ID, ch.ChannelType, ch.Currency)
 	}
-
-	// Create a receive payment
-	payment, err := client.Payments.Create(ctx, yellowcard.ReceivePaymentRequest{
-		SequenceId:   "order-12345",
-		Amount:       100,
-		Currency:     "USD",
-		Country:      "GH",
-		ChannelId:    "channel-id",
-		CustomerType: yellowcard.CustomerTypeRetail,
-		Reason:       "salary",
-		Recipient: yellowcard.Recipient{
-			Name:  "Jane Doe",
-			Phone: "0241234567",
-			Email: "jane@example.com",
-		},
-		Source: yellowcard.Source{
-			AccountNumber: "0241234567",
-			NetworkId:     "network-id",
-		},
-	})
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Printf("Payment %s status: %s\n", payment.Id, payment.Status)
-
-	// List payments with filters
-	payments, err := client.Payments.List(ctx, yellowcard.ReceiveQuery{
-		PerPage: 10,
-		OrderBy: yellowcard.Desc,
-	})
-	if err != nil {
-		log.Fatal(err)
-	}
-	for _, p := range payments {
-		fmt.Printf("%s: %s %d %s\n", p.Id, p.Status, p.Amount, p.Currency)
-	}
 }
