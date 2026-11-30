@@ -106,7 +106,23 @@ Plans:
   4. The submit, get, accept and deny flow passes its opt-in sandbox tests against the real sandbox, which proves both body-hash and bodyless POST signing.
   5. Developer can run `examples/receives` (submit, get, accept) against the sandbox using values from the `sandbox` package.
 **Research:** Needed. Settle `channelType`-only vs `channelId`, whether `startAt` is 0- or 1-based, and the receive 404 code (`CollectionNotFoundError` vs `NotFoundError`). Find out whether `PaymentExpired` also applies to receives. Decide which WIP pieces to rework, per the AUD-01 verdicts.
-**Plans:** TBD
+**Plans:** 7 plans (one per requirement, D-13) in 4 waves
+
+Plans:
+**Wave 1**
+- [ ] 03-01-PLAN.md — RCV-01: ReceivesService replaces PaymentsService; Collection with every documented field; shared ID guard and bodyless-action helper (wave 1)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 03-02-PLAN.md — RCV-02: Submit with ReceiveSubmitParams and public Validate; sandbox submit probe (wave 2, checkpoint)
+- [ ] 03-03-PLAN.md — RCV-03: Get and GetBySequenceID, 404 as IsNotFound; sandbox lookup and not-found probe (wave 2, checkpoint)
+- [ ] 03-06-PLAN.md — RCV-06: List with date, paging and sort filters; sandbox startAt probe for CD-13 (wave 2, checkpoint)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 03-04-PLAN.md — RCV-04: Accept and Deny as bodyless POSTs; sandbox verifies CD-2 (wave 3, checkpoint)
+- [ ] 03-05-PLAN.md — RCV-05: Cancel and Refund, invalid state as IsInvalidState; refund happy path (wave 3, checkpoint)
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 03-07-PLAN.md — RCV-07: examples/receives (validate, submit, get, accept) against the sandbox (wave 4, checkpoint)
 
 ### Phase 4: Payments & Sends
 **Goal:** As a Go developer sending payouts, I want to submit, look up, accept, deny, fail and list payments and Africa sends, so that I can run the whole payout lifecycle from Go and recover safely when a create call times out.

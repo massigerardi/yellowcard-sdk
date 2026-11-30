@@ -60,6 +60,35 @@ Filled in by the planner per task. Requirement-level map from RESEARCH.md:
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
+### Per-task map (filled by the planner)
+
+Each `<automated>` command in the plans runs the named tests with `-count=1 -race -v .`, checks every expected `--- PASS: <Test> (` line (and the `--- SKIP:` line of each sandbox test offline), then runs `go test -count=1 -race ./... && go vet ./... && test -z "$(gofmt -l .)"`. Checkpoint tasks are run by the user (D-12); record tasks are gated by an awk check over `docs/CONTRACT-DECISIONS.md`.
+
+| Task ID | Plan | Wave | Requirement | Threat Ref | Test Type | Automated Command (core) | File Exists | Status |
+|---------|------|------|-------------|------------|-----------|--------------------------|-------------|--------|
+| 03-01-T1 | 01 | 1 | RCV-01 | T-03-01 | unit (fake server) | `go test -count=1 -race -run '^TestReceivesService_\|^TestPathSegment_' -v .` + `! test -e receive.go` | ❌ created by task | ⬜ pending |
+| 03-01-T2 | 01 | 1 | RCV-01 | T-03-02 | unit (fixture) | `go test -count=1 -race -run '^TestCollection_' -v .` + README/CHANGELOG greps | ❌ created by task | ⬜ pending |
+| 03-02-T1 | 02 | 2 | RCV-02 | T-03-05, T-03-06 | unit (fake server) | `go test -count=1 -race -run '^TestReceivesService_Submit\|^TestSandboxSubmitReceive$' -v .` | ❌ created by task | ⬜ pending |
+| 03-02-T2 | 02 | 2 | RCV-02 | T-03-04 | unit | `go test -count=1 -race -run '^TestReceiveSubmitParams_Validate\|^TestReceivesService_Submit' -v .` + strict-enum CD row awk | ❌ created by task | ⬜ pending |
+| 03-02-T3 | 02 | 2 | RCV-02 | T-03-07 | sandbox (write, human) | `YC_SANDBOX=1 YC_SANDBOX_WRITE=1 go test -count=1 -run TestSandboxSubmitReceive -v ./...` | ❌ created by T1 | ⬜ pending |
+| 03-02-T4 | 02 | 2 | RCV-02 | — | doc gate | awk: CD-6, CD-30, CD-31 `yes (…, RCV-02)` + redirectUrl row | ✅ | ⬜ pending |
+| 03-03-T1 | 03 | 2 | RCV-03 | T-03-08, T-03-09 | unit (fake server) | `go test -count=1 -race -run '^TestReceivesService_Get\|^TestSandboxGetReceive$' -v .` | ❌ created by task | ⬜ pending |
+| 03-03-T2 | 03 | 2 | RCV-03 | T-03-10 | sandbox (human) | `YC_SANDBOX=1 YC_SANDBOX_WRITE=1 go test -count=1 -run TestSandboxGetReceive -v ./...` | ❌ created by T1 | ⬜ pending |
+| 03-03-T3 | 03 | 2 | RCV-03 | — | doc gate | awk: CD-10, CD-20 `yes (…, RCV-03)` + 404 error-code row | ✅ | ⬜ pending |
+| 03-04-T1 | 04 | 3 | RCV-04 | T-03-11, T-03-12 | unit (fake server) | `go test -count=1 -race -run '^TestReceivesService_(Accept\|Deny)\|^TestSandboxAcceptDenyReceive$' -v .` | ❌ created by task | ⬜ pending |
+| 03-04-T2 | 04 | 3 | RCV-04 | T-03-13 | sandbox (write, human) | `YC_SANDBOX=1 YC_SANDBOX_WRITE=1 go test -count=1 -run TestSandboxAcceptDenyReceive -v ./...` | ❌ created by T1 | ⬜ pending |
+| 03-04-T3 | 04 | 3 | RCV-04 | — | doc gate | awk: CD-2 `yes (…, RCV-04)` | ✅ | ⬜ pending |
+| 03-05-T1 | 05 | 3 | RCV-05 | T-03-14, T-03-15 | unit (fake server) | `go test -count=1 -race -run '^TestReceivesService_(Cancel\|Refund)\|^TestSandbox(ReceiveInvalidState\|RefundReceive)$' -v .` | ❌ created by task | ⬜ pending |
+| 03-05-T2 | 05 | 3 | RCV-05 | T-03-16 | sandbox (write, human) | `YC_SANDBOX=1 YC_SANDBOX_WRITE=1 go test -count=1 -run 'TestSandbox(ReceiveInvalidState\|RefundReceive)' -v ./...` | ❌ created by T1 | ⬜ pending |
+| 03-05-T3 | 05 | 3 | RCV-05 | — | doc gate | awk: CD-15 `yes (…, RCV-05)` + receive note | ✅ | ⬜ pending |
+| 03-06-T1 | 06 | 2 | RCV-06 | T-03-17, T-03-18 | unit (fake server) | `go test -count=1 -race -run '^TestReceivesService_List\|^TestReceiveStartAtVerdict$\|^TestSandboxListReceives$' -v .` | ❌ created by task | ⬜ pending |
+| 03-06-T2 | 06 | 2 | RCV-06 | T-03-19 | sandbox (human) | `YC_SANDBOX=1 YC_SANDBOX_WRITE=1 go test -count=1 -run TestSandboxListReceives -v ./...` | ❌ created by T1 | ⬜ pending |
+| 03-06-T3 | 06 | 2 | RCV-06 | — | doc gate | awk: CD-13 verdict + CD-29 `yes (…, RCV-06)`; dated StartAt godoc grep | ✅ | ⬜ pending |
+| 03-07-T1 | 07 | 4 | RCV-07 | T-03-20, T-03-21 | build | `go build -o /dev/null ./examples/receives && go vet ./examples/receives` + sandbox-only greps | ❌ created by task | ⬜ pending |
+| 03-07-T2 | 07 | 4 | RCV-07 | T-03-21 | manual (human, sandbox) | `go run ./examples/receives` | ❌ created by T1 | ⬜ pending |
+
+Sampling continuity: no plan has more than one non-automated task in a row (each checkpoint follows an automated task and is followed by an awk-gated record task or the plan's end).
+
 ---
 
 ## Wave 0 Requirements
