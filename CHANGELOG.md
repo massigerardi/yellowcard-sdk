@@ -26,6 +26,7 @@ All notable changes to this project are documented in this file. The format is b
 - `ReceivesService.Accept` and `ReceivesService.Deny` accept or deny a receive awaiting approval (`POST /business/receive/{id}/accept|deny`) with a bodyless POST, returning the updated `Collection`.
 - `ReceivesService.Cancel` and `ReceivesService.Refund` cancel or refund a receive (`POST /business/receive/{id}/cancel|refund`) with a bodyless POST and return the updated `Collection`; a receive in the wrong state gives an error for which `IsInvalidState` is true.
 - `ReceivesService.List` lists receives (`GET /business/receives/`, decoding the `collections` envelope) with `ReceiveListParams` date, paging and sort filters and the `DateField` and `SortOrder` open-set enums; only the filters the caller sets are sent.
+- `examples/receives`, a runnable sandbox example that validates, submits, gets and accepts a receive.
 
 ### Changed
 
