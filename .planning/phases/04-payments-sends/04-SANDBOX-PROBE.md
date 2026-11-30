@@ -1,6 +1,6 @@
 # Phase 4: Sandbox Probe Results
 
-**Run:** 2026-11-30, three runs between 16:19Z and 16:23Z, by the user (D-12). Agents did not handle credentials.
+**Run:** 2026-11-30, three runs between 16:19Z and 16:23Z, plus a lookup-only run at 16:51Z, by the user (D-12). Agents did not handle credentials.
 **Probe:** a throwaway program using `Client.Do` (not committed). It printed only IDs, statuses, error codes, counts and timestamps.
 **Status:** observed fact. The researcher and planner treat these as sandbox behaviour, which overrides the spec where they differ.
 
@@ -34,6 +34,12 @@
 - **Invalid state:** `POST {base}/{id}/fail-pending-liquidity` on a `created` payout returns `400 PaymentInvalidState` ("payment is not in pending_liquidity or pending_provider state") on both routes. `IsInvalidState` covers it. This sandbox-verifies CD-15 for payouts.
 - **Schema rejection:** `400 InvalidRequestBody` (a missing required property).
 - **Business validation:** `400 PaymentValidationError` (missing KYC).
+
+### Unknown sequenceId lookups (run 4, 16:51Z, lookup-only)
+- `GET /business/payments/sequence-id/{unknown}` and `GET /business/send/sequence-id/{unknown}`: `404 PaymentNotFound`, message `invalid sequenceId provided`. Free-form and UUID-shaped IDs behave the same.
+- `GET /business/receive/sequence-id/{unknown}`: `404 CollectionNotFoundError`, message `collection not found. invalid sequenceId provided.`
+- The status-based `IsNotFound` covers every route, so callers don't need to match the message text.
+- Not observed here: read-after-write lag. A production integration reports that a lookup straight after create can miss (see `support-confirmations.md`). The lookup right after create in run 3 succeeded.
 
 ### Lists (no dates sent)
 - `GET /business/payments/` returned `count=2` (the two payments created seconds earlier), in a `payments` envelope.

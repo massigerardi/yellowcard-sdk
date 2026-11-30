@@ -27,6 +27,7 @@ Only the Africa request shape is modelled (CD-28). LatAm/Asia/USD bodies are NXT
 
 ### Carried forward (not re-decided)
 - Phase 1 D-01..D-05 code style (minimum code, files under 300 lines, one-thing functions, explicit errors), as written in `AGENTS.md`.
+- Payout responses carry an undocumented `apiKey`: `Payment` never models it, and no test or example logs a raw response (`support-confirmations.md`).
 - Phase 3 D-01 / D-03 pattern: the response type models **every documented field**; money is `Amount`, time is `Timestamp`, `status` is the open-set `Status`; `metaData` is a typed struct with only `isHighVolume` and `multisigEnabled`. D-04: no PII masking until REL-03.
 - Phase 3 D-05 / D-06 / D-08 validation pattern: the submit schema's `required` list plus amount **xor** localAmount; `sequenceId` non-empty only; public `Validate()` returning `errors.Join` of `*ValidationError` with JSON dotted paths; `Submit` sends nothing on failure; ID-taking methods reject empty, `.` and `..` IDs before building a path (`pathSegment`).
 - Phase 3 D-09 / D-12 sandbox pattern: every endpoint requirement gets an opt-in sandbox test (`YC_SANDBOX=1`, mutating ones also `YC_SANDBOX_WRITE=1`), run **by the user** at a per-requirement human checkpoint; agents never read `.env.test`. Each observed result is written into `docs/CONTRACT-DECISIONS.md`.
@@ -48,6 +49,7 @@ Only the Africa request shape is modelled (CD-28). LatAm/Asia/USD bodies are NXT
 ### Retry-recovery helper (EXT-04)
 - **D-06:** **Predicate + README recipe only.** One exported function reports that a create call may have reached the server; the README recipe then calls `GetBySequenceID` and resubmits with the same `sequenceId` only on `IsNotFound`. No lookup helper, no `Recover` methods, no retries anywhere in the SDK.
 - **D-07:** "May have reached the server" = client timeouts, `context.DeadlineExceeded` / `context.Canceled` during the call, connection reset / unexpected EOF after the request was written, and any `*APIError` with status 5xx. Any 4xx (including 429) is **not** ambiguous: the request was rejected.
+- **D-16 (amends D-06):** The recipe is **lag-aware**. A `GetBySequenceID` miss (`IsNotFound`: 404, `PaymentNotFound` or `CollectionNotFoundError`, sandbox-verified in `04-SANDBOX-PROBE.md`) is treated as "safe to resubmit" only after the caller has retried the lookup a few times with a short delay, because a lookup straight after create can miss (read-after-write lag, `support-confirmations.md`). The recipe shows that loop with the same `sequenceId`. The SDK itself still never retries or polls (D-06). Delay and attempt count: planner's discretion, documented in the README.
 - **D-08:** The predicate and recipe cover **every create call**: `Payments.Submit`, `Sends.Submit` and `Receives.Submit`. No Phase 3 code changes; the recipe mentions all three.
 
 ### Sandbox and funding
