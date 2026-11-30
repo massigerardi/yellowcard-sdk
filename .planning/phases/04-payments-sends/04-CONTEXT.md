@@ -38,6 +38,11 @@ Only the Africa request shape is modelled (CD-28). LatAm/Asia/USD bodies are NXT
 - **D-02:** **One `Payment` response type** for both services; the two response schemas are byte-identical (41 top-level fields).
 - **D-03:** The response nested types are **shared with Phase 3's `Collection`**. PAY-01 renames `CollectionSource` (38 fields, identical to `Payment.destination`), `CollectionRecipient` (= `Payment.sender` minus `verifiableCredentials`, which the shared type gains) and `CollectionMetaData` to neutral names and uses them in both `Collection` and `Payment`. This resolves Phase 3 D-02's deferral. `settlementInfo` differs (21 payment fields vs 8 on receives) and gets its own payment type. — **Reversibility:** costly — pre-v1 breaking rename of exported types; every Phase 3 test and the README Receives section that names them must change in the same job.
 - **D-04:** Request-side types are shared **only where field sets match exactly**. The Africa send `destination` (receive `source` + `accountBank`) and `sender` (receive recipient minus `verifiableCredentials`) are near-matches, not matches, so by default they are payment-specific types.
+- **D-15:** `Validate()` on the payout request enforces the **YellowCard-confirmed base rules** (`.planning/research/spec/support-confirmations.md`, observed in `04-SANDBOX-PROBE.md`) in addition to the spec's `required` list and amount xor localAmount. This deliberately goes beyond Phase 3 D-05's "spec `required` list only" for payouts, because the server rejects these requests:
+  - `destination`: `accountNumber`, `accountType`, `accountName`, `networkId` required.
+  - `sender` by `customerType`: `retail`, **or unset** (the sandbox treats unset as retail), requires `name`, `country`, `phone`, `address`, `dob`, `email`, `idType`, `idNumber`. `institution` requires `businessId`, `businessName`, `email`.
+  - Nigeria-only rules (`additionalIdType` required, retail `additionalIdType` must be `BVN`) are **not** checked here. They stay with EXT-05.
+  - Recorded as a new CD entry citing the support confirmations and the probe. Sandbox tests and examples send an NG retail sender with `additionalIdType: BVN` (the production rule) and a `networkId` taken from `ReferenceData.ListNetworks`. — **Reversibility:** reversible — pre-v1; dropping a local check only widens accepted input.
 - **D-05:** The send request **rejects enum values outside the documented set**, like receives (Phase 3 D-07 / CD-40): `channelType` and `destination.accountType` must be `bank` or `momo`, using the existing `ChannelType*` / `AccountType*` constants. Recorded as a new numbered CD entry citing CD-40 and CD-25. Responses still decode unknown values. — **Reversibility:** reversible — pre-v1; removing the check only widens accepted input.
 
 ### Retry-recovery helper (EXT-04)
@@ -75,7 +80,8 @@ Only the Africa request shape is modelled (CD-28). LatAm/Asia/USD bodies are NXT
 - `.planning/ROADMAP.md` § "Phase 4: Payments & Sends": goal, success criteria, research questions
 - `.planning/REQUIREMENTS.md` § Payments (PAY-01..PAY-07), § Sends (SND-01..SND-05), EXT-04, and Out of Scope (built-in retries, auto-generated sequenceId)
 - `.planning/PROJECT.md` "Key Decisions" and Constraints
-- `.planning/phases/04-payments-sends/04-SANDBOX-PROBE.md` — observed sandbox behaviour (written after D-12's probe; MUST read once present)
+- `.planning/phases/04-payments-sends/04-SANDBOX-PROBE.md`: observed sandbox behaviour from the D-12 probe (MUST read). It covers funding, the status flow, error codes, required fields beyond the spec, and the shared payout list.
+- `.planning/research/spec/support-confirmations.md`: YellowCard-confirmed field rules for send `destination` / `sender` and receive `source` / `recipient` (MUST read; the basis of D-15).
 
 ### API spec snapshot (committed, fetched 2026-11-30)
 - `.planning/research/spec/README.md` — index, sources and notes (identical payments/sends schemas, trailing slashes, custody route, missing payments reference pages)
@@ -132,7 +138,10 @@ Only the Africa request shape is modelled (CD-28). LatAm/Asia/USD bodies are NXT
 <deferred>
 ## Deferred Ideas
 
-None. The discussion stayed within phase scope. Related items owned elsewhere: generic LatAm/Asia/USD submit fields → NXT-09, corridor rules → EXT-05, list iterators → EXT-03, PII masking → REL-03, custody sends → later phase.
+- **Receive validation gap (Phase 3 follow-up):** per the support confirmations, receive `source.networkId` is required for every account type, and `recipient` KYC follows the same `customerType` rules as the send `sender`. Phase 3 requires `networkId` only for momo and checks no recipient KYC. This is not in Phase 4 scope (no Phase 3 code changes beyond D-03's rename). Candidate home: EXT-05, or a small follow-up job.
+- **Nigeria rules:** `additionalIdType` required, and retail `additionalIdType` must be `BVN`. These belong to EXT-05.
+- **Custody sends:** `senderDetails`, the mandatory `endUserId` and the 3-hour deposit expiry go to the custody phase (CD-39).
+- Other items already owned elsewhere: generic LatAm/Asia/USD submit fields → NXT-09, list iterators → EXT-03, PII masking → REL-03.
 
 </deferred>
 

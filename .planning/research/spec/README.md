@@ -42,6 +42,7 @@ Docs base URL: `https://docs.yellowcard.engineering`.
 | `docs/payment-reasons-api.md` | `/docs/payment-reasons-api.md` |
 | `docs/kyc-metadata.md` | `/docs/kyc-metadata.md` |
 | `docs/environments-api.md` | `/docs/environments-api.md` |
+| `support-confirmations.md` | Sanitized summary of rules YellowCard engineering confirmed in the sandbox support channel (12–13 Oct 2026); not fetched from the docs site |
 
 ## Notes
 
