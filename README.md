@@ -284,6 +284,17 @@ go run ./examples/referencedata
 
 Variables already exported in the shell win over `.env.test`.
 
+The Receives example first shows local validation: it sets both `amount` and
+`localAmount` and prints each `*ValidationError` without sending a request.
+It then submits an NG bank receive funded from the sandbox success account,
+gets it by ID and accepts it, printing only the `id`, `sequenceId` and
+`status`. It only targets the sandbox, and each run creates a new sandbox
+receive. Run it from the repository root, with `.env.test` filled in as above:
+
+```bash
+go run ./examples/receives
+```
+
 ### Sandbox test values
 
 The `sandbox` package exports YellowCard's documented sandbox simulation values:
