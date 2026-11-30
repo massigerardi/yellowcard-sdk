@@ -16,8 +16,8 @@ type Collection struct {
 	Amount                Amount                   `json:"amount"`          // transaction value in USD
 	ConvertedAmount       Amount                   `json:"convertedAmount"` // amount the payer pays in the local currency
 	Rate                  Amount                   `json:"rate"`
-	Recipient             CollectionRecipient      `json:"recipient"`
-	Source                CollectionSource         `json:"source"`
+	Recipient             CustomerDetails          `json:"recipient"`
+	Source                FiatAccount              `json:"source"`
 	SequenceID            string                   `json:"sequenceId"`
 	Reason                string                   `json:"reason"`
 	CreatedAt             Timestamp                `json:"createdAt"`
@@ -41,7 +41,7 @@ type Collection struct {
 	SettlementStatus      Status                   `json:"settlementStatus"` // sub-status of the settlement leg
 	RedirectURL           string                   `json:"redirectUrl"`
 	TravelRuleData        CollectionTravelRuleData `json:"travelRuleData"`
-	MetaData              CollectionMetaData       `json:"metaData"`
+	MetaData              FiatMetaData             `json:"metaData"`
 	FiatWallet            string                   `json:"fiatWallet"`
 	CustomerUID           string                   `json:"customerUID"`
 
@@ -54,69 +54,6 @@ type Collection struct {
 	// appears in the directSettlement description, and it reuses the request
 	// type (D-18). It is nil unless the response includes it.
 	SettlementInfo *ReceiveSettlementInfo `json:"settlementInfo"`
-}
-
-// CollectionRecipient is the payer of a receive: the party that sent funds
-// into the collection. For institutional customers BusinessName and
-// BusinessID are set.
-type CollectionRecipient struct {
-	Name               string `json:"name"`
-	Country            string `json:"country"`
-	Phone              string `json:"phone"`
-	Address            string `json:"address"`
-	DOB                string `json:"dob"` // MM/DD/YYYY
-	Email              string `json:"email"`
-	IDNumber           string `json:"idNumber"`
-	IDType             string `json:"idType"`
-	AdditionalIDNumber string `json:"additionalIdNumber"`
-	AdditionalIDType   string `json:"additionalIdType"`
-	BusinessName       string `json:"businessName"`
-	BusinessID         string `json:"businessId"`
-	Alias              string `json:"alias"`
-}
-
-// CollectionSource is the account a receive is paid from. It is the generic
-// source schema shared across regions, so most fields stay empty for Africa
-// receives.
-type CollectionSource struct {
-	AccountNumber           string      `json:"accountNumber"`
-	AccountType             AccountType `json:"accountType"`
-	AccountBank             string      `json:"accountBank"`
-	NetworkID               string      `json:"networkId"`
-	NetworkName             string      `json:"networkName"`
-	Country                 string      `json:"country"`
-	AccountName             string      `json:"accountName"`
-	PhoneNumber             string      `json:"phoneNumber"`
-	Branch                  string      `json:"branch"`
-	BranchCode              string      `json:"branchCode"`
-	SwiftCode               string      `json:"swiftCode"`
-	RoutingNumber           string      `json:"routingNumber"`
-	FirstName               string      `json:"firstName"`
-	LastName                string      `json:"lastName"`
-	Email                   string      `json:"email"`
-	Phone                   string      `json:"phone"`
-	BusinessName            string      `json:"businessName"`
-	BusinessID              string      `json:"businessId"`
-	BusinessAddress         string      `json:"businessAddress"`
-	DocumentReferenceNumber string      `json:"documentReferenceNumber"`
-	TaxID                   string      `json:"taxId"`
-	BankAccountType         string      `json:"bankAccountType"`
-	OutboundTransactionType string      `json:"outboundTransactionType"`
-	City                    string      `json:"city"`
-	Address                 string      `json:"address"`
-	State                   string      `json:"state"`
-	PostalCode              string      `json:"postalCode"`
-	Memo                    string      `json:"memo"`
-	SortCode                string      `json:"sortCode"`
-	BankName                string      `json:"bankName"`
-	BankAddress             string      `json:"bankAddress"`
-	BankCity                string      `json:"bankCity"`
-	BankPostalCode          string      `json:"bankPostalCode"`
-	BankCountry             string      `json:"bankCountry"`
-	PixKeyType              string      `json:"pixKeyType"`
-	IDType                  string      `json:"idType"`
-	IDNumber                string      `json:"idNumber"`
-	Occupation              string      `json:"occupation"`
 }
 
 // CollectionBankInfo is the account the payer pays into: the deposit
@@ -137,13 +74,6 @@ type CollectionTravelRuleData struct {
 	FirstName string `json:"firstName"`
 	LastName  string `json:"lastName"`
 	Purpose   string `json:"purpose"`
-}
-
-// CollectionMetaData holds the documented receive metadata flags. Keys the
-// schema does not document are dropped on decode.
-type CollectionMetaData struct {
-	IsHighVolume    bool `json:"isHighVolume"`
-	MultisigEnabled bool `json:"multisigEnabled"`
 }
 
 // ReceiveSettlementInfo is where a direct-settlement receive pays out in
