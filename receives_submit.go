@@ -82,23 +82,28 @@ type ReceiveSource struct {
 	NetworkID     string      `json:"networkId,omitempty"`
 }
 
-// Validate checks the params locally and returns every violation as a
-// *ValidationError joined with errors.Join, or nil when the params are valid.
-// Each Field is the JSON dotted path, such as source.accountType; match the
-// violations with errors.As. Submit calls Validate before it sends anything.
+// Validate checks the Africa-shape params (CD-28) locally and returns every
+// violation as a *ValidationError joined with errors.Join, or nil when the
+// params are valid. Each Field is the JSON dotted path, such as
+// source.accountType; match the violations with errors.As. Submit calls
+// Validate before it sends anything.
 //
-// Validate requires sequenceId, country, currency and customerUID. It requires
+// Validate requires sequenceId, the caller's idempotency key, which the SDK
+// never generates, and country, currency and customerUID. It requires
 // channelType and source.accountType to be bank or momo and customerType to be
 // retail or institution, compared exactly, so "Bank" is rejected. Those three
 // request enums are checked strictly even though responses decode unknown
-// values (CD-40). It also requires exactly one of Amount and LocalAmount,
+// values (CD-40). It also requires exactly one of Amount (USD) and LocalAmount
+// (local currency), where a non-nil zero amount counts as set,
 // source.accountNumber and source.networkId for a momo source, an absolute
 // http or https RedirectURL when one is set, and the settlementInfo fields of
 // CD-32 when DirectSettlement is true.
 //
-// Validate does not check the recipient fields each customerType needs, the
-// Nigerian additional ID, the institution email (CD-33) or whether a channel
-// needs RedirectURL (EXT-05). The server still enforces them.
+// Validate does not check the recipient fields each customerType needs (see
+// ReceiveRecipient), the Nigerian additional ID or the institution email
+// (CD-33). Nor does it check that hosted-checkout channels, for example in
+// South Africa and Côte d'Ivoire, have a RedirectURL; EXT-05 owns that
+// corridor rule. The server still enforces all of them.
 func (p ReceiveSubmitParams) Validate() error {
 	var violations []error
 	violations = append(violations, p.requiredViolations()...)
