@@ -48,7 +48,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Receives (Africa)
 
-- [ ] **RCV-01**: A `Receives` service replaces the misnamed `PaymentsService`. The `Collection` response type covers every documented field (`bankInfo`, `reference`, `redirectUrl`, refund fees, `settlementStatus`) and decodes verbatim spec fixtures.
+- [x] **RCV-01**: A `Receives` service replaces the misnamed `PaymentsService`. The `Collection` response type covers every documented field (`bankInfo`, `reference`, `redirectUrl`, refund fees, `settlementStatus`) and decodes verbatim spec fixtures.
 - [ ] **RCV-02**: Developer can submit a receive (`POST /business/receive`) with the Africa request shape and a required `sequenceId`. Validation runs locally before any network call: required fields, amount xor localAmount, `source.accountType`, momo requires `accountNumber` and `networkId`, and `redirectUrl` must be a valid http(s) URL when set.
 - [ ] **RCV-03**: Developer can get a receive by ID or by sequence ID (`GET /business/receive/{id}`, `/business/receive/sequence-id/{id}`, no `/v2` prefix).
 - [ ] **RCV-04**: Developer can accept or deny a receive (`POST /business/receive/{id}/accept|deny`). Bodyless POST signing is verified against the sandbox.
@@ -202,7 +202,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | REF-05 | Phase 2 | Complete |
 | REF-06 | Phase 2 | Complete |
 | REF-07 | Phase 2 | Complete |
-| RCV-01 | Phase 3 | Pending |
+| RCV-01 | Phase 3 | Complete |
 | RCV-02 | Phase 3 | Pending |
 | RCV-03 | Phase 3 | Pending |
 | RCV-04 | Phase 3 | Pending |
