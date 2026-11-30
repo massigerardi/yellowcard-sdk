@@ -35,6 +35,8 @@ type Client struct {
 	http          *httpClient
 	ReferenceData *ReferenceDataService
 	Receives      *ReceivesService
+	Payments      *PaymentsService
+	Sends         *SendsService
 }
 
 // New creates a new YellowCard API client. It returns an error, and no client,
@@ -60,6 +62,8 @@ func New(apiKey, secretKey string, opts ...Option) (*Client, error) {
 	c := &Client{http: hc}
 	c.ReferenceData = &ReferenceDataService{client: hc}
 	c.Receives = &ReceivesService{client: hc}
+	c.Payments = &PaymentsService{core: payoutCore{client: hc, basePath: pathPayments, sequenceIDPath: pathPaymentsSequenceID, listPath: pathPaymentsList}}
+	c.Sends = &SendsService{core: payoutCore{client: hc, basePath: pathSend, sequenceIDPath: pathSendSequenceID, listPath: pathSends}}
 	return c, nil
 }
 
