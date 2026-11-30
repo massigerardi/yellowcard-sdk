@@ -20,13 +20,14 @@ All notable changes to this project are documented in this file. The format is b
 - `ReferenceData.GetCountryConfig` gets the per-country payment config (`GET /business/country/config`) as a `CountryConfig` with `Amount` limits and the `CountryConfigStatus` enum; both `country` and `currency` in `CountryConfigGetParams` are required and checked locally with `*ValidationError`.
 - `examples/referencedata`, a runnable sandbox example of every Reference Data method that loads credentials from `.env.test`.
 - `sandbox` package (`github.com/ambulando/yellowcard-sdk/sandbox`) with YellowCard's documented sandbox-only magic values: success and failure bank accounts, momo numbers per country calling code, crypto addresses per network, and crypto-receive and refund name markers.
-- `Client.Receives` (`ReceivesService`) for the Receives docs section, and the `Collection` response type with every documented receive field (`CollectionRecipient`, `CollectionSource`, `CollectionBankInfo`, `CollectionTravelRuleData`, `CollectionMetaData`, `ReceiveSettlementInfo`).
+- `Client.Receives` (`ReceivesService`) for the Receives docs section, and the `Collection` response type with every documented receive field (`CustomerDetails`, `FiatAccount`, `CollectionBankInfo`, `CollectionTravelRuleData`, `FiatMetaData`, `ReceiveSettlementInfo`).
 - `ReceivesService.Submit` submits a receive (`POST /business/receive`) with the Africa request shape `ReceiveSubmitParams` (with `ReceiveRecipient` and `ReceiveSource`); the public `ReceiveSubmitParams.Validate` checks required fields, the request enums, amount xor localAmount, the momo source, `redirectUrl` and `settlementInfo` locally, and Submit sends nothing when it fails.
 - `ReceivesService.Get` and `ReceivesService.GetBySequenceID` get a receive by ID (`GET /business/receive/{id}`) or by sequence ID (`GET /business/receive/sequence-id/{id}`), with no `/v2` prefix; a 404 matches `IsNotFound`.
 - `ReceivesService.Accept` and `ReceivesService.Deny` accept or deny a receive awaiting approval (`POST /business/receive/{id}/accept|deny`) with a bodyless POST, returning the updated `Collection`.
 - `ReceivesService.Cancel` and `ReceivesService.Refund` cancel or refund a receive (`POST /business/receive/{id}/cancel|refund`) with a bodyless POST and return the updated `Collection`; a receive in the wrong state gives an error for which `IsInvalidState` is true.
 - `ReceivesService.List` lists receives (`GET /business/receives/`, decoding the `collections` envelope) with `ReceiveListParams` date, paging and sort filters and the `DateField` and `SortOrder` open-set enums; only the filters the caller sets are sent.
 - `examples/receives`, a runnable sandbox example that validates, submits, gets and accepts a receive.
+- `Client.Payments` (`PaymentsService`) and `Client.Sends` (`SendsService`) for payouts under `/business/payments` and `/business/send`, sharing one implementation, and the `Payment` response type with every documented payout field (`PaymentSettlementInfo`; `Sender`, `Destination` and `MetaData` use the `CustomerDetails`, `FiatAccount` and `FiatMetaData` types that `Collection` also uses).
 
 ### Changed
 
@@ -39,7 +40,7 @@ All notable changes to this project are documented in this file. The format is b
 - `Channel` now decodes every documented field of `GET /business/channels` (vendor, ramp type, channel type, fees and limits as `Amount`, settlement, statuses, Unix-ms timestamps); `Name` and `Type` were removed (breaking).
 - `Client.Networks`/`NetworksService.List` replaced by `Client.ReferenceData.ListNetworks` and `NetworkListParams` (optional `country` and `channelId`); it decodes the `networks` envelope, and `Network` now carries every documented field with `Timestamp` times, `ID`/`ChannelIDs` naming and the new `NetworkStatus` and `AccountNumberType` enums (breaking).
 - `Client.Accounts`/`AccountsService.List` replaced by `Client.ReferenceData.ListAccountBalances` (breaking); `Account` is renamed `AccountBalance`, `Available` is `Amount` instead of `float64`, and `CurrencyType` is the new open-set `CurrencyType` enum (`fiat`, `crypto`, `stock`).
-- `Client.Payments` (`PaymentsService`) is replaced by `Client.Receives` (`ReceivesService`), and receive responses decode into `Collection` instead of `Payment` (breaking).
+- Receives moved from `Client.Payments` to `Client.Receives` (`ReceivesService`) and decode into `Collection`; `Client.Payments` now covers payouts and returns `Payment` (breaking).
 
 ### Fixed
 
@@ -48,6 +49,7 @@ All notable changes to this project are documented in this file. The format is b
 - The receive sequence-id and list paths match the spec.
 - Path segments and queries are escaped.
 - `APIError.StatusCode` always comes from the HTTP response.
+- `%s` and `%q` output of the services no longer prints the API key or secret key.
 
 ### Removed
 
