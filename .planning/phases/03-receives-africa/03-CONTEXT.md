@@ -60,6 +60,10 @@ Only the Africa request shape is modelled (CD-28). The LATAM receive variant is 
 - **D-16:** Every method except `List` returns `(*Collection, error)`, including the four actions (the spec returns the full collection). `List` returns `([]Collection, error)`, decoded from the `collections` envelope.
 - **D-17:** RCV-01 removes the receive calls from `examples/quickstart/main.go` (it keeps only reference-data calls, per the WIP verdict) and replaces the README "Payments" section with a "Receives" section for the new API, so the module builds and the README stays accurate. REL-04 does the final README rewrite. Each requirement job adds its own `CHANGELOG.md` `[Unreleased]` entry and README line (Phase 2 pattern).
 
+### Plan-time amendments (after research, 2026-11-30)
+- **D-18:** `Collection` **includes** a response `settlementInfo` field even though no receive response schema documents it (it appears only in the `directSettlement` description). It decodes by reusing the request-side `ReceiveSettlementInfo` type (no new type). The guide-only list fields `depositId`, `withdrawalId` and `refundSessionId` are **omitted** (not in any reference schema). The response `source` has 38 documented properties, not ~45 (corrects D-01's estimate).
+- **D-19:** D-14's single `receives_actions.go` is **split** into `receives_accept_deny.go` (RCV-04) and `receives_cancel_refund.go` (RCV-05), each with its own `_test.go`. RCV-01 creates the shared bodyless-action helper in `receives.go`, so RCV-04 and RCV-05 run in parallel without touching the same file.
+
 ### Claude's Discretion
 - Exact Go names of the nested receive types (D-02), within the AGENTS.md naming grammar and initialism rule.
 - Whether the `Collection` types live in `receives.go` or a separate `collection.go` (D-14); decide by the 300-line limit.
