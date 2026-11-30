@@ -146,6 +146,30 @@ if yellowcard.IsInvalidState(err) {
 }
 ```
 
+Cancel and refund: `Cancel` cancels a receive that is `pending` or `processing` (if the payment arrives after the cancel, YellowCard refunds it), and `Refund` refunds a `complete` receive to the payer. Both send a POST with no body and return the updated `Collection`. A receive in any other state returns an error for which `yellowcard.IsInvalidState` is true. That error is also a 400, so check `IsInvalidState` before `IsValidation`.
+
+```go
+collection, err := client.Receives.Cancel(ctx, id)
+switch {
+case yellowcard.IsInvalidState(err):
+    // the receive is no longer pending or processing
+case err != nil:
+    log.Fatal(err)
+default:
+    fmt.Println(collection.Status)
+}
+
+collection, err = client.Receives.Refund(ctx, id)
+switch {
+case yellowcard.IsInvalidState(err):
+    // the receive is not complete
+case err != nil:
+    log.Fatal(err)
+default:
+    fmt.Println(collection.Status)
+}
+```
+
 ### Account balances
 
 `ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `Amount`.
