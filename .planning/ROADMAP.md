@@ -139,7 +139,29 @@ Plans:
   4. The submit, get and accept flow passes its opt-in sandbox tests for both payments and sends. Any transition the sandbox cannot reach (for example an unfunded balance parking in `pending_liquidity`) is recorded in `docs/CONTRACT-DECISIONS.md`.
   5. Developer can run `examples/payments` and `examples/sends` against the sandbox.
 **Research:** Needed. Find out whether the sandbox balance is pre-funded or payouts park in `pending_liquidity`, and the payment 404 codes. Check the 5–10 minute expiry window against sandbox test timing, and the 24-hour default list window.
-**Plans:** TBD
+**Plans:** 13 plans (one per requirement, D-13) in 4 waves
+
+Plans:
+**Wave 1**
+- [ ] 04-01-PLAN.md — PAY-01: Payment type, D-03 shared detail types, payoutCore and Client.Payments/Client.Sends wiring (wave 1)
+
+**Wave 2** *(blocked on Wave 1 completion)*
+- [ ] 04-02-PLAN.md — PAY-02: Payments.Submit with PaymentSubmitParams and Validate (D-15, D-18); CD-42, CD-43 (wave 2, checkpoint)
+- [ ] 04-03-PLAN.md — PAY-03: Payments.Get and GetBySequenceID on the shared core, 404 as IsNotFound (wave 2, checkpoint)
+- [ ] 04-04-PLAN.md — PAY-04: Payments.Accept and Deny as bodyless POSTs; CD-44 post-accept status (wave 2, checkpoint)
+- [ ] 04-05-PLAN.md — PAY-05: Payments.FailPendingLiquidity, invalid state, funded-sandbox skip; CD-45 (wave 2, checkpoint)
+- [ ] 04-06-PLAN.md — PAY-06: Payments.List with PaymentListParams on the shared core; CD-46 shared payout collection (wave 2, checkpoint)
+
+**Wave 3** *(blocked on Wave 2 completion)*
+- [ ] 04-07-PLAN.md — PAY-07: examples/payments (validate, submit, get, accept) against the sandbox (wave 3, checkpoint)
+- [ ] 04-08-PLAN.md — SND-01: Sends.Submit on the shared core; CD-28 verified (wave 3, checkpoint)
+- [ ] 04-09-PLAN.md — SND-02: Sends.Get and GetBySequenceID (wave 3, checkpoint)
+- [ ] 04-10-PLAN.md — SND-03: Sends.Accept, Deny and FailPendingLiquidity (wave 3, checkpoint)
+- [ ] 04-11-PLAN.md — SND-04: Sends.List at exactly /business/sends/, never the custody route; CD-17 verified (wave 3, checkpoint)
+- [ ] 04-13-PLAN.md — EXT-04: ShouldLookUpBeforeResubmit, D-17 transport marker, lag-aware README recipe; CD-47, CD-48 duplicate-sequenceId probe (wave 3, checkpoint)
+
+**Wave 4** *(blocked on Wave 3 completion)*
+- [ ] 04-12-PLAN.md — SND-05: examples/sends (submit, get by sequence ID, accept) against the sandbox (wave 4, checkpoint)
 
 ### Phase 5: Fees, Quotes & Bank Resolution
 **Goal:** As a Go developer preparing a payout, I want to fetch fee configuration, request a quote and resolve a bank account, so that I can show exact costs and confirm the account holder before money moves.
