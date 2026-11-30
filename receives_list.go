@@ -36,9 +36,8 @@ type ReceiveListParams struct {
 	StartDate time.Time
 	EndDate   time.Time
 
-	// StartAt is a pagination offset. Its base (0 or 1) and unit (items or
-	// pages) are unverified until the RCV-06 sandbox probe confirms them
-	// (CD-13).
+	// StartAt is a pagination offset. It is a 0-based item offset: StartAt n
+	// skips the first n items (CD-13, sandbox probe 2026-11-30).
 	StartAt int
 
 	// PerPage is the page size. The server defaults to 100.
