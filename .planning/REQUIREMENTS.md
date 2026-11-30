@@ -51,7 +51,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **RCV-01**: A `Receives` service replaces the misnamed `PaymentsService`. The `Collection` response type covers every documented field (`bankInfo`, `reference`, `redirectUrl`, refund fees, `settlementStatus`) and decodes verbatim spec fixtures.
 - [x] **RCV-02**: Developer can submit a receive (`POST /business/receive`) with the Africa request shape and a required `sequenceId`. Validation runs locally before any network call: required fields, amount xor localAmount, `source.accountType`, momo requires `accountNumber` and `networkId`, and `redirectUrl` must be a valid http(s) URL when set.
 - [x] **RCV-03**: Developer can get a receive by ID or by sequence ID (`GET /business/receive/{id}`, `/business/receive/sequence-id/{id}`, no `/v2` prefix).
-- [ ] **RCV-04**: Developer can accept or deny a receive (`POST /business/receive/{id}/accept|deny`). Bodyless POST signing is verified against the sandbox.
+- [x] **RCV-04**: Developer can accept or deny a receive (`POST /business/receive/{id}/accept|deny`). Bodyless POST signing is verified against the sandbox.
 - [x] **RCV-05**: Developer can cancel or refund a receive (`POST /business/receive/{id}/cancel|refund`). An invalid-state response surfaces as `IsInvalidState`.
 - [ ] **RCV-06**: Developer can list receives with date, paging and sort filters (`GET /business/receives/`), decoding the `collections` envelope.
 - [ ] **RCV-07**: Developer can run `examples/receives` (submit, get, accept) against the sandbox using the sandbox magic values.
@@ -205,7 +205,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | RCV-01 | Phase 3 | Complete |
 | RCV-02 | Phase 3 | Complete |
 | RCV-03 | Phase 3 | Complete |
-| RCV-04 | Phase 3 | Pending |
+| RCV-04 | Phase 3 | Complete |
 | RCV-05 | Phase 3 | Complete |
 | RCV-06 | Phase 3 | Pending |
 | RCV-07 | Phase 3 | Pending |
