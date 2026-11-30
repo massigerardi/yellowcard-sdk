@@ -620,24 +620,26 @@ payment, err := client.Payments.Accept(context.Background(), "ba7d68a4-9fab-51f7
 | A5 | `accountBank` = network `code` is accepted by the sandbox when taken from `NetworkCode.Value` | Pattern 6 | Low: probe sent an `accountBank`; value source per support-confirmations |
 | A6 | `customerType` unknown values should be rejected locally | Open Question 2 | Low: reversible pre-v1 |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Should the predicate also cover a 2xx response that fails to read or decode?**
+All five questions were resolved on 2026-11-30 before planning; each is marked below with the decision that closes it.
+
+1. **Should the predicate also cover a 2xx response that fails to read or decode?** — **RESOLVED: yes, CONTEXT D-17** (user confirmed; implemented by 04-13).
    - What we know: `do()` returns `yellowcard: decode response: %w` after a 2xx, and `yellowcard: response body exceeds ...` before the status check (client.go:85-98). For a create, both mean the server answered, so the payout may well exist. The D-07 predicate returns `false` for the decode case (probe). A truncated body is already `true` via `io.ErrUnexpectedEOF`.
    - What's unclear: D-07 lists only timeouts, cancel, reset/EOF and 5xx.
    - Recommendation: include them. Smallest change: in client.go wrap those two failures in an unexported `*responseError{err}` whose `Error()` keeps today's text and `Unwrap()` returns the cause, and let the predicate return true for it. Needs user confirmation because it widens D-07 and touches client.go.
 
-2. **Unknown non-empty `customerType` in Validate.**
+2. **Unknown non-empty `customerType` in Validate.** — **RESOLVED: reject, CONTEXT D-18** (user confirmed; implemented by 04-02, recorded in CD-43).
    - D-05 names only `channelType` and `destination.accountType`; receives reject unknown `customerType` (CD-40). With D-15, an unknown value would skip all sender KYC checks.
    - Recommendation: reject values other than `""`, `retail`, `institution` with `"must be one of retail, institution"`, and record it in the D-05 CD row.
 
-3. **Duplicate `sequenceId` behaviour (affects the recipe's "resubmit with the same sequenceId").**
+3. **Duplicate `sequenceId` behaviour (affects the recipe's "resubmit with the same sequenceId").** — **RESOLVED: sandbox probe, CONTEXT D-19** (user confirmed; `TestSandboxResubmitSameSequenceID` in 04-13, outcome recorded in CD-48).
    - Unknown whether the server rejects (and with which code), returns the existing payout, or creates a second. `POSSIBLE_DUPLICATE` exists only as a response `errorCode`.
    - Recommendation: add a write sandbox subtest in EXT-04 (submit, then submit the same params again; log status/code/IDs) and record the outcome in CD-46. The recipe wording is final only after that run.
 
-4. **Does `GET /business/payments/` include sends?** Not observed. PAY-06's sandbox test can log it; not blocking.
+4. **Does `GET /business/payments/` include sends?** — **RESOLVED: observed and recorded by the list sandbox tests (04-06 / 04-11, CD-46).** Not observed at research time. PAY-06's sandbox test can log it; not blocking.
 
-5. **REQUIREMENTS wording vs CONTEXT:** PAY-02 says "generic request type" and the REQUIREMENTS dependency line differs from D-14. CONTEXT (D-01, D-14) is newer and authoritative; plans should cite D-01/D-14 and the factory `--after` flags must follow D-14.
+5. **REQUIREMENTS wording vs CONTEXT:** — **RESOLVED: CONTEXT D-01 / D-14 win;** plans cite them. PAY-02 says "generic request type" and the REQUIREMENTS dependency line differs from D-14. CONTEXT (D-01, D-14) is newer and authoritative; plans should cite D-01/D-14 and the factory `--after` flags must follow D-14.
 
 ## Environment Availability
 
