@@ -124,6 +124,9 @@ Plans:
 **Wave 4** *(blocked on Wave 3 completion)*
 - [ ] 03-07-PLAN.md — RCV-07: examples/receives (validate, submit, get, accept) against the sandbox (wave 4, checkpoint)
 
+**Cross-cutting constraints:** <!-- gsd:generated -->
+- An empty, `.` or `..` ID returns `*ValidationError` with Field `id` and sends no request (D-08)
+
 ### Phase 4: Payments & Sends
 **Goal:** As a Go developer sending payouts, I want to submit, look up, accept, deny, fail and list payments and Africa sends, so that I can run the whole payout lifecycle from Go and recover safely when a create call times out.
 **Mode:** mvp
