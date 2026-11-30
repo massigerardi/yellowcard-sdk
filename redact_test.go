@@ -69,6 +69,30 @@ func TestRedact_ClientFormatters(t *testing.T) {
 	}
 }
 
+// TestRedact_ServiceFormatters covers the services that hold the transport
+// in an unexported field. A bad verb such as %s makes fmt print that field
+// raw, without calling httpClient.String, so only the credentials pointer
+// keeps them out of the output.
+func TestRedact_ServiceFormatters(t *testing.T) {
+	client, err := New(redactTestAPIKey, redactTestSecretKey, WithBaseURL("https://api.yellowcard.io"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	values := map[string]any{
+		"*ReferenceDataService": client.ReferenceData,
+		"ReferenceDataService":  *client.ReferenceData,
+		"*ReceivesService":      client.Receives,
+		"ReceivesService":       *client.Receives,
+	}
+	for name, value := range values {
+		for formatter, output := range redactionOutputs(value) {
+			if strings.Contains(output, "SENTINEL") {
+				t.Errorf("%s output of %s contains a credential", formatter, name)
+			}
+		}
+	}
+}
+
 func TestRedact_StringIsStable(t *testing.T) {
 	client, err := New(redactTestAPIKey, redactTestSecretKey, WithBaseURL("https://api.yellowcard.io"))
 	if err != nil {
