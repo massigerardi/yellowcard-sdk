@@ -21,6 +21,7 @@ All notable changes to this project are documented in this file. The format is b
 - `examples/referencedata`, a runnable sandbox example of every Reference Data method that loads credentials from `.env.test`.
 - `sandbox` package (`github.com/ambulando/yellowcard-sdk/sandbox`) with YellowCard's documented sandbox-only magic values: success and failure bank accounts, momo numbers per country calling code, crypto addresses per network, and crypto-receive and refund name markers.
 - `Client.Receives` (`ReceivesService`) for the Receives docs section, and the `Collection` response type with every documented receive field (`CollectionRecipient`, `CollectionSource`, `CollectionBankInfo`, `CollectionTravelRuleData`, `CollectionMetaData`, `ReceiveSettlementInfo`).
+- `ReceivesService.Get` and `ReceivesService.GetBySequenceID` get a receive by ID (`GET /business/receive/{id}`) or by sequence ID (`GET /business/receive/sequence-id/{id}`), with no `/v2` prefix; a 404 matches `IsNotFound`.
 
 ### Changed
 

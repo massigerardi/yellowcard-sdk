@@ -91,6 +91,21 @@ fmt.Printf("send %s: %s to %s\n", config.Send, config.SendMin, config.SendMax)
 
 `client.Receives` covers the Receives docs section: collections (receives) in Africa. Every receive response decodes into `yellowcard.Collection`, one type that holds every documented receive field (CD-31). Money is `Amount`, times are `Timestamp` and the status is `Status`. Fields a response does not carry stay zero, and `SettlementInfo` is nil unless the response includes it.
 
+Look a receive up by its collection ID with `Get`, or by the `sequenceId` you submitted it with using `GetBySequenceID`. After a timeout or 5xx on submit, call `GetBySequenceID` before resubmitting, so you never create the receive twice. A receive that does not exist returns an error for which `yellowcard.IsNotFound` is true.
+
+```go
+collection, err := client.Receives.Get(ctx, id)
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println(collection.SequenceID, collection.Status)
+
+collection, err = client.Receives.GetBySequenceID(ctx, "order-12345")
+if yellowcard.IsNotFound(err) {
+    // the submit never reached YellowCard: resubmit with the same sequenceId
+}
+```
+
 ### Account balances
 
 `ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `Amount`.
@@ -140,8 +155,7 @@ Check errors with the predicates. They also work on wrapped errors (`fmt.Errorf(
 `PaymentExpired` and `PaymentInvalidState` are 400 responses, so `IsValidation` is also true for them. Check `IsExpired` and `IsInvalidState` before `IsValidation`.
 
 ```go
-var collection yellowcard.Collection
-err := client.Do(ctx, http.MethodGet, "/business/receive/unknown-id", nil, &collection)
+collection, err := client.Receives.Get(ctx, id)
 switch {
 case err == nil:
     fmt.Println(collection.Status)
