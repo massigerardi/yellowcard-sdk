@@ -22,7 +22,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../payments` | Payouts under `/business/payments` (`client.Payments`), `SubmitParams` and `ListParams` |
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
-| `.../webhooks` | Webhooks: `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (no `Client` needed) |
+| `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
@@ -395,6 +395,17 @@ In the sandbox, `sandbox.SuccessBankAccount` resolves to an account holder. The 
 balances, err := client.ReferenceData.ListAccountBalances(ctx)
 for _, b := range balances {
     fmt.Printf("%s: %s %s\n", b.CurrencyType, b.Available, b.Currency)
+}
+```
+
+### Webhook registrations
+
+`client.Webhooks.List` returns the webhooks registered for your account as `webhooks.Registration` values. An empty `State` fires on all events, and `State` is returned exactly as the API sends it.
+
+```go
+registrations, err := client.Webhooks.List(ctx)
+for _, r := range registrations {
+    fmt.Printf("%s: state=%q active=%t\n", r.ID, r.State, r.Active)
 }
 ```
 
