@@ -11,6 +11,7 @@ import (
 	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
 	"github.com/ambulando/yellowcard-sdk/internal/request"
 	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
+	"github.com/ambulando/yellowcard-sdk/internal/transport"
 	"github.com/ambulando/yellowcard-sdk/shared"
 )
 
@@ -159,16 +160,7 @@ func TestSandboxCreateWebhook(t *testing.T) {
 	}
 	t.Logf("ID=%s State=%q Active=%t", registration.ID, registration.State, registration.Active)
 	if registration.ID != "" {
-		t.Cleanup(func() {
-			escapedID, err := request.PathSegment("id", registration.ID)
-			if err != nil {
-				t.Logf("cleanup: %v", err)
-				return
-			}
-			if err := client.Delete(context.Background(), pathWebhooks+escapedID); err != nil {
-				t.Logf("cleanup: delete webhook %s: %v", registration.ID, err)
-			}
-		})
+		deleteWebhookOnCleanup(t, client, registration.ID)
 	}
 
 	if registration.ID == "" {
@@ -183,6 +175,23 @@ func TestSandboxCreateWebhook(t *testing.T) {
 	if registration.Active {
 		t.Error("Active = true, want false")
 	}
+}
+
+// deleteWebhookOnCleanup deletes the webhook id through the transport when
+// the test ends and only logs a failure, since the delete contract belongs to
+// WHK-09.
+func deleteWebhookOnCleanup(t *testing.T, client *transport.Client, id string) {
+	t.Helper()
+	t.Cleanup(func() {
+		escapedID, err := request.PathSegment("id", id)
+		if err != nil {
+			t.Logf("cleanup: %v", err)
+			return
+		}
+		if err := client.Delete(context.Background(), pathWebhooks+escapedID); err != nil {
+			t.Logf("cleanup: delete webhook %s: %v", id, err)
+		}
+	})
 }
 
 // decodeCreateBody decodes a recorded create request body into a map.
