@@ -39,6 +39,7 @@ All notable changes to this project are documented in this file. The format is b
 - `examples/payments`, a runnable sandbox example that validates, submits, gets and accepts a payment.
 - `examples/sends`, a runnable sandbox example that submits an Africa send, looks it up by sequence ID and accepts it.
 - `sends.Service.List` lists sends (`GET /business/sends/`, decoding the `payments` envelope) with the same `payments.ListParams` as `payments.Service.List`; it never calls the custody `GET /business/sends/{id}`.
+- `shared.ShouldLookUpBeforeResubmit` reports whether a failed create (`Payments.Submit`, `Sends.Submit`, `Receives.Submit`) may have reached the server, with the `shared.UnreadableResponseError` marker for a 2xx or 5xx whose body could not be read or decoded, and the README "Recovering after a failed create" recipe: look the resource up by sequence ID before resubmitting with the same `sequenceId`. The SDK never retries.
 
 ### Changed
 
