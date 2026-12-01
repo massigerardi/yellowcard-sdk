@@ -25,7 +25,10 @@ import (
 
 	yellowcard "github.com/ambulando/yellowcard-sdk"
 	"github.com/ambulando/yellowcard-sdk/internal/dotenv"
+	"github.com/ambulando/yellowcard-sdk/payments"
+	"github.com/ambulando/yellowcard-sdk/referencedata"
 	"github.com/ambulando/yellowcard-sdk/sandbox"
+	"github.com/ambulando/yellowcard-sdk/shared"
 )
 
 func main() {
@@ -59,33 +62,33 @@ func sandboxClient() (*yellowcard.Client, error) {
 
 // payoutNetwork returns the first active NG bank network with a single code,
 // whose ID and code the payout destination needs.
-func payoutNetwork(ctx context.Context, client *yellowcard.Client) yellowcard.Network {
-	networks, err := client.ReferenceData.ListNetworks(ctx, yellowcard.NetworkListParams{Country: "NG"})
+func payoutNetwork(ctx context.Context, client *yellowcard.Client) referencedata.Network {
+	networks, err := client.ReferenceData.ListNetworks(ctx, referencedata.NetworkListParams{Country: "NG"})
 	if err != nil {
 		log.Fatal(err)
 	}
 	for _, network := range networks {
-		if network.Status == yellowcard.NetworkStatusActive && network.AccountNumberType == yellowcard.AccountNumberTypeBank && network.Code.Value != "" {
+		if network.Status == referencedata.NetworkStatusActive && network.AccountNumberType == referencedata.AccountNumberTypeBank && network.Code.Value != "" {
 			return network
 		}
 	}
 	log.Fatal("no active NG bank network with a single code")
-	return yellowcard.Network{}
+	return referencedata.Network{}
 }
 
 // paymentParams returns an NG bank payout of 16000 NGN from a retail sender to
 // the sandbox success account on network, with a fresh sequence ID.
-func paymentParams(network yellowcard.Network) yellowcard.PaymentSubmitParams {
-	return yellowcard.PaymentSubmitParams{
+func paymentParams(network referencedata.Network) payments.SubmitParams {
+	return payments.SubmitParams{
 		SequenceID:   "example-" + rand.Text(),
-		ChannelType:  yellowcard.ChannelTypeBank,
+		ChannelType:  shared.ChannelTypeBank,
 		Country:      "NG",
 		Currency:     "NGN",
-		LocalAmount:  &yellowcard.Amount{Decimal: decimal.NewFromInt(16000)},
+		LocalAmount:  &shared.Amount{Decimal: decimal.NewFromInt(16000)},
 		Reason:       "bills",
-		CustomerType: yellowcard.CustomerTypeRetail,
+		CustomerType: shared.CustomerTypeRetail,
 		CustomerUID:  "example-customer",
-		Sender: yellowcard.PaymentSender{
+		Sender: payments.Sender{
 			Name:               "Adaeze Okafor",
 			Country:            "NG",
 			Phone:              "+2348031234567",
@@ -97,8 +100,8 @@ func paymentParams(network yellowcard.Network) yellowcard.PaymentSubmitParams {
 			AdditionalIDType:   "BVN",
 			AdditionalIDNumber: "22212345678",
 		},
-		Destination: yellowcard.PaymentDestination{
-			AccountType:   yellowcard.AccountTypeBank,
+		Destination: payments.Destination{
+			AccountType:   shared.AccountTypeBank,
 			AccountName:   "Chidi Okonkwo",
 			AccountNumber: sandbox.SuccessBankAccount,
 			AccountBank:   network.Code.Value,
@@ -110,7 +113,7 @@ func paymentParams(network yellowcard.Network) yellowcard.PaymentSubmitParams {
 // showLocalValidation clears the destination network ID and the sender date of
 // birth on a copy of params and prints every violation Validate reports. It
 // sends no request.
-func showLocalValidation(params yellowcard.PaymentSubmitParams) {
+func showLocalValidation(params payments.SubmitParams) {
 	params.Destination.NetworkID = ""
 	params.Sender.DateOfBirth = ""
 	joined, ok := params.Validate().(interface{ Unwrap() []error })
@@ -119,14 +122,14 @@ func showLocalValidation(params yellowcard.PaymentSubmitParams) {
 	}
 	fmt.Println("== Local validation (destination.networkId and sender.dob missing) ==")
 	for _, err := range joined.Unwrap() {
-		var validationErr *yellowcard.ValidationError
+		var validationErr *shared.ValidationError
 		if errors.As(err, &validationErr) {
 			fmt.Printf("invalid %s: %s\n", validationErr.Field, validationErr.Message)
 		}
 	}
 }
 
-func submitPayment(ctx context.Context, client *yellowcard.Client, params yellowcard.PaymentSubmitParams) *yellowcard.Payment {
+func submitPayment(ctx context.Context, client *yellowcard.Client, params payments.SubmitParams) *shared.Payment {
 	created, err := client.Payments.Submit(ctx, params)
 	if err != nil {
 		log.Fatal(err)
@@ -139,13 +142,13 @@ func submitPayment(ctx context.Context, client *yellowcard.Client, params yellow
 // waitForPendingApproval gets the payout once a second, at most 30 times,
 // until it is pending_approval. A new payout is created for a moment and
 // Accept rejects it until then (CD-44).
-func waitForPendingApproval(ctx context.Context, client *yellowcard.Client, created *yellowcard.Payment) {
+func waitForPendingApproval(ctx context.Context, client *yellowcard.Client, created *shared.Payment) {
 	fmt.Println("== Get ==")
 	status := created.Status
 	for attempt := 0; attempt < 30; attempt++ {
 		time.Sleep(time.Second)
 		payment, err := client.Payments.Get(ctx, created.ID)
-		if yellowcard.IsNotFound(err) {
+		if shared.IsNotFound(err) {
 			continue // a lookup can lag behind the create (D-16)
 		}
 		if err != nil {
@@ -153,17 +156,17 @@ func waitForPendingApproval(ctx context.Context, client *yellowcard.Client, crea
 		}
 		status = payment.Status
 		fmt.Printf("id=%s sequenceId=%s status=%s\n", payment.ID, payment.SequenceID, payment.Status)
-		if status == yellowcard.StatusPendingApproval {
+		if status == shared.StatusPendingApproval {
 			return
 		}
-		if status != yellowcard.StatusCreated {
+		if status != shared.StatusCreated {
 			log.Fatalf("payout %s reached %s before approval", created.ID, status)
 		}
 	}
 	log.Fatalf("payout %s not pending_approval after 30 attempts: last status %s", created.ID, status)
 }
 
-func acceptPayment(ctx context.Context, client *yellowcard.Client, created *yellowcard.Payment) {
+func acceptPayment(ctx context.Context, client *yellowcard.Client, created *shared.Payment) {
 	accepted, err := client.Payments.Accept(ctx, created.ID)
 	if err != nil {
 		log.Fatal(err)

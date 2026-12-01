@@ -1,13 +1,16 @@
 // Package yellowcard provides a Go client for the YellowCard API,
 // a crypto exchange and payment platform serving African markets.
 //
+// The services live in their own packages: referencedata, receives, payments
+// and sends. Errors, Amount, Timestamp and the enums live in shared.
+//
 // Usage:
 //
 //	client, err := yellowcard.New("api-key", "secret-key")
 //	if err != nil {
 //		log.Fatal(err)
 //	}
-//	rates, err := client.ReferenceData.ListRates(ctx, yellowcard.RateListParams{})
+//	rates, err := client.ReferenceData.ListRates(ctx, referencedata.RateListParams{})
 //
 // # Optional booleans
 //
@@ -21,6 +24,12 @@ package yellowcard
 import (
 	"context"
 	"errors"
+
+	"github.com/ambulando/yellowcard-sdk/internal/transport"
+	"github.com/ambulando/yellowcard-sdk/payments"
+	"github.com/ambulando/yellowcard-sdk/receives"
+	"github.com/ambulando/yellowcard-sdk/referencedata"
+	"github.com/ambulando/yellowcard-sdk/sends"
 )
 
 const (
@@ -32,11 +41,11 @@ const (
 
 // Client is the entry point for all YellowCard API operations.
 type Client struct {
-	http          *httpClient
-	ReferenceData *ReferenceDataService
-	Receives      *ReceivesService
-	Payments      *PaymentsService
-	Sends         *SendsService
+	http          *transport.Client
+	ReferenceData *referencedata.Service
+	Receives      *receives.Service
+	Payments      *payments.Service
+	Sends         *sends.Service
 }
 
 // New creates a new YellowCard API client. It returns an error, and no client,
@@ -58,12 +67,12 @@ func New(apiKey, secretKey string, opts ...Option) (*Client, error) {
 		return nil, errors.New("yellowcard: HTTP client must not be nil")
 	}
 	cfg.baseURL = baseURL
-	hc := newHTTPClient(apiKey, secretKey, cfg)
+	hc := transport.New(apiKey, secretKey, cfg.baseURL, cfg.httpClient)
 	c := &Client{http: hc}
-	c.ReferenceData = &ReferenceDataService{client: hc}
-	c.Receives = &ReceivesService{client: hc}
-	c.Payments = &PaymentsService{core: payoutCore{client: hc, basePath: pathPayments, sequenceIDPath: pathPaymentsSequenceID, listPath: pathPaymentsList}}
-	c.Sends = &SendsService{core: payoutCore{client: hc, basePath: pathSend, sequenceIDPath: pathSendSequenceID, listPath: pathSends}}
+	c.ReferenceData = referencedata.NewService(hc)
+	c.Receives = receives.NewService(hc)
+	c.Payments = payments.NewService(hc)
+	c.Sends = sends.NewService(hc)
 	return c, nil
 }
 
@@ -72,7 +81,7 @@ func New(apiKey, secretKey string, opts ...Option) (*Client, error) {
 // already-escaped segments (url.PathEscape). A query string is allowed and is
 // never signed (CD-1, CD-22). A non-nil body is JSON-encoded once, and a
 // non-nil out receives the decoded JSON response. A non-2xx response returns
-// *APIError. Do never retries.
+// *shared.APIError. Do never retries.
 func (c *Client) Do(ctx context.Context, method, path string, body, out any) error {
-	return c.http.do(ctx, method, path, body, out)
+	return c.http.Do(ctx, method, path, body, out)
 }

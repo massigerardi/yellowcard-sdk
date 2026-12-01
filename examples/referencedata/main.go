@@ -21,6 +21,7 @@ import (
 
 	yellowcard "github.com/ambulando/yellowcard-sdk"
 	"github.com/ambulando/yellowcard-sdk/internal/dotenv"
+	"github.com/ambulando/yellowcard-sdk/referencedata"
 )
 
 func main() {
@@ -53,7 +54,7 @@ func sandboxClient() (*yellowcard.Client, error) {
 }
 
 func printRates(ctx context.Context, client *yellowcard.Client) {
-	rates, err := client.ReferenceData.ListRates(ctx, yellowcard.RateListParams{Currency: "NGN"})
+	rates, err := client.ReferenceData.ListRates(ctx, referencedata.RateListParams{Currency: "NGN"})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -64,13 +65,13 @@ func printRates(ctx context.Context, client *yellowcard.Client) {
 }
 
 func printActiveChannels(ctx context.Context, client *yellowcard.Client) {
-	channels, err := client.ReferenceData.ListChannels(ctx, yellowcard.ChannelListParams{Country: "NG"})
+	channels, err := client.ReferenceData.ListChannels(ctx, referencedata.ChannelListParams{Country: "NG"})
 	if err != nil {
 		log.Fatal(err)
 	}
 	fmt.Println("== Active channels (NG) ==")
 	for _, channel := range channels {
-		if channel.Status != yellowcard.ChannelStatusActive {
+		if channel.Status != referencedata.ChannelStatusActive {
 			continue
 		}
 		fmt.Printf("%s: type=%s currency=%s ramp=%s\n", channel.ID, channel.ChannelType, channel.Currency, channel.RampType)
@@ -78,13 +79,13 @@ func printActiveChannels(ctx context.Context, client *yellowcard.Client) {
 }
 
 func printActiveNetworks(ctx context.Context, client *yellowcard.Client) {
-	networks, err := client.ReferenceData.ListNetworks(ctx, yellowcard.NetworkListParams{Country: "NG"})
+	networks, err := client.ReferenceData.ListNetworks(ctx, referencedata.NetworkListParams{Country: "NG"})
 	if err != nil {
 		log.Fatal(err)
 	}
 	fmt.Println("== Active networks (NG) ==")
 	for _, network := range networks {
-		if network.Status != yellowcard.NetworkStatusActive {
+		if network.Status != referencedata.NetworkStatusActive {
 			continue
 		}
 		fmt.Printf("%s: %s type=%s\n", network.ID, network.Name, network.ChannelType)
@@ -103,7 +104,7 @@ func printCryptoChannels(ctx context.Context, client *yellowcard.Client) {
 }
 
 func printCountryConfig(ctx context.Context, client *yellowcard.Client) {
-	config, err := client.ReferenceData.GetCountryConfig(ctx, yellowcard.CountryConfigGetParams{Country: "NG", Currency: "NGN"})
+	config, err := client.ReferenceData.GetCountryConfig(ctx, referencedata.CountryConfigGetParams{Country: "NG", Currency: "NGN"})
 	if err != nil {
 		log.Fatal(err)
 	}
