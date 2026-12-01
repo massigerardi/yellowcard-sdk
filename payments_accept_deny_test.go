@@ -145,17 +145,18 @@ func TestPayoutPastApproval(t *testing.T) {
 	}
 }
 
-// TestSandboxAcceptDenyPayment creates a payout with Client.Do and accepts or
-// denies it. The sandbox rejects Accept on a payout that is still created with
-// PaymentInvalidState, so Accept waits until Get reports pending_approval. It
-// then passes on any status past approval (D-09). Deny succeeds on a fresh
-// payout. Both calls are bodyless POSTs (CD-2).
+// TestSandboxAcceptDenyPayment creates payouts with Client.Do and accepts or
+// denies them. The sandbox rejects Accept and Deny on a payout that is still
+// created with PaymentInvalidState, so each subtest waits until Get reports
+// pending_approval. Accept then passes on any status past approval (D-09), and
+// Deny on denied. Both calls are bodyless POSTs (CD-2).
 func TestSandboxAcceptDenyPayment(t *testing.T) {
 	client := sandboxClient(t)
 	requireSandboxWrite(t)
 	network := sandboxPayoutNetwork(t, client)
 
-	t.Run("Accept", func(t *testing.T) {
+	createPendingPayout := func(t *testing.T) Payment {
+		t.Helper()
 		var created Payment
 		if err := client.Do(t.Context(), http.MethodPost, pathPayments, sandboxPayoutBody(uniqueSequenceID(t), network), &created); err != nil {
 			t.Fatalf("create payout: %v", err)
@@ -179,6 +180,11 @@ func TestSandboxAcceptDenyPayment(t *testing.T) {
 				t.Fatalf("payout %s reached %s before approval", created.ID, status)
 			}
 		}
+		return created
+	}
+
+	t.Run("Accept", func(t *testing.T) {
+		created := createPendingPayout(t)
 		accepted, err := client.Payments.Accept(t.Context(), created.ID)
 		if err != nil {
 			t.Fatalf("Accept: %v", err)
@@ -193,15 +199,15 @@ func TestSandboxAcceptDenyPayment(t *testing.T) {
 	})
 
 	t.Run("Deny", func(t *testing.T) {
-		var created Payment
-		if err := client.Do(t.Context(), http.MethodPost, pathPayments, sandboxPayoutBody(uniqueSequenceID(t), network), &created); err != nil {
-			t.Fatalf("create payout: %v", err)
-		}
+		created := createPendingPayout(t)
 		denied, err := client.Payments.Deny(t.Context(), created.ID)
 		if err != nil {
 			t.Fatalf("Deny: %v", err)
 		}
 		t.Logf("ID=%s SequenceID=%s Status=%s", denied.ID, denied.SequenceID, denied.Status)
+		if denied.ID != created.ID {
+			t.Errorf("ID = %q, want %q", denied.ID, created.ID)
+		}
 		if denied.Status != StatusDenied {
 			t.Errorf("Status = %q, want %q", denied.Status, StatusDenied)
 		}
