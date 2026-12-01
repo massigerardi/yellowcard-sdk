@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -67,6 +68,27 @@ func TestParseWebhookEvent_FiatEvent(t *testing.T) {
 		ErrorCode:  "REFUSED",
 		ExecutedAt: shared.Timestamp{Time: time.Date(2023, 2, 20, 14, 25, 30, 459000000, time.UTC)},
 	}, fixture)
+}
+
+// TestParseWebhookEvent_TagsMatchFixtureKeys catches case-only tag changes,
+// which decoding alone misses because encoding/json matches keys without
+// regard to case.
+func TestParseWebhookEvent_TagsMatchFixtureKeys(t *testing.T) {
+	var object map[string]any
+	if err := json.Unmarshal(readWebhookFixture(t, "webhooks-api-receive-failed.json"), &object); err != nil {
+		t.Fatal(err)
+	}
+	eventType := reflect.TypeFor[WebhookEvent]()
+	for i := range eventType.NumField() {
+		field := eventType.Field(i)
+		key, _, _ := strings.Cut(field.Tag.Get("json"), ",")
+		if key == "-" {
+			continue
+		}
+		if _, ok := object[key]; !ok {
+			t.Errorf("%s: fixture has no key %q", field.Name, key)
+		}
+	}
 }
 
 func TestParseWebhookEvent_CustodyEvent(t *testing.T) {
