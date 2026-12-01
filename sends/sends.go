@@ -1,7 +1,8 @@
 // Package sends covers the fiat payouts of the Sends section of the YellowCard
-// Payments API under /business/send: submit, look up, accept, deny and fail
-// pending liquidity. It is not the custody send of the Wallets-as-a-Service
-// section (CD-37). Integrators reach it through yellowcard.Client.Sends.
+// Payments API under /business/send: submit, look up, accept, deny, fail
+// pending liquidity and list. It is not the custody send of the
+// Wallets-as-a-Service section (CD-37). Integrators reach it through
+// yellowcard.Client.Sends.
 package sends
 
 import (
