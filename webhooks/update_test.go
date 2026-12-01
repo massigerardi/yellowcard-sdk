@@ -134,7 +134,7 @@ func TestWebhooksService_Update_APIError(t *testing.T) {
 
 // TestSandboxUpdateWebhook creates an active webhook on an example.com URL,
 // pauses it with a partial update and checks that the sandbox kept the
-// omitted URL and State. The cleanup deletes it through the transport.
+// omitted URL and State. The cleanup deletes it with Service.Delete.
 func TestSandboxUpdateWebhook(t *testing.T) {
 	client := sandboxtest.Client(t)
 	sandboxtest.RequireWrite(t)

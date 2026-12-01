@@ -9,7 +9,6 @@ import (
 	"time"
 
 	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
-	"github.com/ambulando/yellowcard-sdk/internal/request"
 	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
 	"github.com/ambulando/yellowcard-sdk/internal/transport"
 	"github.com/ambulando/yellowcard-sdk/shared"
@@ -147,8 +146,8 @@ func TestWebhooksService_Create_APIError(t *testing.T) {
 
 // TestSandboxCreateWebhook creates an inactive webhook on an example.com URL,
 // so it never fires, and checks that the sandbox keeps the sent URL, State and
-// an explicit false Active. The cleanup deletes it through the transport and
-// only logs a failure, since the delete contract belongs to WHK-09.
+// an explicit false Active. The cleanup deletes it with Service.Delete and
+// only logs a failure.
 func TestSandboxCreateWebhook(t *testing.T) {
 	client := sandboxtest.Client(t)
 	sandboxtest.RequireWrite(t)
@@ -177,18 +176,12 @@ func TestSandboxCreateWebhook(t *testing.T) {
 	}
 }
 
-// deleteWebhookOnCleanup deletes the webhook id through the transport when
-// the test ends and only logs a failure, since the delete contract belongs to
-// WHK-09.
+// deleteWebhookOnCleanup deletes the webhook id with Service.Delete when the
+// test ends and only logs a failure.
 func deleteWebhookOnCleanup(t *testing.T, client *transport.Client, id string) {
 	t.Helper()
 	t.Cleanup(func() {
-		escapedID, err := request.PathSegment("id", id)
-		if err != nil {
-			t.Logf("cleanup: %v", err)
-			return
-		}
-		if err := client.Delete(context.Background(), pathWebhooks+escapedID); err != nil {
+		if err := NewService(client).Delete(context.Background(), id); err != nil {
 			t.Logf("cleanup: delete webhook %s: %v", id, err)
 		}
 	})
