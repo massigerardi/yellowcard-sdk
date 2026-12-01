@@ -1,0 +1,8 @@
+// Package shared holds the types that more than one service package uses:
+// APIError and ValidationError with their Is* predicates, Amount, Timestamp,
+// the Status, EventType, ChannelType, CustomerType, AccountType, DateField and
+// SortOrder enums, CustomerDetails, FiatAccount, FiatMetaData and Payment.
+//
+// Integrators import it to inspect errors and to build request amounts and
+// enum values for the referencedata, receives, payments and sends packages.
+package shared

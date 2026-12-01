@@ -24,7 +24,9 @@ import (
 
 	yellowcard "github.com/ambulando/yellowcard-sdk"
 	"github.com/ambulando/yellowcard-sdk/internal/dotenv"
+	"github.com/ambulando/yellowcard-sdk/receives"
 	"github.com/ambulando/yellowcard-sdk/sandbox"
+	"github.com/ambulando/yellowcard-sdk/shared"
 )
 
 func main() {
@@ -57,16 +59,16 @@ func sandboxClient() (*yellowcard.Client, error) {
 
 // receiveParams returns an NG bank receive of 80000 NGN from a retail payer,
 // funded from the sandbox success account, with a fresh sequence ID.
-func receiveParams() yellowcard.ReceiveSubmitParams {
-	return yellowcard.ReceiveSubmitParams{
+func receiveParams() receives.SubmitParams {
+	return receives.SubmitParams{
 		SequenceID:   "example-" + rand.Text(),
-		ChannelType:  yellowcard.ChannelTypeBank,
+		ChannelType:  shared.ChannelTypeBank,
 		Country:      "NG",
 		Currency:     "NGN",
-		LocalAmount:  &yellowcard.Amount{Decimal: decimal.NewFromInt(80000)},
-		CustomerType: yellowcard.CustomerTypeRetail,
+		LocalAmount:  &shared.Amount{Decimal: decimal.NewFromInt(80000)},
+		CustomerType: shared.CustomerTypeRetail,
 		CustomerUID:  "example-customer",
-		Recipient: yellowcard.ReceiveRecipient{
+		Recipient: receives.Recipient{
 			Name:               "Adaeze Okafor",
 			Country:            "NG",
 			Phone:              "+2348031234567",
@@ -78,8 +80,8 @@ func receiveParams() yellowcard.ReceiveSubmitParams {
 			AdditionalIDType:   "PASSPORT",
 			AdditionalIDNumber: "A01234567",
 		},
-		Source: yellowcard.ReceiveSource{
-			AccountType:   yellowcard.AccountTypeBank,
+		Source: receives.Source{
+			AccountType:   shared.AccountTypeBank,
 			AccountNumber: sandbox.SuccessBankAccount,
 			AccountName:   "Adaeze Okafor",
 		},
@@ -88,22 +90,22 @@ func receiveParams() yellowcard.ReceiveSubmitParams {
 
 // showLocalValidation sets both Amount and LocalAmount on a copy of params and
 // prints every violation Validate reports. It sends no request.
-func showLocalValidation(params yellowcard.ReceiveSubmitParams) {
-	params.Amount = &yellowcard.Amount{Decimal: decimal.NewFromInt(50)}
+func showLocalValidation(params receives.SubmitParams) {
+	params.Amount = &shared.Amount{Decimal: decimal.NewFromInt(50)}
 	joined, ok := params.Validate().(interface{ Unwrap() []error })
 	if !ok {
 		log.Fatal("expected Validate to reject a receive with both amount and localAmount set")
 	}
 	fmt.Println("== Local validation (amount and localAmount both set) ==")
 	for _, err := range joined.Unwrap() {
-		var validationErr *yellowcard.ValidationError
+		var validationErr *shared.ValidationError
 		if errors.As(err, &validationErr) {
 			fmt.Printf("invalid %s: %s\n", validationErr.Field, validationErr.Message)
 		}
 	}
 }
 
-func submitReceive(ctx context.Context, client *yellowcard.Client, params yellowcard.ReceiveSubmitParams) *yellowcard.Collection {
+func submitReceive(ctx context.Context, client *yellowcard.Client, params receives.SubmitParams) *receives.Collection {
 	created, err := client.Receives.Submit(ctx, params)
 	if err != nil {
 		log.Fatal(err)
@@ -113,7 +115,7 @@ func submitReceive(ctx context.Context, client *yellowcard.Client, params yellow
 	return created
 }
 
-func getReceive(ctx context.Context, client *yellowcard.Client, created *yellowcard.Collection) {
+func getReceive(ctx context.Context, client *yellowcard.Client, created *receives.Collection) {
 	receive, err := client.Receives.Get(ctx, created.ID)
 	if err != nil {
 		log.Fatal(err)
@@ -122,7 +124,7 @@ func getReceive(ctx context.Context, client *yellowcard.Client, created *yellowc
 	fmt.Printf("id=%s sequenceId=%s status=%s\n", receive.ID, receive.SequenceID, receive.Status)
 }
 
-func acceptReceive(ctx context.Context, client *yellowcard.Client, created *yellowcard.Collection) {
+func acceptReceive(ctx context.Context, client *yellowcard.Client, created *receives.Collection) {
 	accepted, err := client.Receives.Accept(ctx, created.ID)
 	if err != nil {
 		log.Fatal(err)

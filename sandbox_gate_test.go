@@ -3,13 +3,19 @@ package yellowcard
 import (
 	"net/http"
 	"testing"
+
+	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
 )
 
 // TestSandboxGate is the Phase 1 foundations gate (FND-10): signed GETs
 // through Client.Do succeed against the sandbox, with and without a query
 // string (D-17).
 func TestSandboxGate(t *testing.T) {
-	client := sandboxClient(t)
+	apiKey, secretKey := sandboxtest.Credentials(t)
+	client, err := New(apiKey, secretKey, WithSandbox())
+	if err != nil {
+		t.Fatalf("sandbox test: %v", err)
+	}
 	cases := []struct {
 		name        string
 		path        string

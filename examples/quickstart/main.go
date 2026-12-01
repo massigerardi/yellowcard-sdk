@@ -6,6 +6,7 @@ import (
 	"log"
 
 	yellowcard "github.com/ambulando/yellowcard-sdk"
+	"github.com/ambulando/yellowcard-sdk/referencedata"
 )
 
 func main() {
@@ -21,7 +22,7 @@ func main() {
 	ctx := context.Background()
 
 	// List exchange rates for NGN
-	rates, err := client.ReferenceData.ListRates(ctx, yellowcard.RateListParams{Currency: "NGN"})
+	rates, err := client.ReferenceData.ListRates(ctx, referencedata.RateListParams{Currency: "NGN"})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -30,12 +31,12 @@ func main() {
 	}
 
 	// List payment channels for Ghana
-	channels, err := client.ReferenceData.ListChannels(ctx, yellowcard.ChannelListParams{Country: "GH"})
+	channels, err := client.ReferenceData.ListChannels(ctx, referencedata.ChannelListParams{Country: "GH"})
 	if err != nil {
 		log.Fatal(err)
 	}
 	for _, ch := range channels {
-		if ch.Status != yellowcard.ChannelStatusActive {
+		if ch.Status != referencedata.ChannelStatusActive {
 			continue
 		}
 		fmt.Printf("channel: %s — %s (%s)\n", ch.ID, ch.ChannelType, ch.Currency)

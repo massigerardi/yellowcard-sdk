@@ -48,8 +48,8 @@ func TestNew_AcceptsBaseURL(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if client.http.baseURL != test.want {
-				t.Errorf("baseURL = %q, want %q", client.http.baseURL, test.want)
+			if client.http.BaseURL() != test.want {
+				t.Errorf("baseURL = %q, want %q", client.http.BaseURL(), test.want)
 			}
 		})
 	}
@@ -60,16 +60,16 @@ func TestNew_SandboxBaseURL(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if sandboxClient.http.baseURL != "https://sandbox.api.yellowcard.io" {
-		t.Errorf("sandbox baseURL = %q, want \"https://sandbox.api.yellowcard.io\"", sandboxClient.http.baseURL)
+	if sandboxClient.http.BaseURL() != "https://sandbox.api.yellowcard.io" {
+		t.Errorf("sandbox baseURL = %q, want \"https://sandbox.api.yellowcard.io\"", sandboxClient.http.BaseURL())
 	}
 
 	defaultClient, err := New("test-api-key", "test-secret-key")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if defaultClient.http.baseURL != "https://api.yellowcard.io" {
-		t.Errorf("default baseURL = %q, want \"https://api.yellowcard.io\"", defaultClient.http.baseURL)
+	if defaultClient.http.BaseURL() != "https://api.yellowcard.io" {
+		t.Errorf("default baseURL = %q, want \"https://api.yellowcard.io\"", defaultClient.http.BaseURL())
 	}
 }
 
@@ -78,8 +78,8 @@ func TestNew_DefaultTimeout(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if client.http.http.Timeout != 30*time.Second {
-		t.Errorf("Timeout = %v, want 30s", client.http.http.Timeout)
+	if client.http.HTTPClient().Timeout != 30*time.Second {
+		t.Errorf("Timeout = %v, want 30s", client.http.HTTPClient().Timeout)
 	}
 }
 
@@ -110,7 +110,7 @@ func TestNew_DoesNotMutateCallerClient(t *testing.T) {
 		t.Errorf("caller Timeout = %v, want 5s", callerClient.Timeout)
 	}
 
-	storedClient := client.http.http
+	storedClient := client.http.HTTPClient()
 	if storedClient == callerClient {
 		t.Error("stored client is the caller's pointer, want a copy")
 	}

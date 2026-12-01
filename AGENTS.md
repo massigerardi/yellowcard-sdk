@@ -53,20 +53,41 @@ Variables already set in the environment take precedence over `.env.test`.
 
 ## Architecture rules
 
-- Single flat package `yellowcard` in the repo root, plus `internal/` helpers
-  and small public sub-packages only where a requirement says so (`sandbox`,
-  `webhooktest`).
-- One shared transport (`client.go`). Services hold `client *httpClient` and
-  are the only layer that knows API paths.
+- One package per documentation section, plus shared and internal packages:
+
+  | Package | Holds |
+  |---|---|
+  | root `yellowcard` | `Client`, `New`, `Client.Do`, the options and the base URL constants. Wiring only. |
+  | `shared` | `APIError`, `ValidationError` and the `Is*` predicates, `Amount`, `Timestamp`, the shared enums, `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment` |
+  | `referencedata`, `receives`, `payments`, `sends` | One `Service` each, with its own request and response types and API paths |
+  | `internal/transport` | The signed HTTP client (`transport.Client`): signing, redirect refusal, the response size cap, `*shared.APIError` building and its redaction |
+  | `internal/payout` | The payout core (`payout.Core`) behind `payments.Service` and `sends.Service`, set up only by the path roots those packages own |
+  | `internal/request` | `PathSegment`, `EnumViolations` and the shared list query encoder |
+  | `internal/testkit`, `internal/fakeserver`, `internal/sandboxtest`, `internal/payouttest` | Test helpers more than one package needs |
+  | `sandbox`, `internal/dotenv` | Sandbox test values and the `.env.test` loader |
+
+- Imports go one way. `shared` imports no package of this module.
+  `internal/transport` imports only `shared`. `internal/payout` imports only
+  `shared`, `internal/transport` and internal helpers. Service packages import
+  only `shared` and `internal/...`, except that `sends` imports `payments` for
+  `payments.SubmitParams`. Only `examples/...` and external `_test` packages
+  import the root package.
+- One shared transport (`internal/transport`). `yellowcard.New` builds one
+  `*transport.Client` and passes it to each service's
+  `NewService(client *transport.Client) *Service`. Services are the only layer
+  that knows API paths; `internal/payout` holds no `/business/...` literal.
+- A new docs section (Fees, Webhooks, Vaults, Transactions) gets its own
+  package with a `Service`, a `NewService` and a `Client` field. Types more
+  than one service uses go in `shared`.
 - Every network method takes `ctx context.Context` first.
-- Errors: return `*APIError` for HTTP >= 400 and `*ValidationError` for local
+- Errors: return `*shared.APIError` for HTTP >= 400 and `*shared.ValidationError` for local
   validation. Never panic. Wrap other errors with a `yellowcard:` prefix and `%w`.
 - Sign the request that is actually sent: marshal the body once, build the
   `*http.Request`, sign its escaped path and exact body bytes.
-- Money is `Amount` (wraps `shopspring/decimal`). Never set
+- Money is `shared.Amount` (wraps `shopspring/decimal`). Never set
   `decimal.MarshalJSONWithoutQuotes` or any other decimal global. Optional
   amounts are `*Amount` with `omitempty`. Never put `omitzero` on `Amount`.
-- Time fields use the SDK `Timestamp` type (accepts Unix ms and ISO-8601).
+- Time fields use the SDK `shared.Timestamp` type (accepts Unix ms and ISO-8601).
 - Enums are open-set string types: unknown values must decode without error.
 - Booleans that must be sendable as `false` are `*bool` with `omitempty`.
   Callers write `new(false)`, `nil` omits the field, and there is no `Bool()`
@@ -74,8 +95,8 @@ Variables already set in the environment take precedence over `.env.test`.
 - Escape every user-supplied path segment with `url.PathEscape`. Build every
   query with `url.Values`. Paths are exact constants, including trailing slashes.
 - `url.PathEscape` leaves an empty string, `.` and `..` unchanged, so service
-  methods reject an empty or dot-segment ID with `*ValidationError` before they
-  build the path.
+  methods reject an empty or dot-segment ID with `*shared.ValidationError`
+  (`request.PathSegment`) before they build the path.
 - The SDK never retries requests, never auto-generates `sequenceId`, never
   caches, never logs.
 - No new runtime dependencies beyond `shopspring/decimal` without a recorded
@@ -85,8 +106,14 @@ Variables already set in the environment take precedence over `.env.test`.
 
 - Services mirror the documentation sections: `Payments`, `Sends`, `Receives`,
   `Fees`, `Webhooks`, `Vaults`, `Transactions`, `ReferenceData`.
-- Request params: `<Resource><Action>Params` (e.g. `SendSubmitParams`,
-  `ReceiveListParams`). Responses: singular nouns (`Payment`, `Collection`).
+- Each service type is `Service` in its own package (`payments.Service`,
+  `referencedata.Service`), built by `NewService`.
+- Within a service package, the service's own request params are
+  `<Action>Params` (`payments.SubmitParams`, `receives.ListParams`). Other
+  resources keep `<Resource><Action>Params` (`referencedata.RateListParams`).
+  Responses: singular nouns (`shared.Payment`, `receives.Collection`).
+- Don't repeat the package name in a type name (`receives.Recipient`,
+  `payments.Sender`).
 - Wallets-as-a-Service types use the `Custody` prefix (`CustodySend`,
   `CustodyStatus`) so they never collide with fiat Sends.
 - Enum constants are prefixed with their type (`StatusComplete`,
@@ -122,7 +149,9 @@ after the body has been fully read.
    stored in `testdata/`.
 5. Every endpoint requirement has an opt-in sandbox test, gated by
    `YC_SANDBOX=1` (mutating tests also need `YC_SANDBOX_WRITE=1`), that skips
-   with a clear message otherwise. Use `uniqueSequenceID(t)`, and take bank
+   with a clear message otherwise. Gate it with `sandboxtest.Client(t)` (or
+   `sandboxtest.Credentials(t)` in the root package) and
+   `sandboxtest.RequireWrite(t)`. Use `sandboxtest.UniqueSequenceID(t)`, and take bank
    and momo account numbers, crypto addresses and name markers from
    `github.com/ambulando/yellowcard-sdk/sandbox` rather than hard-coding them.
 6. Mutation check: flipping one JSON tag or path segment must make a test fail.
@@ -131,6 +160,10 @@ after the body has been fully read.
 
 ### Fake server and fixtures
 
+- Fixtures stay in the module-root `testdata/`. `go test` runs each package in
+  its own directory, so tests resolve fixtures, signing vectors and `.env.test`
+  with `testkit.Path(t, "testdata", ...)` against the directory that holds
+  `go.mod`, never with a relative path.
 - Spec fixtures live in `testdata/spec/<operation-slug>.json`, where the slug
   is the docs page slug, e.g. `get-account`.
 - A fixture is copied verbatim from the spec's response example. When the spec
@@ -138,17 +171,24 @@ after the body has been fully read.
   those values, with nothing invented.
 - Signing vectors live in `testdata/signing/`, with `generate.sh` as
   provenance.
-- Routes are a `map[string]fakeRoute` keyed exactly `METHOD /escaped/path`,
+- Routes are a `map[string]fakeserver.Route` keyed exactly `METHOD /escaped/path`,
   with no query and a significant trailing slash. Each route has a status and
   a fixture path relative to `testdata/`.
-- `newFakeServer(t, routes)` returns a `*Client` built by `New` plus the
-  `*fakeServer`.
-- Request bodies are asserted by decoding `recorded()[i].Body` into
+- `fakeserver.New(t, routes)` returns a `*transport.Client` with the fake
+  credentials plus the `*fakeserver.Server`; a service test builds its service
+  with `NewService(client)`. Root tests build a `*Client` with `New`,
+  `fakeserver.APIKey`, `fakeserver.SecretKey` and `server.URL`.
+  `fakeserver.NewCaptureServer(t)` records only the request line.
+- Request bodies are asserted by decoding `Recorded()[i].Body` into
   `map[string]any`.
-- `refSign` verifies every request, so an unknown route or a bad signature
-  fails the test. Never add a bypass.
-- New test helpers need names that are unique within package `yellowcard`,
-  because parallel factory jobs share the package.
+- `fakeserver.RefSign` verifies every request, so an unknown route or a bad
+  signature fails the test. Never add a bypass.
+- A helper that more than one package needs goes in an `internal/` helper
+  package as a non-test file. A helper package that a package's internal tests
+  import must not import that package or the root package (that is an import
+  cycle), which is why `internal/payouttest` does not import `payments`. No
+  package but `sends` imports `payments`, helpers included.
+- Test helper names only need to be unique within their own package.
 
 ## Definition of Done (per requirement)
 
