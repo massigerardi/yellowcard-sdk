@@ -460,6 +460,18 @@ root, with `.env.test` filled in as above:
 go run ./examples/payments
 ```
 
+The Sends example looks up an active NG bank network and submits an NG bank
+Africa send to the sandbox success account through `Client.Sends`. It looks
+the send up by its sequence ID, the lookup you use to recover after a timeout,
+until it is `pending_approval`, and then accepts it, printing only the `id`,
+`sequenceId` and `status`. It only targets the sandbox, and each run creates a
+new sandbox send. Run it from the repository root, with `.env.test` filled in
+as above:
+
+```bash
+go run ./examples/sends
+```
+
 ### Sandbox test values
 
 The `sandbox` package exports YellowCard's documented sandbox simulation values:

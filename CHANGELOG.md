@@ -37,6 +37,7 @@ All notable changes to this project are documented in this file. The format is b
 - `SendsService.Accept`, `SendsService.Deny` and `SendsService.FailPendingLiquidity` accept, deny or fail a send (`POST /business/send/{id}/accept|deny|fail-pending-liquidity`) with a bodyless POST, returning the updated `Payment`. A send in the wrong state gives an error for which `IsInvalidState` is true.
 - `SendsService.Get` and `SendsService.GetBySequenceID` get a send by ID (`GET /business/send/{id}`) or by sequence ID (`GET /business/send/sequence-id/{id}`), with no `/v2` prefix; a 404 matches `IsNotFound`.
 - `examples/payments`, a runnable sandbox example that validates, submits, gets and accepts a payment.
+- `examples/sends`, a runnable sandbox example that submits an Africa send, looks it up by sequence ID and accepts it.
 
 ### Changed
 
