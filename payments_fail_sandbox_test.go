@@ -42,10 +42,12 @@ func pollPayoutUntilParked(t *testing.T, get func(ctx context.Context, id string
 	}
 }
 
-// TestSandboxFailPendingLiquidityPayment creates payouts with Client.Do. It
-// requires IsInvalidState when failing a fresh payout, and fails an accepted
-// payout once it parks, which the funded sandbox is not expected to do (D-10,
-// CD-45). It changes state and logs only IDs, statuses, StatusCode and Code.
+// TestSandboxFailPendingLiquidityPayment requires IsInvalidState when failing a
+// fresh payout created with Client.Do. ParkedPayout waits for pending_approval
+// through the shared createPendingApprovalPayout helper before Accept (CD-44),
+// then fails the accepted payout once it parks, which the funded sandbox is not
+// expected to do (D-10, CD-45). It changes state and logs only IDs, statuses,
+// StatusCode and Code.
 func TestSandboxFailPendingLiquidityPayment(t *testing.T) {
 	client := sandboxClient(t)
 	requireSandboxWrite(t)
@@ -75,7 +77,7 @@ func TestSandboxFailPendingLiquidityPayment(t *testing.T) {
 	})
 
 	t.Run("ParkedPayout", func(t *testing.T) {
-		created := createPayout(t)
+		created := createPendingApprovalPayout(t, client.Payments.core, sandboxPayoutNetwork(t, client))
 
 		accepted, err := client.Payments.core.postAction(t.Context(), created.ID, "accept")
 		if err != nil {

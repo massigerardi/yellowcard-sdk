@@ -5,7 +5,6 @@ import (
 	"errors"
 	"net/http"
 	"testing"
-	"time"
 )
 
 func TestPaymentsService_Accept(t *testing.T) {
@@ -145,46 +144,19 @@ func TestPayoutPastApproval(t *testing.T) {
 	}
 }
 
-// TestSandboxAcceptDenyPayment creates payouts with Client.Do and accepts or
-// denies them. The sandbox rejects Accept and Deny on a payout that is still
-// created with PaymentInvalidState, so each subtest waits until Get reports
-// pending_approval. Accept then passes on any status past approval (D-09), and
-// Deny on denied. Both calls are bodyless POSTs (CD-2).
+// TestSandboxAcceptDenyPayment accepts or denies sandbox payouts. The sandbox
+// rejects Accept and Deny on a payout that is still created with
+// PaymentInvalidState, so each subtest gets a payout that has reached
+// pending_approval through the shared createPendingApprovalPayout helper.
+// Accept then passes on any status past approval (D-09), and Deny on denied.
+// Both calls are bodyless POSTs (CD-2).
 func TestSandboxAcceptDenyPayment(t *testing.T) {
 	client := sandboxClient(t)
 	requireSandboxWrite(t)
 	network := sandboxPayoutNetwork(t, client)
 
-	createPendingPayout := func(t *testing.T) Payment {
-		t.Helper()
-		var created Payment
-		if err := client.Do(t.Context(), http.MethodPost, pathPayments, sandboxPayoutBody(uniqueSequenceID(t), network), &created); err != nil {
-			t.Fatalf("create payout: %v", err)
-		}
-		status := created.Status
-		for attempt := 1; status != StatusPendingApproval; attempt++ {
-			if attempt > 30 {
-				t.Fatalf("payout %s not pending_approval after 30s: last status %s", created.ID, status)
-			}
-			time.Sleep(time.Second)
-			payout, err := client.Payments.Get(t.Context(), created.ID)
-			if IsNotFound(err) {
-				continue // a lookup can lag behind the create (D-16)
-			}
-			if err != nil {
-				t.Fatalf("get payout %s: %v", created.ID, err)
-			}
-			status = payout.Status
-			t.Logf("polled: ID=%s Status=%s", created.ID, status)
-			if status != StatusCreated && status != StatusPendingApproval {
-				t.Fatalf("payout %s reached %s before approval", created.ID, status)
-			}
-		}
-		return created
-	}
-
 	t.Run("Accept", func(t *testing.T) {
-		created := createPendingPayout(t)
+		created := createPendingApprovalPayout(t, client.Payments.core, network)
 		accepted, err := client.Payments.Accept(t.Context(), created.ID)
 		if err != nil {
 			t.Fatalf("Accept: %v", err)
@@ -199,7 +171,7 @@ func TestSandboxAcceptDenyPayment(t *testing.T) {
 	})
 
 	t.Run("Deny", func(t *testing.T) {
-		created := createPendingPayout(t)
+		created := createPendingApprovalPayout(t, client.Payments.core, network)
 		denied, err := client.Payments.Deny(t.Context(), created.ID)
 		if err != nil {
 			t.Fatalf("Deny: %v", err)
