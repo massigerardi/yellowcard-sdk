@@ -1,12 +1,12 @@
 // Package fees covers the Fees section of the YellowCard Payments API docs:
-// the transaction fee config. Integrators reach it through
+// the transaction fee config and quotes. Integrators reach it through
 // yellowcard.Client.Fees.
 package fees
 
 import "github.com/ambulando/yellowcard-sdk/internal/transport"
 
 // Service covers the Fees endpoints of the Payments API docs section. The SDK
-// never caches fee configs; every call sends a request.
+// never caches fee configs or quotes; every call sends a request.
 type Service struct{ client *transport.Client }
 
 // NewService returns the Fees service that sends every request through client.
