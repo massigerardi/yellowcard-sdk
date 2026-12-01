@@ -12,17 +12,21 @@ import (
 const maxWebhookBodyBytes = 1 << 20
 
 // SecretLookup returns the API secret key for apiKeyID, the key ID found in a
-// delivery's apiKey field, and ok == false when the key is unknown.
-type SecretLookup func(apiKeyID string) (secret string, ok bool)
+// delivery's apiKey field. It returns ok == false when the key is unknown and
+// a non-nil err when the lookup itself fails; ctx is the request context.
+// apiKeyID comes from the unverified body and must be treated as untrusted
+// input.
+type SecretLookup func(ctx context.Context, apiKeyID string) (secret string, ok bool, err error)
 
 // StaticSecret returns a SecretLookup that knows one key: it returns secret,
-// true for apiKeyID and "", false for any other key ID.
+// true for apiKeyID and "", false for any other key ID. It never returns an
+// error.
 func StaticSecret(apiKeyID, secret string) SecretLookup {
-	return func(requestedID string) (string, bool) {
+	return func(_ context.Context, requestedID string) (string, bool, error) {
 		if requestedID != apiKeyID {
-			return "", false
+			return "", false, nil
 		}
-		return secret, true
+		return secret, true, nil
 	}
 }
 
@@ -43,7 +47,8 @@ type signingKey struct {
 //     or returns an empty secret, or the signature does not match;
 //   - 413 when the body is larger than 1 MiB;
 //   - 400 when the body cannot be read, or a verified body cannot be parsed;
-//   - 500 when handle returns an error, so that YellowCard can retry.
+//   - 500 when lookup or handle returns an error, so that YellowCard can
+//     retry, or when lookup or handle is nil.
 //
 // handle is called only for a verified delivery. Responses carry fixed text
 // and never echo the body, the key, the signature or an error.
@@ -52,9 +57,12 @@ type signingKey struct {
 // the account's oldest api_write key, which may not be the key the request was
 // made with. YellowCard signs no timestamp, so a valid delivery can be
 // replayed: make handle idempotent and re-fetch the resource before acting.
-// lookup and handle must not be nil.
 func WebhookHandler(lookup SecretLookup, handle func(ctx context.Context, event *WebhookEvent) error) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if lookup == nil || handle == nil {
+			http.Error(w, "internal server error", http.StatusInternalServerError)
+			return
+		}
 		rawBody, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxWebhookBodyBytes))
 		if err != nil {
 			writeReadError(w, err)
@@ -65,7 +73,11 @@ func WebhookHandler(lookup SecretLookup, handle func(ctx context.Context, event 
 			http.Error(w, "unauthorized", http.StatusUnauthorized)
 			return
 		}
-		secret, ok := lookup(key.APIKey)
+		secret, ok, err := lookup(r.Context(), key.APIKey)
+		if err != nil {
+			http.Error(w, "internal server error", http.StatusInternalServerError)
+			return
+		}
 		if !ok {
 			http.Error(w, "unauthorized", http.StatusUnauthorized)
 			return

@@ -89,9 +89,9 @@ func TestWebhookHandler_MultipleKeys(t *testing.T) {
 	first := findWebhookVector(t, firstKeyVector)
 	second := findWebhookVector(t, secondKeyVector)
 	secrets := map[string]string{firstKeyID: first.Secret, secondKeyID: second.Secret}
-	lookup := func(apiKeyID string) (string, bool) {
+	lookup := func(_ context.Context, apiKeyID string) (string, bool, error) {
 		secret, ok := secrets[apiKeyID]
-		return secret, ok
+		return secret, ok, nil
 	}
 	var recorded recordedEvents
 	handler := WebhookHandler(lookup, recorded.handle)
@@ -171,9 +171,9 @@ func TestWebhookHandler_UnauthenticatedKey(t *testing.T) {
 func TestWebhookHandler_BodyTooLarge(t *testing.T) {
 	vector := findWebhookVector(t, firstKeyVector)
 	lookupCalled := false
-	lookup := func(string) (string, bool) {
+	lookup := func(context.Context, string) (string, bool, error) {
 		lookupCalled = true
-		return vector.Secret, true
+		return vector.Secret, true, nil
 	}
 	var recorded recordedEvents
 	handler := WebhookHandler(lookup, recorded.handle)
@@ -214,34 +214,73 @@ func TestWebhookHandler_HandleError(t *testing.T) {
 	assertNoLeak(t, recorder, vector.Secret, firstKeyID, vector.Signature, handleError.Error())
 }
 
+func TestWebhookHandler_LookupError(t *testing.T) {
+	vector := findWebhookVector(t, firstKeyVector)
+	lookupError := errors.New("secrets store unavailable for kat-key-id-1")
+	lookup := func(context.Context, string) (string, bool, error) { return "", false, lookupError }
+	var recorded recordedEvents
+	handler := WebhookHandler(lookup, recorded.handle)
+	recorder := serveWebhook(handler, newSignedRequest(vector.Body, vector.Signature))
+	assertStatus(t, recorder, http.StatusInternalServerError)
+	if len(recorded.events) != 0 {
+		t.Errorf("handle called %d times, want 0", len(recorded.events))
+	}
+	assertNoLeak(t, recorder, vector.Secret, firstKeyID, vector.Signature, lookupError.Error())
+}
+
+func TestWebhookHandler_NilArguments(t *testing.T) {
+	vector := findWebhookVector(t, firstKeyVector)
+	var recorded recordedEvents
+	tests := []struct {
+		name    string
+		handler http.Handler
+	}{
+		{"nil lookup", WebhookHandler(nil, recorded.handle)},
+		{"nil handle", WebhookHandler(StaticSecret(firstKeyID, vector.Secret), nil)},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			recorder := serveWebhook(test.handler, newSignedRequest(vector.Body, vector.Signature))
+			assertStatus(t, recorder, http.StatusInternalServerError)
+			assertNoLeak(t, recorder, vector.Secret, firstKeyID, vector.Signature)
+		})
+	}
+	if len(recorded.events) != 0 {
+		t.Errorf("handle called %d times, want 0", len(recorded.events))
+	}
+}
+
 func TestWebhookHandler_RequestContext(t *testing.T) {
 	type contextKey struct{}
 	vector := findWebhookVector(t, firstKeyVector)
-	var got any
+	var lookupGot, handleGot any
+	lookup := func(ctx context.Context, apiKeyID string) (string, bool, error) {
+		lookupGot = ctx.Value(contextKey{})
+		return StaticSecret(firstKeyID, vector.Secret)(ctx, apiKeyID)
+	}
 	handle := func(ctx context.Context, _ *WebhookEvent) error {
-		got = ctx.Value(contextKey{})
+		handleGot = ctx.Value(contextKey{})
 		return nil
 	}
-	handler := WebhookHandler(StaticSecret(firstKeyID, vector.Secret), handle)
 	request := newSignedRequest(vector.Body, vector.Signature)
 	request = request.WithContext(context.WithValue(request.Context(), contextKey{}, "request-value"))
-	recorder := serveWebhook(handler, request)
+	recorder := serveWebhook(WebhookHandler(lookup, handle), request)
 	assertStatus(t, recorder, http.StatusOK)
-	if got != "request-value" {
-		t.Errorf("ctx value = %v, want %q", got, "request-value")
+	if lookupGot != "request-value" || handleGot != "request-value" {
+		t.Errorf("ctx values = (%v, %v), want %q for lookup and handle", lookupGot, handleGot, "request-value")
 	}
 }
 
 func TestStaticSecret_KnownKey(t *testing.T) {
-	secret, ok := StaticSecret("id", "s")("id")
-	if secret != "s" || !ok {
-		t.Errorf(`StaticSecret("id", "s")("id") = (%q, %v), want ("s", true)`, secret, ok)
+	secret, ok, err := StaticSecret("id", "s")(context.Background(), "id")
+	if secret != "s" || !ok || err != nil {
+		t.Errorf(`StaticSecret("id", "s")(ctx, "id") = (%q, %v, %v), want ("s", true, nil)`, secret, ok, err)
 	}
 }
 
 func TestStaticSecret_UnknownKey(t *testing.T) {
-	secret, ok := StaticSecret("id", "s")("other")
-	if secret != "" || ok {
-		t.Errorf(`StaticSecret("id", "s")("other") = (%q, %v), want ("", false)`, secret, ok)
+	secret, ok, err := StaticSecret("id", "s")(context.Background(), "other")
+	if secret != "" || ok || err != nil {
+		t.Errorf(`StaticSecret("id", "s")(ctx, "other") = (%q, %v, %v), want ("", false, nil)`, secret, ok, err)
 	}
 }
