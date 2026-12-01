@@ -11,7 +11,8 @@ const pathGetConfig = "/business/fees/get-config"
 
 // TransactionType is the kind of transaction a fee config applies to, sent as
 // txType. It is an open set: unknown values are sent and decoded unchanged.
-// Values come from reference/get-transaction-fee-config.md.
+// Values come from reference/get-transaction-fee-config.md. The sandbox
+// rejects them and accepts only send and receive (CD-49).
 type TransactionType string
 
 const (

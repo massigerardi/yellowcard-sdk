@@ -234,14 +234,17 @@ func validationFields(err error) []string {
 	return fields
 }
 
-// TestSandboxGetFeeConfig gets the payment fee config for NG/NGN bank with
+// TestSandboxGetFeeConfig gets the send fee config for NG/NGN bank with
 // directSettlement false against the sandbox and logs both schedules
-// (FEE-01). It is read-only.
+// (FEE-01). The sandbox rejects the documented txType values and accepts send
+// and receive (CD-49). It is read-only.
 func TestSandboxGetFeeConfig(t *testing.T) {
 	client := sandboxtest.Client(t)
-	config, err := NewService(client).GetConfig(t.Context(), validConfigGetParams())
+	params := validConfigGetParams()
+	params.TransactionType = "send"
+	config, err := NewService(client).GetConfig(t.Context(), params)
 	if err != nil {
-		t.Fatalf("GetConfig(payment, NG, NGN, bank, directSettlement false): %s", sandboxtest.ErrorSummary(err))
+		t.Fatalf("GetConfig(send, NG, NGN, bank, directSettlement false): %s", sandboxtest.ErrorSummary(err))
 	}
 	t.Logf("ServiceFee: min=%s percentage=%s flat=%s max=%s tiers=%d", config.ServiceFee.MinFeeLocal,
 		config.ServiceFee.FeePercentage, config.ServiceFee.FlatFeeLocal, config.ServiceFee.MaxFeeLocal, len(config.ServiceFee.TieredFees))
