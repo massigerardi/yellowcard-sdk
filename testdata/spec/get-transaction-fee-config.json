@@ -1,0 +1,1 @@
+{"serviceFee":{"minFeeLocal":100,"feePercentage":1.5,"flatFeeLocal":50,"maxFeeLocal":5000,"tieredFees":[{"minAmount":0,"maxAmount":100000,"feeLocal":100,"feePercentage":1.5}]},"partnerFee":{"minFeeLocal":100,"feePercentage":1.5,"flatFeeLocal":50,"maxFeeLocal":5000,"tieredFees":[{"minAmount":0,"maxAmount":100000,"feeLocal":100,"feePercentage":1.5}]}}
