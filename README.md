@@ -192,6 +192,43 @@ for _, collection := range collections {
 
 `client.Payments` covers payouts under `/business/payments`, and `client.Sends` covers the Africa payouts of the Sends docs section under `/business/send`, listed at `/business/sends/`. The spec documents both identically, so they share one implementation. Every payout response decodes into `yellowcard.Payment`, which holds every documented field, with money as `Amount`, times as `Timestamp` and status as `Status`. `Sender` is a `CustomerDetails` and `Destination` is a `FiatAccount`, the same types `Collection` uses. `Payment` never carries the partner API key that some raw payout responses include, so don't log raw payout responses.
 
+Submit: `client.Payments.Submit` sends `POST /business/payments` with the Africa request shape `PaymentSubmitParams` and returns the created `Payment`. `PaymentSubmitParams.Validate` runs before any request, and a failure returns joined `*ValidationError` values (one per field, inspect them with `errors.As`) without sending anything. Besides the spec's required fields and the rule that exactly one of `Amount` (USD) and `LocalAmount` (local currency) is set, it also enforces YellowCard's confirmed destination and sender rules: the destination needs `AccountNumber`, `AccountName` and `NetworkID`, a retail (or unset) sender needs full KYC, and an institution needs `BusinessID`, `BusinessName` and `Email`. `SequenceID` is your idempotency key: the SDK never generates it and never retries, so after a timeout or a 5xx, look the payout up by sequence ID before you resubmit. Take `NetworkID` and `AccountBank` from a network returned by `ReferenceData.ListNetworks`.
+
+```go
+networks, err := client.ReferenceData.ListNetworks(ctx, yellowcard.NetworkListParams{Country: "NG"})
+if err != nil {
+    log.Fatal(err)
+}
+network := networks[0] // pick an active bank network
+
+payment, err := client.Payments.Submit(ctx, yellowcard.PaymentSubmitParams{
+    SequenceID:   "payout-2051", // your idempotency key
+    ChannelType:  yellowcard.ChannelTypeBank,
+    Country:      "NG",
+    Currency:     "NGN",
+    LocalAmount:  &yellowcard.Amount{Decimal: decimal.NewFromInt(16000)},
+    Reason:       "bills",
+    CustomerType: yellowcard.CustomerTypeRetail,
+    Sender: yellowcard.PaymentSender{
+        Name: "Adaeze Okafor", Country: "NG", Phone: "+2348031234567",
+        Address: "14 Awolowo Road, Ikoyi, Lagos", DateOfBirth: "05/14/1990",
+        Email: "adaeze.okafor@example.com", IDType: "PASSPORT", IDNumber: "A01234567",
+        AdditionalIDType: "BVN", AdditionalIDNumber: "22212345678",
+    },
+    Destination: yellowcard.PaymentDestination{
+        AccountType:   yellowcard.AccountTypeBank,
+        AccountName:   "Chidi Okonkwo",
+        AccountNumber: "0123456789",
+        AccountBank:   network.Code.Value,
+        NetworkID:     network.ID,
+    },
+})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println(payment.ID, payment.Status)
+```
+
 ### Account balances
 
 `ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `Amount`.

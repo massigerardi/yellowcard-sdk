@@ -28,6 +28,7 @@ All notable changes to this project are documented in this file. The format is b
 - `ReceivesService.List` lists receives (`GET /business/receives/`, decoding the `collections` envelope) with `ReceiveListParams` date, paging and sort filters and the `DateField` and `SortOrder` open-set enums; only the filters the caller sets are sent.
 - `examples/receives`, a runnable sandbox example that validates, submits, gets and accepts a receive.
 - `Client.Payments` (`PaymentsService`) and `Client.Sends` (`SendsService`) for payouts under `/business/payments` and `/business/send`, sharing one implementation, and the `Payment` response type with every documented payout field (`PaymentSettlementInfo`; `Sender`, `Destination` and `MetaData` use the `CustomerDetails`, `FiatAccount` and `FiatMetaData` types that `Collection` also uses).
+- `PaymentsService.Submit` submits a payout (`POST /business/payments`) with the Africa request shape `PaymentSubmitParams` (with `PaymentSender` and `PaymentDestination`); the public `PaymentSubmitParams.Validate` checks the spec's required fields, amount xor localAmount, the `channelType`, `destination.accountType` and `customerType` request enums and YellowCard's confirmed destination and sender rules locally, and Submit sends nothing when it fails.
 
 ### Changed
 
