@@ -207,6 +207,53 @@ if yellowcard.IsInvalidState(err) {
 }
 ```
 
+Look a payment up by its payment ID with `Get`, or by the `sequenceId` you submitted it with using `GetBySequenceID`. After a timeout or 5xx on submit, call `GetBySequenceID` before resubmitting. A payment that does not exist returns an error for which `yellowcard.IsNotFound` is true, but one miss straight after a create can be lag, so look again after a short delay before you resubmit.
+
+```go
+payment, err := client.Payments.Get(ctx, id)
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println(payment.SequenceID, payment.Status)
+
+payment, err = client.Payments.GetBySequenceID(ctx, "order-1042")
+if yellowcard.IsNotFound(err) {
+    // not found yet: a lookup straight after a create can lag; look again before you resubmit
+}
+```
+
+List: `client.Payments.List` sends `GET /business/payments/` and returns the payouts in the order the server sends them. The server lists the last 24 hours unless both `StartDate` and `EndDate` are set. Zero-value filters are not sent, so the server applies its own defaults (100 per page, sorted by `createdAt`, newest first). A payout list is not filtered by the service a payout was submitted through, so it can include payouts submitted through either `client.Payments` or `client.Sends`. In the sandbox the sends list included payments, but the payments list did not include sends.
+
+```go
+payments, err := client.Payments.List(ctx, yellowcard.PaymentListParams{
+    StartDate: time.Now().Add(-7 * 24 * time.Hour),
+    EndDate:   time.Now(),
+    PerPage:   20,
+    SortBy:    yellowcard.DateFieldCreatedAt,
+    OrderBy:   yellowcard.SortOrderDesc,
+})
+if err != nil {
+    log.Fatal(err)
+}
+for _, payment := range payments {
+    fmt.Println(payment.ID, payment.Status, payment.CreatedAt)
+}
+```
+
+Fail a stuck payout: `client.Payments.FailPendingLiquidity(ctx, id)` fails a payout waiting in `pending_liquidity` or `pending_provider` with a bodyless POST and returns it with status `failed`. A payout in any other state returns an error for which `IsInvalidState` is true. That error is also a 400, so check `IsInvalidState` before `IsValidation`.
+
+```go
+payment, err := client.Payments.FailPendingLiquidity(ctx, id)
+switch {
+case yellowcard.IsInvalidState(err):
+    // the payout is not in pending_liquidity or pending_provider
+case err != nil:
+    log.Fatal(err)
+default:
+    fmt.Println(payment.Status)
+}
+```
+
 ### Account balances
 
 `ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `Amount`.
