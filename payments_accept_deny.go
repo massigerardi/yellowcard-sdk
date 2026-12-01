@@ -3,9 +3,11 @@ package yellowcard
 import "context"
 
 // Accept approves a payout awaiting approval (submitted without ForceAccept,
-// status created or pending_approval) and releases it for processing. It
-// returns the updated payment, whose status is whatever the server reports
-// next and not necessarily complete (the sandbox returned process, CD-44).
+// status pending_approval) and releases it for processing. A new payout is
+// created for a moment before it reaches pending_approval, and the sandbox
+// rejects Accept until then with PaymentInvalidState. It returns the updated
+// payment, whose status is whatever the server reports next and not
+// necessarily complete (the sandbox returned process, CD-44).
 // It sends a POST with no body (CD-2). An empty, "." or ".." id returns a
 // *ValidationError and sends no request. A payout in the wrong state gives an
 // error for which IsInvalidState is true, and one past its ExpiresAt may give
