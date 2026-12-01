@@ -59,7 +59,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 ### Payments (payouts)
 
 - [x] **PAY-01**: The `Payment` response type covers every documented field (fees, rate, `errorCode`, `expiresAt`, nested `settlementInfo` and `metaData`). An internal payout implementation, parameterised by base path, is shared by `Payments` and `Sends`.
-- [ ] **PAY-02**: Developer can submit a payment (`POST /business/payments`) with the generic request type and a required `sequenceId`. Spec-required fields and the amount xor localAmount rule are validated locally.
+- [x] **PAY-02**: Developer can submit a payment (`POST /business/payments`) with the generic request type and a required `sequenceId`. Spec-required fields and the amount xor localAmount rule are validated locally.
 - [x] **PAY-03**: Developer can get a payment by ID or by sequence ID (`GET /business/payments/{id}`, `/business/payments/sequence-id/{id}`). A 404 maps to `IsNotFound`.
 - [ ] **PAY-04**: Developer can accept or deny a payment (`POST /business/payments/{id}/accept|deny`), getting the updated `*Payment`.
 - [x] **PAY-05**: Developer can fail a payment stuck in `PENDING_LIQUIDITY` or `PENDING_PROVIDER` (`POST /business/payments/{id}/fail-pending-liquidity`).
@@ -210,7 +210,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | RCV-06 | Phase 3 | Complete |
 | RCV-07 | Phase 3 | Complete |
 | PAY-01 | Phase 4 | Complete |
-| PAY-02 | Phase 4 | Pending |
+| PAY-02 | Phase 4 | Complete |
 | PAY-03 | Phase 4 | Complete |
 | PAY-04 | Phase 4 | Pending |
 | PAY-05 | Phase 4 | Complete |
