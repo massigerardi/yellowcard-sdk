@@ -22,6 +22,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../payments` | Payouts under `/business/payments` (`client.Payments`), `SubmitParams` and `ListParams` |
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
+| `.../webhooks` | Webhooks: `VerifyWebhookSignature` and `ErrInvalidSignature` for incoming deliveries (no `Client` needed) |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
 
@@ -404,6 +405,32 @@ for _, b := range balances {
 var out map[string]any
 err := client.Do(ctx, http.MethodGet, "/business/account", nil, &out)
 ```
+
+## Verifying webhooks
+
+YellowCard signs each webhook delivery in the `X-YC-Signature` header. Verify it with `webhooks.VerifyWebhookSignature` over the body bytes exactly as received, before any JSON decoding, using the API secret key of the key that signed the delivery:
+
+```go
+http.HandleFunc("/webhooks/yellowcard", func(w http.ResponseWriter, r *http.Request) {
+    body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<20))
+    if err != nil {
+        http.Error(w, "bad request", http.StatusBadRequest)
+        return
+    }
+    if err := webhooks.VerifyWebhookSignature(body, r.Header.Get("X-YC-Signature"), secret); err != nil {
+        http.Error(w, "unauthorized", http.StatusUnauthorized)
+        return
+    }
+    var event map[string]any
+    if err := json.Unmarshal(body, &event); err != nil {
+        http.Error(w, "bad request", http.StatusBadRequest)
+        return
+    }
+    w.WriteHeader(http.StatusOK)
+})
+```
+
+YellowCard signs no timestamp, so a valid delivery can be replayed: make handlers idempotent and re-fetch the payment, send or receive before acting on it.
 
 ## Error handling
 
