@@ -404,9 +404,9 @@ The SDK never retries a request and never sends an idempotency header, so one ca
 
 - `false`: the request was rejected (a 4xx, 429 included, or a local `*shared.ValidationError`) or never sent (a dial or DNS failure). Fix the request or give up.
 - `true`: a timeout, a cancellation, a connection lost after it was established, a 5xx, or a 2xx or 5xx response whose body could not be read or decoded. The server may have created the resource. Look it up with the matching `GetBySequenceID` (`client.Payments.GetBySequenceID`, `client.Sends.GetBySequenceID` or `client.Receives.GetBySequenceID`), up to 5 times 2 seconds apart on a fresh context, because a lookup straight after a create can miss and the original context may be the one that just expired.
-  - A found resource is the one you created: adopt it. For a payout, accept it if it is still `pending_approval` and its `ExpiresAt` has not passed.
+  - A found resource is the one you created: adopt it. For a payout, check that its amount and destination match your params, then accept it if it is still `pending_approval` and its `ExpiresAt` has not passed.
   - Any other lookup error means the outcome is still unknown: try the lookup again later.
-  - Only when every attempt returns `shared.IsNotFound`, resubmit with the same `sequenceId`, never a new one.
+  - Only when every attempt returns `shared.IsNotFound`, resubmit with the same `sequenceId`, never a new one. The API rejects a second payout submit that reuses a `sequenceId` with a 400 `PaymentValidationError` and keeps the first payout (CD-48), so this resubmit cannot pay twice. A 400 on it can mean the first submit did create the payout: look it up again before you treat the payout as failed.
 
 ```go
 payment, err := client.Payments.Submit(ctx, params)
@@ -443,7 +443,7 @@ func findPayoutBySequenceID(ctx context.Context, client *yellowcard.Client, sequ
 }
 ```
 
-The same loop works with `client.Sends.GetBySequenceID` and `client.Receives.GetBySequenceID`. What the API does with a second submit that reuses a sequenceId is recorded in CD-48.
+The same loop works with `client.Sends.GetBySequenceID` and `client.Receives.GetBySequenceID`. The sandbox rejected a repeated `sequenceId` on a payments submit, and sends share the same payout core. What a receives submit does with a repeated `sequenceId` has not been probed (CD-48).
 
 ## Configuration options
 

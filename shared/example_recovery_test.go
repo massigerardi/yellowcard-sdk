@@ -56,8 +56,10 @@ func ExampleShouldLookUpBeforeResubmit() {
 		payment, err = findPayoutBySequenceID(lookupCtx, client, params.SequenceID)
 		if shared.IsNotFound(err) {
 			// Every lookup missed, so resubmit the same params with the same
-			// sequenceId, never a new one. What the API does with a second
-			// submit that reuses a sequenceId is recorded in CD-48.
+			// sequenceId, never a new one. The API rejects a reused sequenceId
+			// with a 400 PaymentValidationError and keeps the first payout
+			// (CD-48), so this cannot pay twice. A 400 here can mean the first
+			// submit did create it: look it up again before giving up.
 			payment, err = client.Payments.Submit(lookupCtx, params)
 		}
 	}
@@ -67,7 +69,8 @@ func ExampleShouldLookUpBeforeResubmit() {
 		// try the lookup again later, never a new sequenceId.
 		log.Fatal(err)
 	}
-	// A found payout is the one you created: adopt it. Accept it if it is
-	// still pending_approval and its ExpiresAt has not passed.
+	// A found payout is the one you created: adopt it. Check that its amount
+	// and destination match params, then accept it if it is still
+	// pending_approval and its ExpiresAt has not passed.
 	fmt.Println(payment.ID, payment.Status)
 }
