@@ -326,7 +326,7 @@ default:
 
 ### Fee config
 
-`client.Fees.GetConfig` returns the service-fee and partner-fee schedules for one transaction type, country, currency, channel type and `directSettlement` (`POST /business/fees/get-config`). All five fields are required and checked locally: a missing one, or a nil `DirectSettlement`, fails with a `*shared.ValidationError` before any request is sent. `DirectSettlement` takes `new(false)` or `new(true)` and is sent even when false. Every fee is a `shared.Amount`; the `*Local` fields are in the local currency, and a `FeePercentage` of 1.5 means 1.5%.
+`client.Fees.GetConfig` returns the service-fee and partner-fee schedules for one transaction type, country, currency, channel type and `directSettlement` (`POST /business/fees/get-config`). All five fields are required and checked locally: a missing one, or a nil `DirectSettlement`, fails with a `*shared.ValidationError` before any request is sent. `DirectSettlement` takes `new(false)` or `new(true)` and is sent even when false. Every fee is a `shared.Amount`; the `*Local` fields are in the local currency, and a `FeePercentage` of 1.5 means 1.5%. The sandbox rejects the documented `payment` and `collection` and accepts only `fees.TransactionType("send")` and `fees.TransactionType("receive")`; fields it leaves out decode as zero (CD-49).
 
 ```go
 config, err := client.Fees.GetConfig(ctx, fees.ConfigGetParams{
