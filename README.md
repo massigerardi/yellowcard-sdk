@@ -345,12 +345,12 @@ fmt.Printf("service fee: %s%% (min %s, max %s), %d tiers\n",
 
 ### Quote
 
-`client.Fees.GetQuote` quotes buying or selling a coin through one channel (`POST /business/api/quote`). `Currency`, `Coin`, `Network`, `ChannelID` (a channel ID from `client.ReferenceData.ListChannels`) and `TransactionType` are required and checked locally: a missing one fails with a `*shared.ValidationError` before any request is sent. `LocalAmount` (in the local currency) and `CryptoAmount` (in the coin) are optional and sent only when set. `TransactionType` is `fees.QuoteTransactionTypeBuy` or `fees.QuoteTransactionTypeSell`, sent as given (CD-26). Every amount, rate and fee in the `fees.Quote` is a `shared.Amount`. The quote is indicative until `ExpireAt`; the SDK never caches it.
+`client.Fees.GetQuote` quotes buying or selling a coin through one channel (`POST /business/api/quote`). `Currency`, `Coin`, `Network`, `ChannelID` (a channel ID from `client.ReferenceData.ListChannels`) and `TransactionType` are required and checked locally: a missing one fails with a `*shared.ValidationError` before any request is sent. `LocalAmount` (in the local currency) and `CryptoAmount` (in the coin) are sent only when set. `TransactionType` is `fees.QuoteTransactionTypeBuy` or `fees.QuoteTransactionTypeSell`, sent as given (CD-26). The API needs `CryptoAmount` and a withdraw channel for a Sell, and `LocalAmount` and a deposit channel for a Buy; the SDK does not check this, and the API answers with a 400 that matches `shared.IsValidation`. Fields the API leaves out for the quote's side decode as zero (CD-50). Every amount, rate and fee in the `fees.Quote` is a `shared.Amount`. The quote is indicative until `ExpireAt`; the SDK never caches it.
 
 ```go
 quote, err := client.Fees.GetQuote(ctx, fees.QuoteGetParams{
     Currency:        "NGN",
-    LocalAmount:     &shared.Amount{Decimal: decimal.NewFromInt(160000)},
+    CryptoAmount:    &shared.Amount{Decimal: decimal.NewFromInt(100)},
     Coin:            "USDT",
     Network:         "TRC20",
     ChannelID:       channelID,
@@ -359,8 +359,8 @@ quote, err := client.Fees.GetQuote(ctx, fees.QuoteGetParams{
 if err != nil {
     log.Fatal(err)
 }
-fmt.Printf("rate %s NGN per USDT, %s USDT, service fee %s NGN, expires %s\n",
-    quote.RateLocal, quote.CryptoAmount, quote.ServiceFeeLocal, quote.ExpireAt)
+fmt.Printf("rate %s NGN per USDT, %s NGN received, service fee %s NGN, expires %s\n",
+    quote.RateLocal, quote.FiatReceived, quote.ServiceFeeLocal, quote.ExpireAt)
 ```
 
 ### Account balances

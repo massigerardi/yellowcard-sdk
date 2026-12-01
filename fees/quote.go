@@ -24,8 +24,11 @@ const (
 // ChannelID and TransactionType are required. Currency is a currency code
 // such as NGN, Coin a coin such as USDT, Network a network such as TRC20, and
 // ChannelID a channel ID from referencedata.Service.ListChannels. LocalAmount
-// is in the local currency and CryptoAmount in the coin; both are optional,
-// a nil amount is omitted, and a non-nil zero is sent as 0.
+// is in the local currency and CryptoAmount in the coin. The spec marks both
+// optional: a nil amount is omitted, and a non-nil zero is sent as 0. The API
+// needs CryptoAmount and a withdraw channel for a Sell, and LocalAmount and
+// a deposit channel for a Buy, and answers HTTP 400 otherwise. The SDK does
+// not check this locally (CD-50).
 type QuoteGetParams struct {
 	Currency        string               `json:"currency"`
 	LocalAmount     *shared.Amount       `json:"localAmount,omitempty"`
@@ -63,7 +66,8 @@ func (p QuoteGetParams) validate() error {
 // and ExpireAt is when it expires. The *Local fields are in the local
 // currency and the *USD fields in USD. RateLocal is the local currency per
 // unit of the coin as quoted. The transaction limits are in the local
-// currency, and CryptoMinLimit and CryptoMaxLimit apply to Sell only.
+// currency, and CryptoMinLimit and CryptoMaxLimit apply to Sell only. Fields
+// the API leaves out for the quote's side decode as zero values (CD-50).
 type Quote struct {
 	Currency            string               `json:"currency"`
 	LocalAmount         shared.Amount        `json:"localAmount"`
