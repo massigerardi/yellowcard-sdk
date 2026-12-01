@@ -64,7 +64,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **PAY-04**: Developer can accept or deny a payment (`POST /business/payments/{id}/accept|deny`), getting the updated `*Payment`.
 - [x] **PAY-05**: Developer can fail a payment stuck in `PENDING_LIQUIDITY` or `PENDING_PROVIDER` (`POST /business/payments/{id}/fail-pending-liquidity`).
 - [x] **PAY-06**: Developer can list payments with date, paging and sort filters (`GET /business/payments/`, `payments` envelope). The godoc documents the 24-hour default window and the both-dates rule.
-- [ ] **PAY-07**: Developer can run `examples/payments` (submit, get, accept) against the sandbox.
+- [x] **PAY-07**: Developer can run `examples/payments` (submit, get, accept) against the sandbox.
 
 ### Sends (Africa)
 
@@ -215,7 +215,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | PAY-04 | Phase 4 | Complete |
 | PAY-05 | Phase 4 | Complete |
 | PAY-06 | Phase 4 | Complete |
-| PAY-07 | Phase 4 | Pending |
+| PAY-07 | Phase 4 | Complete |
 | SND-01 | Phase 4 | Pending |
 | SND-02 | Phase 4 | Complete |
 | SND-03 | Phase 4 | Complete |
