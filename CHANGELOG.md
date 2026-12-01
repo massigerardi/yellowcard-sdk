@@ -46,6 +46,7 @@ All notable changes to this project are documented in this file. The format is b
 - `examples/fees`, a runnable read-only sandbox example that gets the fee config, a quote and a bank account resolution.
 - `webhooks.VerifyWebhookSignature` verifies an incoming webhook delivery: the standard-base64 HMAC-SHA256 of the raw body bytes, keyed with the API secret, compared in constant time with the `X-YC-Signature` header value (CD-12, pending a captured sandbox delivery). A mismatch, including an empty header, returns the sentinel `webhooks.ErrInvalidSignature`; an empty secret returns a different error.
 - `webhooks.ParseWebhookEvent` parses a verified delivery body into a `webhooks.WebhookEvent` (`ID`, `SequenceID`, `Status`, `APIKey`, `Event`, `ErrorCode`, `ExecutedAt` and the full payload in `Raw`). Unknown fields and custody payloads decode without error, and `ExecutedAt` accepts an ISO-8601 string or Unix milliseconds.
+- `shared.EventType` constants for webhook events: 11 `SEND.*`, 16 `RECEIVE.*` and 4 `CUSTODY.*` (`EventTypeSendComplete`, `EventTypeReceiveFailed`, `EventTypeCustodyComplete`, ...), deprecated `PAYMENT.*` and `COLLECTION.*` constants that mirror the SEND and RECEIVE ones (`EventTypePaymentComplete`, `EventTypeCollectionFailed`, ...), and the `IsSend`, `IsReceive` and `IsCustody` methods, which match the exact `SEND.`, `RECEIVE.` and `CUSTODY.` prefixes and not the legacy names (CD-52).
 
 ### Changed
 

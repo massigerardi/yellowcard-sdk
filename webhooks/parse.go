@@ -21,7 +21,8 @@ type WebhookEvent struct {
 	Status shared.Status `json:"status"`
 	// APIKey is the API key ID that signed the delivery, not the secret.
 	APIKey string `json:"apiKey"`
-	// Event is the event type, kept exactly as received.
+	// Event is the event type, kept exactly as received. Route on it with the
+	// shared.EventType constants or with IsSend, IsReceive and IsCustody.
 	Event shared.EventType `json:"event"`
 	// ErrorCode is the failure reason on failed events, empty otherwise.
 	ErrorCode string `json:"errorCode"`
