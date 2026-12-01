@@ -225,6 +225,20 @@ for _, payment := range payments {
 }
 ```
 
+Fail a stuck payout: `client.Payments.FailPendingLiquidity(ctx, id)` fails a payout waiting in `pending_liquidity` or `pending_provider` with a bodyless POST and returns it with status `failed`. A payout in any other state returns an error for which `IsInvalidState` is true. That error is also a 400, so check `IsInvalidState` before `IsValidation`.
+
+```go
+payment, err := client.Payments.FailPendingLiquidity(ctx, id)
+switch {
+case yellowcard.IsInvalidState(err):
+    // the payout is not in pending_liquidity or pending_provider
+case err != nil:
+    log.Fatal(err)
+default:
+    fmt.Println(payment.Status)
+}
+```
+
 ### Account balances
 
 `ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `Amount`.
