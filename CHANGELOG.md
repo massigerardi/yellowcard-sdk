@@ -52,6 +52,7 @@ All notable changes to this project are documented in this file. The format is b
 - `Client.Webhooks` (`webhooks.Service`) and `Webhooks.List`, which lists registered webhooks (`GET /business/webhooks/`, decoding the `webhooks` envelope) as `webhooks.Registration` values with ISO `createdAt`/`updatedAt` as `Timestamp`.
 - `Webhooks.Create` creates a webhook (`POST /business/webhooks/`) with `webhooks.CreateParams`: `url` is required and checked locally with `*ValidationError`, `state` is sent verbatim and an empty `state` fires on all events, and `active` is a `*bool` sent even when false. It returns the created `webhooks.Registration`.
 - `Webhooks.Update` updates a webhook (`PUT /business/webhooks/`, the ID in the body) with `webhooks.UpdateParams`: `id` is required and checked locally with `*ValidationError`, and `url`, `state` and `active` are pointers sent only when non-nil, so `Active: new(false)` pauses a webhook and `State: new("")` fires on all events. It returns the updated `webhooks.Registration`.
+- `Webhooks.Delete` deletes a webhook by ID (`DELETE /business/webhooks/{id}`, the ID escaped into the path). An empty, `.` or `..` ID is rejected locally with `*ValidationError`, and any 2xx is success with the response body ignored (CD-34).
 
 ### Changed
 
