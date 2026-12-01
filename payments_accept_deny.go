@@ -1,0 +1,29 @@
+package yellowcard
+
+import "context"
+
+// Accept approves a payout awaiting approval (submitted without ForceAccept,
+// status created or pending_approval) and releases it for processing. It
+// returns the updated payment, whose status is whatever the server reports
+// next and not necessarily complete (the sandbox returned process, CD-44).
+// It sends a POST with no body (CD-2). An empty, "." or ".." id returns a
+// *ValidationError and sends no request. A payout in the wrong state gives an
+// error for which IsInvalidState is true, and one past its ExpiresAt may give
+// IsExpired (CD-15). Retrying Accept after a lost response can return
+// PaymentInvalidState even though the first call succeeded, so look the
+// payout up before treating that error as a failure.
+// https://sandbox.api.yellowcard.io/business/payments/{id}/accept
+func (s *PaymentsService) Accept(ctx context.Context, id string) (*Payment, error) {
+	return s.core.postAction(ctx, id, "accept")
+}
+
+// Deny rejects a payout awaiting approval (submitted without ForceAccept,
+// status created or pending_approval), which moves to denied, and returns the
+// updated payment. It sends a POST with no body (CD-2). An empty, "." or ".."
+// id returns a *ValidationError and sends no request. A payout in the wrong
+// state gives an error for which IsInvalidState is true, and one past its
+// ExpiresAt may give IsExpired (CD-15).
+// https://sandbox.api.yellowcard.io/business/payments/{id}/deny
+func (s *PaymentsService) Deny(ctx context.Context, id string) (*Payment, error) {
+	return s.core.postAction(ctx, id, "deny")
+}
