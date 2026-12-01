@@ -22,7 +22,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../payments` | Payouts under `/business/payments` (`client.Payments`), `SubmitParams` and `ListParams` |
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
-| `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
+| `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
@@ -426,6 +426,12 @@ registration, err = client.Webhooks.Update(ctx, webhooks.UpdateParams{
     ID:     registration.ID,
     Active: new(false),
 })
+```
+
+`client.Webhooks.Delete` removes a webhook by ID and returns only an error, and any response body is ignored:
+
+```go
+err = client.Webhooks.Delete(ctx, registration.ID)
 ```
 
 ### Any endpoint
