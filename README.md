@@ -363,6 +363,28 @@ fmt.Printf("rate %s NGN per USDT, %s NGN received, service fee %s NGN, expires %
     quote.RateLocal, quote.FiatReceived, quote.ServiceFeeLocal, quote.ExpireAt)
 ```
 
+### Bank account resolution
+
+`client.Fees.ResolveBankAccount` resolves a bank account to its account holder (`POST /business/details/bank`), so you can confirm the recipient before submitting a payout or send. The endpoint is available only in select countries and is currently required only for Nigeria. `AccountNumber` and `NetworkID` (a network ID from `client.ReferenceData.ListNetworks`) are required and checked locally: a missing one fails with a `*shared.ValidationError` before any request is sent. `AccountName` and `AccountBank` are optional and sent only when set. An account that cannot be resolved returns a `*shared.APIError` with code `ResolveAccountError` (HTTP 400), which `shared.IsValidation` matches. The SDK never caches resolutions.
+
+```go
+account, err := client.Fees.ResolveBankAccount(ctx, fees.BankAccountResolveParams{
+    AccountNumber: "0123456789",
+    NetworkID:     networkID,
+})
+if shared.IsValidation(err) {
+    log.Fatalf("bank account not resolved: %v", err)
+}
+if err != nil {
+    log.Fatal(err)
+}
+if account.AccountName != expectedHolder {
+    log.Fatalf("account holder does not match, bank %s", account.AccountBank)
+}
+```
+
+In the sandbox, `sandbox.SuccessBankAccount` resolves to an account holder. The sandbox does not simulate a failed resolution: `sandbox.FailureBankAccount`, like any other number, also resolves with HTTP 200, so the `ResolveAccountError` path is documented from the API's error list and not verified in the sandbox (CD-51).
+
 ### Account balances
 
 `ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `shared.Amount`.
