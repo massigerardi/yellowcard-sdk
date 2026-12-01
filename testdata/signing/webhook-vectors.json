@@ -10,5 +10,11 @@
     "secret": "kat-webhook-secret-0123456789",
     "body": "{\"id\": \"rcv-1\", \"sequenceId\": \"seq-2\", \"status\": \"failed\", \"apiKey\": \"kat-key-id-1\", \"event\": \"RECEIVE.FAILED\", \"executedAt\": \"2026-01-02T03:04:05.678Z\"}",
     "signature": "9El312i/6VbYtNambsbVwUG0jLMG1ogUygYFSJwvIYE="
+  },
+  {
+    "name": "receive-complete-second-key",
+    "secret": "kat-webhook-secret-second-key-9876543210",
+    "body": "{\"apiKey\":\"kat-key-id-2\",\"event\":\"RECEIVE.COMPLETE\",\"executedAt\":\"2026-01-02T03:04:05.678Z\",\"id\":\"rcv-2\",\"sequenceId\":\"seq-3\",\"status\":\"complete\"}",
+    "signature": "rjN8lAm/Kq7qWR76Ca9Tb9JatSr6P3vkIBWWKTtmBOU="
   }
 ]
