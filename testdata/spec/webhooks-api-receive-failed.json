@@ -1,0 +1,10 @@
+{
+  "id": "00e97bc4-1429-4ce7-acb5-841f9d9ed059",
+  "sequenceId": "1a051f68-5c55-44c8-b4a0-366800daaf19",
+  "status": "failed",
+  "apiKey": "513fc4c3aaeb2a8f292a740ea178d830",
+  "event": "RECEIVE.FAILED",
+  "errorCode": "REFUSED",
+  "sessionId":"a4cf97cd-8f1a-4e38-842b-e9597affb199",
+  "executedAt": "2023-02-20T14:25:30.459Z"
+}

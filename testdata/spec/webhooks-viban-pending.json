@@ -1,0 +1,16 @@
+{
+  "accountId": "fa19be59-571d-4e9d-ac35-ddee805a5b22",
+  "accountName": "Primary Account Number",
+  "accountNumber": "1234567890",
+  "bankAddress": "",
+  "bankName": "Erebor Bank",
+  "currency": "USD",
+  "event": "VIBAN.PENDING",
+  "executedAt": 1770368203203,
+  "id": "fa19be59-571d-4e9d-ac35-ddee805a5b22",
+  "routingNumber": "125108405",
+  "status": "PENDING",
+  "subwalletId": "54640e36-466a-5bb0-a47b-5044b28b416e",
+  "swiftCode": "PCBBUS66XXX",
+  "userId": "d7fbe40a-6d50-4607-8648-9827a54947c3"
+}
