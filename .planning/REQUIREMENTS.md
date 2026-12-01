@@ -86,7 +86,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **WHK-01**: Developer can verify an incoming webhook with `VerifyWebhookSignature(rawBody, signatureHeader, secret)`. It computes the HMAC over the raw bytes, base64-encodes it and compares in constant time. It never re-marshals JSON.
 - [x] **WHK-02**: Developer can parse a verified body into a typed `WebhookEvent` (id, sequenceId, status, apiKey, event type, errorCode, executedAt as a tolerant `Timestamp`, raw JSON). Unknown fields and custody payloads decode without error.
 - [x] **WHK-03**: Developer can route events with `EventType` constants for `SEND.*`, `RECEIVE.*` and `CUSTODY.*`, and with the helpers `IsSend()`, `IsReceive()` and `IsCustody()`. The legacy `PAYMENT.*` and `COLLECTION.*` names exist as deprecated constants.
-- [ ] **WHK-04**: Developer can mount a `WebhookHandler(SecretLookup, func(ctx, *WebhookEvent) error) http.Handler`. It size-limits the body, looks up the secret by the payload's `apiKey` (so multiple keys work), verifies, parses, and responds 2xx or 401. `StaticSecret(id, secret)` is provided.
+- [x] **WHK-04**: Developer can mount a `WebhookHandler(SecretLookup, func(ctx, *WebhookEvent) error) http.Handler`. It size-limits the body, looks up the secret by the payload's `apiKey` (so multiple keys work), verifies, parses, and responds 2xx or 401. `StaticSecret(id, secret)` is provided.
 - [ ] **WHK-05**: Developer can unit-test their own handlers with `webhooktest.Sign(body, secret)` and an event builder that produce correctly signed payloads.
 - [ ] **WHK-06**: Developer can list registered webhooks (`GET /business/webhooks/`).
 - [ ] **WHK-07**: Developer can create a webhook (`POST /business/webhooks/`) with a URL, an event state filter, and an `active` flag that is sent even when `false`.
@@ -228,7 +228,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | WHK-01 | Phase 6 | Complete |
 | WHK-02 | Phase 6 | Complete |
 | WHK-03 | Phase 6 | Complete |
-| WHK-04 | Phase 6 | Pending |
+| WHK-04 | Phase 6 | Complete |
 | WHK-05 | Phase 6 | Pending |
 | WHK-06 | Phase 6 | Pending |
 | WHK-07 | Phase 6 | Pending |
