@@ -65,7 +65,7 @@ Every code below arrives in the API error envelope `{"code": "...", "message": "
 | PaymentExpired | 400 | `errors-api.md` (approve or deny after expiry) | IsExpired, IsValidation |
 | AuthenticationError | 401 | `errors-api.md`; all 41 reference pages read for this log | IsUnauthorized |
 | PermissionError | 403 | `errors-api.md` | IsForbidden |
-| PaymentNotFound | 404 | `errors-api.md` | IsNotFound |
+| PaymentNotFound | 404 | `errors-api.md`; sandbox probe: unknown payout ID and sequence ID on /business/payments... and /business/send... (2026-11-30, 04-SANDBOX-PROBE.md, PAY-03) | IsNotFound |
 | CollectionNotFoundError | 404 | `errors-api.md` (its description repeats the ResolveAccountError text); sandbox: GET /business/receive/{id} with an unknown UUID (2026-11-30, RCV-03) | IsNotFound |
 | NotFoundError | 404 | `reference/get-receive.md`, `reference/get-receive-by-sequence-id.md`, `reference/get-send.md`, `reference/get-send-by-sequence-id.md` | IsNotFound |
 | InternalServerError | 500 | All 41 reference pages read for this log | none (5xx) |
