@@ -24,7 +24,7 @@ var getConfigRoute = map[string]fakeserver.Route{
 // DirectSettlement false.
 func validConfigGetParams() ConfigGetParams {
 	return ConfigGetParams{
-		TransactionType:  TransactionTypePayment,
+		TransactionType:  TransactionTypeSend,
 		Country:          "NG",
 		Currency:         "NGN",
 		ChannelType:      shared.ChannelTypeBank,
@@ -63,7 +63,7 @@ func TestFeesService_GetConfig(t *testing.T) {
 
 	body := decodeConfigBody(t, requests[0].Body)
 	wantBody := map[string]any{
-		"txType":           "payment",
+		"txType":           "send",
 		"country":          "NG",
 		"currency":         "NGN",
 		"channelType":      "bank",
@@ -236,13 +236,10 @@ func validationFields(err error) []string {
 
 // TestSandboxGetFeeConfig gets the send fee config for NG/NGN bank with
 // directSettlement false against the sandbox and logs both schedules
-// (FEE-01). The sandbox rejects the documented txType values and accepts send
-// and receive (CD-49). It is read-only.
+// (FEE-01, CD-49). It is read-only.
 func TestSandboxGetFeeConfig(t *testing.T) {
 	client := sandboxtest.Client(t)
-	params := validConfigGetParams()
-	params.TransactionType = "send"
-	config, err := NewService(client).GetConfig(t.Context(), params)
+	config, err := NewService(client).GetConfig(t.Context(), validConfigGetParams())
 	if err != nil {
 		t.Fatalf("GetConfig(send, NG, NGN, bank, directSettlement false): %s", sandboxtest.ErrorSummary(err))
 	}
