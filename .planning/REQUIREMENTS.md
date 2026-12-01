@@ -89,7 +89,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **WHK-04**: Developer can mount a `WebhookHandler(SecretLookup, func(ctx, *WebhookEvent) error) http.Handler`. It size-limits the body, looks up the secret by the payload's `apiKey` (so multiple keys work), verifies, parses, and responds 2xx or 401. `StaticSecret(id, secret)` is provided.
 - [x] **WHK-05**: Developer can unit-test their own handlers with `webhooktest.Sign(body, secret)` and an event builder that produce correctly signed payloads.
 - [x] **WHK-06**: Developer can list registered webhooks (`GET /business/webhooks/`).
-- [ ] **WHK-07**: Developer can create a webhook (`POST /business/webhooks/`) with a URL, an event state filter, and an `active` flag that is sent even when `false`.
+- [x] **WHK-07**: Developer can create a webhook (`POST /business/webhooks/`) with a URL, an event state filter, and an `active` flag that is sent even when `false`.
 - [ ] **WHK-08**: Developer can update a webhook (`PUT /business/webhooks/`, ID in the body). Pointer fields allow partial updates, so a webhook can be paused.
 - [ ] **WHK-09**: Developer can delete a webhook (`DELETE /business/webhooks/{id}`). The response body is decoded leniently.
 - [ ] **WHK-10**: The webhook digest algorithm (HMAC-SHA256 or plain hash) is confirmed against a real sandbox delivery, and a known-answer vector from that delivery is added to `testdata/`. The result is recorded in `docs/CONTRACT-DECISIONS.md`.
@@ -231,7 +231,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | WHK-04 | Phase 6 | Complete |
 | WHK-05 | Phase 6 | Complete |
 | WHK-06 | Phase 6 | Complete |
-| WHK-07 | Phase 6 | Pending |
+| WHK-07 | Phase 6 | Complete |
 | WHK-08 | Phase 6 | Pending |
 | WHK-09 | Phase 6 | Pending |
 | WHK-10 | Phase 6 | Pending |
