@@ -207,7 +207,7 @@ if yellowcard.IsNotFound(err) {
 }
 ```
 
-List: `client.Payments.List` sends `GET /business/payments/` and returns the payouts in the order the server sends them. The server lists the last 24 hours unless both `StartDate` and `EndDate` are set. Zero-value filters are not sent, so the server applies its own defaults (100 per page, sorted by `createdAt`, newest first). A payout list is not filtered by the service a payout was submitted through, so it can include payouts submitted through either `client.Payments` or `client.Sends`.
+List: `client.Payments.List` sends `GET /business/payments/` and returns the payouts in the order the server sends them. The server lists the last 24 hours unless both `StartDate` and `EndDate` are set. Zero-value filters are not sent, so the server applies its own defaults (100 per page, sorted by `createdAt`, newest first). A payout list is not filtered by the service a payout was submitted through, so it can include payouts submitted through either `client.Payments` or `client.Sends`. In the sandbox the sends list included payments, but the payments list did not include sends.
 
 ```go
 payments, err := client.Payments.List(ctx, yellowcard.PaymentListParams{

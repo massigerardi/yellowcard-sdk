@@ -55,9 +55,9 @@ func (c payoutCore) list(ctx context.Context, params PaymentListParams) ([]Payme
 // (CD-17), and returns the payouts in the order of the response. The server
 // defaults to the last 24 hours: unless both StartDate and EndDate are set,
 // the default window applies (CD-29). The SDK sends only the filters the
-// caller sets and never fills in a default. The list is not filtered by the
-// route a payout was submitted through, so it can hold payouts submitted
-// through SendsService as well (CD-46).
+// caller sets and never fills in a default. The SDK does not filter the list
+// by the route a payout was submitted through, but in the sandbox it did not
+// include a payout submitted through SendsService (CD-46).
 // https://sandbox.api.yellowcard.io/business/payments/
 func (s *PaymentsService) List(ctx context.Context, params PaymentListParams) ([]Payment, error) {
 	return s.core.list(ctx, params)
