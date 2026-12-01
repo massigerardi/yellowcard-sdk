@@ -34,6 +34,7 @@ All notable changes to this project are documented in this file. The format is b
 - `PaymentsService.FailPendingLiquidity` fails a payout stuck in `pending_liquidity` or `pending_provider` (`POST /business/payments/{id}/fail-pending-liquidity`) with a bodyless POST and returns the updated `Payment`; a payout in another state gives an error for which `IsInvalidState` is true.
 - `PaymentsService.Accept` and `PaymentsService.Deny` accept or deny a payout awaiting approval (`POST /business/payments/{id}/accept|deny`) with a bodyless POST, returning the updated `Payment`.
 - `SendsService.Submit` submits an Africa send (`POST /business/send`) with the same `PaymentSubmitParams` and validation as `PaymentsService.Submit`, returning the created `Payment`; nothing is sent when validation fails.
+- `SendsService.Accept`, `SendsService.Deny` and `SendsService.FailPendingLiquidity` accept, deny or fail a send (`POST /business/send/{id}/accept|deny|fail-pending-liquidity`) with a bodyless POST, returning the updated `Payment`. A send in the wrong state gives an error for which `IsInvalidState` is true.
 
 ### Changed
 
