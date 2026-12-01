@@ -264,9 +264,10 @@ func checkQuote(t *testing.T, quote *Quote, expected expectedQuote) {
 	}
 }
 
-// TestSandboxGetQuote quotes a Sell of USDT on TRC20 for 160000 NGN through
-// an active NG withdraw bank channel against the sandbox and logs the quote
-// (FEE-02, CD-26). It is read-only.
+// TestSandboxGetQuote quotes a Sell of 100 USDT on TRC20 for NGN through the
+// first active NG withdraw channel against the sandbox and logs the quote
+// (FEE-02, CD-26). The sandbox has no active NG bank channel and quotes a Sell
+// only from cryptoAmount (CD-50). It is read-only.
 func TestSandboxGetQuote(t *testing.T) {
 	client := sandboxtest.Client(t)
 	channels, err := referencedata.NewService(client).ListChannels(t.Context(), referencedata.ChannelListParams{Country: "NG"})
@@ -274,19 +275,20 @@ func TestSandboxGetQuote(t *testing.T) {
 		t.Fatalf("ListChannels(NG): %s", sandboxtest.ErrorSummary(err))
 	}
 	channelIndex := slices.IndexFunc(channels, func(channel referencedata.Channel) bool {
-		return channel.Status == referencedata.ChannelStatusActive && channel.ChannelType == shared.ChannelTypeBank &&
-			channel.RampType == referencedata.RampTypeWithdraw
+		return channel.Status == referencedata.ChannelStatusActive && channel.RampType == referencedata.RampTypeWithdraw
 	})
 	if channelIndex < 0 {
-		t.Skip("sandbox test: no active NG withdraw bank channel to quote through")
+		t.Skip("sandbox test: no active NG withdraw channel to quote through")
 	}
 
 	params := validQuoteGetParams()
+	params.LocalAmount = nil
+	params.CryptoAmount = &shared.Amount{Decimal: decimal.NewFromInt(100)}
 	params.ChannelID = channels[channelIndex].ID
 	params.TransactionType = QuoteTransactionTypeSell
 	quote, err := NewService(client).GetQuote(t.Context(), params)
 	if err != nil {
-		t.Fatalf("GetQuote(Sell, NGN, USDT, TRC20, localAmount 160000): %s", sandboxtest.ErrorSummary(err))
+		t.Fatalf("GetQuote(Sell, NGN, USDT, TRC20, cryptoAmount 100): %s", sandboxtest.ErrorSummary(err))
 	}
 	t.Logf("amounts: local=%s converted=%s fiatReceived=%s crypto=%s cryptoReceived=%s rateLocal=%s",
 		quote.LocalAmount, quote.ConvertedAmount, quote.FiatReceived, quote.CryptoAmount, quote.CryptoReceived, quote.RateLocal)
