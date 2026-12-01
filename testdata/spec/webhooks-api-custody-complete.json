@@ -1,0 +1,28 @@
+{
+  "id": "b3f1c0e2-7d4a-4f1b-9a2e-5c8d1f0e7a44",
+  "sequenceId": "partner-ref-001",
+  "partnerId": "5c8a1f0e-9d2b-4c3a-8e7f-1a2b3c4d5e6f",
+  "endUserId": "customer-8821",
+  "amount": 250,
+  "networkFee": 1.1,
+  "token": "USDT_TRC20",
+  "currency": "USDT",
+  "network": "TRC20",
+  "type": "send",
+  "destinationType": "EXTERNAL",
+  "status": "complete",
+  "event": "CUSTODY.COMPLETE",
+  "externalId": "9e227e1d-89a5-5a51-8cc6-5403f333a8d5",
+  "transactionHash": "3f9b2c8e1d7a45f0b6c3a9e2d8f1b4c7a0e5d2f8b1c6a3e9d4f7b0c2a5e8d1f6",
+  "sourceVaultId": "a1c4e7f0-2b5d-48a9-9c1e-6f3b8d2a7e40",
+  "sourceAddress": "TXkH9pQm3vL7bN2sR8dY4cF6gJ1wA5zE0t",
+  "destinationAddress": "TJb4mV7nQ2xK9pR3sD6yH1cG8fL5wZ0aB7",
+  "countryCode": "NG",
+  "travelRuleData": {
+    "beneficiaryName": "Jane Doe",
+    "beneficiaryCountry": "NG"
+  },
+  "apiKey": "513fc4c3aaeb2a8f292a740ea178d830",
+  "createdAt": "2026-09-09T09:15:02.311Z",
+  "updatedAt": "2026-09-09T09:17:44.902Z"
+}

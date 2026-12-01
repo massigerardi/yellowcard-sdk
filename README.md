@@ -22,7 +22,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../payments` | Payouts under `/business/payments` (`client.Payments`), `SubmitParams` and `ListParams` |
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
-| `.../webhooks` | Webhooks: `VerifyWebhookSignature` and `ErrInvalidSignature` for incoming deliveries (no `Client` needed) |
+| `.../webhooks` | Webhooks: `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (no `Client` needed) |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
 
@@ -421,14 +421,17 @@ http.HandleFunc("/webhooks/yellowcard", func(w http.ResponseWriter, r *http.Requ
         http.Error(w, "unauthorized", http.StatusUnauthorized)
         return
     }
-    var event map[string]any
-    if err := json.Unmarshal(body, &event); err != nil {
+    event, err := webhooks.ParseWebhookEvent(body)
+    if err != nil {
         http.Error(w, "bad request", http.StatusBadRequest)
         return
     }
+    log.Printf("%s %s %s", event.Event, event.ID, event.Status)
     w.WriteHeader(http.StatusOK)
 })
 ```
+
+`event.Raw` keeps the full payload as received, so fields `WebhookEvent` does not model, such as the custody transaction record, stay readable.
 
 YellowCard signs no timestamp, so a valid delivery can be replayed: make handlers idempotent and re-fetch the payment, send or receive before acting on it.
 
