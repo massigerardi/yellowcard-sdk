@@ -33,6 +33,7 @@ All notable changes to this project are documented in this file. The format is b
 - `PaymentsService.List` lists payments (`GET /business/payments/`, decoding the `payments` envelope) with `PaymentListParams` date, paging and sort filters, reusing the `DateField` and `SortOrder` enums; only the filters the caller sets are sent.
 - `PaymentsService.FailPendingLiquidity` fails a payout stuck in `pending_liquidity` or `pending_provider` (`POST /business/payments/{id}/fail-pending-liquidity`) with a bodyless POST and returns the updated `Payment`; a payout in another state gives an error for which `IsInvalidState` is true.
 - `PaymentsService.Accept` and `PaymentsService.Deny` accept or deny a payout awaiting approval (`POST /business/payments/{id}/accept|deny`) with a bodyless POST, returning the updated `Payment`.
+- `examples/payments`, a runnable sandbox example that validates, submits, gets and accepts a payment.
 
 ### Changed
 

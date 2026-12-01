@@ -416,6 +416,20 @@ receive. Run it from the repository root, with `.env.test` filled in as above:
 go run ./examples/receives
 ```
 
+The Payments example first shows local validation: it leaves
+`destination.networkId` empty and `sender.dob` missing and prints each
+`*ValidationError` without sending a request. It then looks up an active NG
+bank network and submits an NG bank payout to the sandbox success account. It
+gets the payout by ID until it is `pending_approval`, because a new payout is
+`created` for a moment and cannot be accepted yet, and then accepts it,
+printing only the `id`, `sequenceId` and `status`. It only targets the
+sandbox, and each run creates a new sandbox payout. Run it from the repository
+root, with `.env.test` filled in as above:
+
+```bash
+go run ./examples/payments
+```
+
 ### Sandbox test values
 
 The `sandbox` package exports YellowCard's documented sandbox simulation values:
