@@ -59,7 +59,7 @@ Variables already set in the environment take precedence over `.env.test`.
   |---|---|
   | root `yellowcard` | `Client`, `New`, `Client.Do`, the options and the base URL constants. Wiring only. |
   | `shared` | `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` and its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the shared enums, `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment` |
-  | `referencedata`, `receives`, `payments`, `sends` | One `Service` each, with its own request and response types and API paths |
+  | `referencedata`, `receives`, `payments`, `sends`, `fees` | One `Service` each, with its own request and response types and API paths |
   | `internal/transport` | The signed HTTP client (`transport.Client`): signing, redirect refusal, the response size cap, `*shared.APIError` building and its redaction |
   | `internal/payout` | The payout core (`payout.Core`) behind `payments.Service` and `sends.Service`, set up only by the path roots those packages own |
   | `internal/request` | `PathSegment`, `EnumViolations` and the shared list query encoder |
