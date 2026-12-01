@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-12-01T18:35:08.944Z",
+  "phase": "6",
+  "phase_name": "Webhooks",
+  "phase_dir": null,
+  "plan": null,
+  "task": 9,
+  "total_tasks": 11,
+  "status": "paused",
+  "completed_tasks": [
+    {"id": "WHK-01", "name": "VerifyWebhookSignature (job 049)", "status": "done", "commit": "d0edb92"},
+    {"id": "WHK-02", "name": "ParseWebhookEvent / WebhookEvent (job 050)", "status": "done", "commit": "5a7f4f9"},
+    {"id": "WHK-03", "name": "EventType constants and IsSend/IsReceive/IsCustody (job 051)", "status": "done", "commit": "45fbdf1"},
+    {"id": "WHK-04", "name": "WebhookHandler, SecretLookup(ctx), StaticSecret (job 052)", "status": "done", "commit": "25cd2d6"},
+    {"id": "WHK-05", "name": "webhooks/webhooktest Sign, Event, NewRequest (job 053)", "status": "done", "commit": "7616df4"},
+    {"id": "WHK-06", "name": "Webhooks.List (job 054)", "status": "done", "commit": "f2fab5d"},
+    {"id": "WHK-07", "name": "Webhooks.Create (job 055)", "status": "done", "commit": "83fd4f9"},
+    {"id": "WHK-08", "name": "Webhooks.Update (job 056)", "status": "done", "commit": "6c544b3"},
+    {"id": "WHK-09", "name": "Webhooks.Delete (job 057)", "status": "done", "commit": "2052590"}
+  ],
+  "remaining_tasks": [
+    {"id": "WHK-10", "name": "Confirm webhook digest algorithm against a real sandbox delivery; add known-answer vector; record in CONTRACT-DECISIONS", "status": "not_started"},
+    {"id": "WHK-11", "name": "examples/webhooks (manage registrations, serve verifying handler)", "status": "not_started"}
+  ],
+  "blockers": [
+    {"description": "WHK-10 needs a real signed delivery from the YellowCard sandbox to a publicly reachable URL", "type": "human_action", "workaround": "User runs a tunnel (ngrok/cloudflared), registers it with Webhooks.Create, and triggers an event"}
+  ],
+  "async_jobs": [],
+  "human_actions_pending": [
+    {"action": "Copy .env.test from the main checkout into each new factory worktree right after /factory next creates it", "context": "A secret-read guard stops agents copying it; without it sandbox tests can't run and the job blocks (happened on job 056)", "blocking": true},
+    {"action": "For WHK-10: expose a public URL to the sandbox and trigger a delivery", "context": "The signing scheme (CD-12) and the state casing question (CD-11) can only be settled from a real delivery", "blocking": true}
+  ],
+  "decisions": [
+    {"decision": "Keep Webhook-prefixed names (VerifyWebhookSignature, WebhookEvent, WebhookHandler)", "rationale": "User approved job 049 without renaming", "phase": "6"},
+    {"decision": "SecretLookup is func(ctx, apiKeyID) (secret string, ok bool, err error); lookup error and nil lookup/handle answer 500", "rationale": "User rework on job 052 so DB-backed lookups can fail without losing deliveries and the handler never panics", "phase": "6"},
+    {"decision": "Response type for registrations is webhooks.Registration", "rationale": "Naming rule forbids webhooks.Webhook; reused by Create/Update/Delete", "phase": "6"},
+    {"decision": "fees.TransactionType offers only send/receive", "rationale": "Sandbox rejects documented payment/collection (CD-49)", "phase": "5"},
+    {"decision": "Accept that the sandbox cannot simulate a failed bank resolution", "rationale": "Sandbox returns 200 for every account (CD-51)", "phase": "5"}
+  ],
+  "uncommitted_files": [" M factory/backlog.md"],
+  "next_action": "Run /factory next to start WHK-10 (or start WHK-11 in a parallel session); copy .env.test into the new worktree immediately",
+  "context_notes": "Phase 6 is being built by the factory skill, one requirement per job, not by GSD plans; there is no .planning/phases/06-* directory and STATE.md is stale (still says Phase 4). Factory job state is in factory/jobs/<id>/job.json; all jobs 044-057 are merged. Nothing is pushed."
+}
