@@ -68,7 +68,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Sends (Africa)
 
-- [ ] **SND-01**: Developer can submit a send (`POST /business/send`) with the Africa request shape, using the same validation as payments and returning `*Payment`.
+- [x] **SND-01**: Developer can submit a send (`POST /business/send`) with the Africa request shape, using the same validation as payments and returning `*Payment`.
 - [x] **SND-02**: Developer can get a send by ID or by sequence ID (`GET /business/send/{id}`, `/business/send/sequence-id/{id}`).
 - [x] **SND-03**: Developer can accept, deny or fail-pending-liquidity a send (`POST /business/send/{id}/accept|deny|fail-pending-liquidity`).
 - [ ] **SND-04**: Developer can list sends (`GET /business/sends/` with the trailing slash, `payments` envelope). This never collides with the custody `GET /business/sends/{id}`.
@@ -216,7 +216,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | PAY-05 | Phase 4 | Complete |
 | PAY-06 | Phase 4 | Complete |
 | PAY-07 | Phase 4 | Complete |
-| SND-01 | Phase 4 | Pending |
+| SND-01 | Phase 4 | Complete |
 | SND-02 | Phase 4 | Complete |
 | SND-03 | Phase 4 | Complete |
 | SND-04 | Phase 4 | Pending |
