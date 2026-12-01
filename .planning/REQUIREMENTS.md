@@ -77,7 +77,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 ### Fees, Quotes & Bank Resolution
 
 - [x] **FEE-01**: Developer can get the transaction fee configuration (`POST /business/fees/get-config`) for a transaction type, country, currency, channel type and `directSettlement`, which is sent even when `false`. Service-fee and partner-fee schedules decode with their tiers.
-- [ ] **FEE-02**: Developer can request a quote (`POST /business/api/quote`) and get the quoted amounts, rate and fees as `Amount` values.
+- [x] **FEE-02**: Developer can request a quote (`POST /business/api/quote`) and get the quoted amounts, rate and fees as `Amount` values.
 - [ ] **FEE-03**: Developer can resolve a bank account (`POST /business/details/bank`) to confirm the account holder before sending. Sandbox success and failure account numbers are covered.
 - [ ] **FEE-04**: Developer can run `examples/fees` (fee config, quote, bank resolution) against the sandbox.
 
@@ -222,7 +222,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | SND-04 | Phase 4 | Complete |
 | SND-05 | Phase 4 | Complete |
 | FEE-01 | Phase 5 | Complete |
-| FEE-02 | Phase 5 | Pending |
+| FEE-02 | Phase 5 | Complete |
 | FEE-03 | Phase 5 | Pending |
 | FEE-04 | Phase 5 | Pending |
 | WHK-01 | Phase 6 | Pending |
