@@ -433,6 +433,23 @@ http.HandleFunc("/webhooks/yellowcard", func(w http.ResponseWriter, r *http.Requ
 
 `event.Raw` keeps the full payload as received, so fields `WebhookEvent` does not model, such as the custody transaction record, stay readable.
 
+Route an event on its family with `IsSend()`, `IsReceive()` and `IsCustody()`, or on one event with the `shared.EventType` constants:
+
+```go
+switch {
+case event.Event == shared.EventTypeReceiveComplete:
+    // A receive completed.
+case event.Event.IsReceive():
+    // Any other RECEIVE.* event.
+case event.Event.IsSend():
+    // Any SEND.* event.
+case event.Event.IsCustody():
+    // Any CUSTODY.* event.
+}
+```
+
+The legacy `PAYMENT.*` and `COLLECTION.*` names are deprecated constants (`shared.EventTypePaymentComplete`, `shared.EventTypeCollectionFailed`, ...) that the helpers do not match, because an account set to receive both formats gets each event twice.
+
 YellowCard signs no timestamp, so a valid delivery can be replayed: make handlers idempotent and re-fetch the payment, send or receive before acting on it.
 
 ## Error handling
