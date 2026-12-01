@@ -428,15 +428,15 @@ The handler reads at most 1 MiB, looks up the secret for the payload's `apiKey`,
 | `401` | The body is not a JSON object, the `apiKey` is unknown, or the signature does not match |
 | `413` | The body is larger than 1 MiB |
 | `400` | The body could not be read, or a verified body could not be parsed |
-| `500` | Your function returned an error, so YellowCard can retry |
+| `500` | The lookup or your function returned an error, so YellowCard can retry, or either one is `nil` |
 
-Internally triggered events are signed by the account's oldest `api_write` key, so a receiver may need several secrets. A `webhooks.SecretLookup` serves them all:
+Internally triggered events are signed by the account's oldest `api_write` key, so a receiver may need several secrets. A `webhooks.SecretLookup` serves them all. It gets the request context, returns `ok == false` for an unknown key and an error when the lookup itself fails. `apiKeyID` comes from the body before it is verified, so treat it as untrusted input:
 
 ```go
 secrets := map[string]string{firstKeyID: firstSecret, secondKeyID: secondSecret}
-lookup := func(apiKeyID string) (string, bool) {
+lookup := func(ctx context.Context, apiKeyID string) (string, bool, error) {
     secret, ok := secrets[apiKeyID]
-    return secret, ok
+    return secret, ok, nil
 }
 http.Handle("/webhooks/yellowcard", webhooks.WebhookHandler(lookup, handle))
 ```
