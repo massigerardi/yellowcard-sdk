@@ -291,6 +291,8 @@ default:
 }
 ```
 
+`client.Sends.Accept`, `client.Sends.Deny` and `client.Sends.FailPendingLiquidity` act on a send at `/business/send/{id}/accept|deny|fail-pending-liquidity` exactly as the payment actions above do, with the same caveats.
+
 ### Account balances
 
 `ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `Amount`.
