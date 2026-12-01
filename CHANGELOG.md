@@ -29,6 +29,9 @@ All notable changes to this project are documented in this file. The format is b
 - `examples/receives`, a runnable sandbox example that validates, submits, gets and accepts a receive.
 - `Client.Payments` (`PaymentsService`) and `Client.Sends` (`SendsService`) for payouts under `/business/payments` and `/business/send`, sharing one implementation, and the `Payment` response type with every documented payout field (`PaymentSettlementInfo`; `Sender`, `Destination` and `MetaData` use the `CustomerDetails`, `FiatAccount` and `FiatMetaData` types that `Collection` also uses).
 - `PaymentsService.Submit` submits a payout (`POST /business/payments`) with the Africa request shape `PaymentSubmitParams` (with `PaymentSender` and `PaymentDestination`); the public `PaymentSubmitParams.Validate` checks the spec's required fields, amount xor localAmount, the `channelType`, `destination.accountType` and `customerType` request enums and YellowCard's confirmed destination and sender rules locally, and Submit sends nothing when it fails.
+- `PaymentsService.Get` and `PaymentsService.GetBySequenceID` get a payment by ID (`GET /business/payments/{id}`) or by sequence ID (`GET /business/payments/sequence-id/{id}`), with no `/v2` prefix; a 404 matches `IsNotFound`.
+- `PaymentsService.List` lists payments (`GET /business/payments/`, decoding the `payments` envelope) with `PaymentListParams` date, paging and sort filters, reusing the `DateField` and `SortOrder` enums; only the filters the caller sets are sent.
+- `PaymentsService.FailPendingLiquidity` fails a payout stuck in `pending_liquidity` or `pending_provider` (`POST /business/payments/{id}/fail-pending-liquidity`) with a bodyless POST and returns the updated `Payment`; a payout in another state gives an error for which `IsInvalidState` is true.
 
 ### Changed
 
