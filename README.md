@@ -229,6 +229,21 @@ if err != nil {
 fmt.Println(payment.ID, payment.Status)
 ```
 
+Accept and deny: a payout submitted without `ForceAccept` waits for approval until you accept it, and you must accept it before its `ExpiresAt` (minutes after creation). A new payout is `created` for a moment before it reaches `pending_approval`, and `Accept` or `Deny` before then returns `PaymentInvalidState`, so check with `Get` that it is `pending_approval` before you accept or deny it. `Accept` releases it for processing and returns the next status the server reports, which is not necessarily `complete`. `Deny` moves it to `denied`. Both send a POST with no body and return the updated `Payment`. A payout in the wrong state returns an error for which `yellowcard.IsInvalidState` is true. If you retry `Accept` after a lost response and get `PaymentInvalidState`, look the payout up before treating it as failed: the first call may have succeeded.
+
+```go
+payment, err := client.Payments.Accept(ctx, id)
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Println(payment.Status)
+
+payment, err = client.Payments.Deny(ctx, id)
+if yellowcard.IsInvalidState(err) {
+    // the payout is no longer awaiting approval
+}
+```
+
 Look a payment up by its payment ID with `Get`, or by the `sequenceId` you submitted it with using `GetBySequenceID`. After a timeout or 5xx on submit, call `GetBySequenceID` before resubmitting. A payment that does not exist returns an error for which `yellowcard.IsNotFound` is true, but one miss straight after a create can be lag, so look again after a short delay before you resubmit.
 
 ```go
