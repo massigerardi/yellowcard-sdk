@@ -21,7 +21,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../receives` | Receives: Africa collections (`client.Receives`), `SubmitParams`, `ListParams` and `Collection` |
 | `.../payments` | Payouts under `/business/payments` (`client.Payments`), `SubmitParams` and `ListParams` |
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
-| `.../fees` | Fees: the transaction fee config (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule` and `Tier` |
+| `.../fees` | Fees: the transaction fee config and quotes (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType` and `Quote` |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
 
@@ -341,6 +341,26 @@ if err != nil {
 }
 fmt.Printf("service fee: %s%% (min %s, max %s), %d tiers\n",
     config.ServiceFee.FeePercentage, config.ServiceFee.MinFeeLocal, config.ServiceFee.MaxFeeLocal, len(config.ServiceFee.TieredFees))
+```
+
+### Quote
+
+`client.Fees.GetQuote` quotes buying or selling a coin through one channel (`POST /business/api/quote`). `Currency`, `Coin`, `Network`, `ChannelID` (a channel ID from `client.ReferenceData.ListChannels`) and `TransactionType` are required and checked locally: a missing one fails with a `*shared.ValidationError` before any request is sent. `LocalAmount` (in the local currency) and `CryptoAmount` (in the coin) are optional and sent only when set. `TransactionType` is `fees.QuoteTransactionTypeBuy` or `fees.QuoteTransactionTypeSell`, sent as given (CD-26). Every amount, rate and fee in the `fees.Quote` is a `shared.Amount`. The quote is indicative until `ExpireAt`; the SDK never caches it.
+
+```go
+quote, err := client.Fees.GetQuote(ctx, fees.QuoteGetParams{
+    Currency:        "NGN",
+    LocalAmount:     &shared.Amount{Decimal: decimal.NewFromInt(160000)},
+    Coin:            "USDT",
+    Network:         "TRC20",
+    ChannelID:       channelID,
+    TransactionType: fees.QuoteTransactionTypeSell,
+})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Printf("rate %s NGN per USDT, %s USDT, service fee %s NGN, expires %s\n",
+    quote.RateLocal, quote.CryptoAmount, quote.ServiceFeeLocal, quote.ExpireAt)
 ```
 
 ### Account balances
