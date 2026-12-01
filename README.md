@@ -21,7 +21,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../receives` | Receives: Africa collections (`client.Receives`), `SubmitParams`, `ListParams` and `Collection` |
 | `.../payments` | Payouts under `/business/payments` (`client.Payments`), `SubmitParams` and `ListParams` |
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
-| `.../fees` | Fees: the transaction fee config and quotes (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType` and `Quote` |
+| `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
 
@@ -362,6 +362,28 @@ if err != nil {
 fmt.Printf("rate %s NGN per USDT, %s NGN received, service fee %s NGN, expires %s\n",
     quote.RateLocal, quote.FiatReceived, quote.ServiceFeeLocal, quote.ExpireAt)
 ```
+
+### Bank account resolution
+
+`client.Fees.ResolveBankAccount` resolves a bank account to its account holder (`POST /business/details/bank`), so you can confirm the recipient before submitting a payout or send. The endpoint is available only in select countries and is currently required only for Nigeria. `AccountNumber` and `NetworkID` (a network ID from `client.ReferenceData.ListNetworks`) are required and checked locally: a missing one fails with a `*shared.ValidationError` before any request is sent. `AccountName` and `AccountBank` are optional and sent only when set. An account that cannot be resolved returns a `*shared.APIError` with code `ResolveAccountError` (HTTP 400), which `shared.IsValidation` matches. The SDK never caches resolutions.
+
+```go
+account, err := client.Fees.ResolveBankAccount(ctx, fees.BankAccountResolveParams{
+    AccountNumber: "0123456789",
+    NetworkID:     networkID,
+})
+if shared.IsValidation(err) {
+    log.Fatalf("bank account not resolved: %v", err)
+}
+if err != nil {
+    log.Fatal(err)
+}
+if account.AccountName != expectedHolder {
+    log.Fatalf("account holder does not match, bank %s", account.AccountBank)
+}
+```
+
+In the sandbox, `sandbox.SuccessBankAccount` resolves to an account holder. The sandbox does not simulate a failed resolution: `sandbox.FailureBankAccount`, like any other number, also resolves with HTTP 200, so the `ResolveAccountError` path is documented from the API's error list and not verified in the sandbox (CD-51).
 
 ### Account balances
 
