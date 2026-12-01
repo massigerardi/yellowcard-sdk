@@ -192,6 +192,24 @@ for _, collection := range collections {
 
 `client.Payments` covers payouts under `/business/payments`, and `client.Sends` covers the Africa payouts of the Sends docs section under `/business/send`, listed at `/business/sends/`. The spec documents both identically, so they share one implementation. Every payout response decodes into `yellowcard.Payment`, which holds every documented field, with money as `Amount`, times as `Timestamp` and status as `Status`. `Sender` is a `CustomerDetails` and `Destination` is a `FiatAccount`, the same types `Collection` uses. `Payment` never carries the partner API key that some raw payout responses include, so don't log raw payout responses.
 
+List: `client.Payments.List` sends `GET /business/payments/` and returns the payouts in the order the server sends them. The server lists the last 24 hours unless both `StartDate` and `EndDate` are set. Zero-value filters are not sent, so the server applies its own defaults (100 per page, sorted by `createdAt`, newest first). A payout list is not filtered by the service a payout was submitted through, so it can include payouts submitted through either `client.Payments` or `client.Sends`.
+
+```go
+payments, err := client.Payments.List(ctx, yellowcard.PaymentListParams{
+    StartDate: time.Now().Add(-7 * 24 * time.Hour),
+    EndDate:   time.Now(),
+    PerPage:   20,
+    SortBy:    yellowcard.DateFieldCreatedAt,
+    OrderBy:   yellowcard.SortOrderDesc,
+})
+if err != nil {
+    log.Fatal(err)
+}
+for _, payment := range payments {
+    fmt.Println(payment.ID, payment.Status, payment.CreatedAt)
+}
+```
+
 ### Account balances
 
 `ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `Amount`.
