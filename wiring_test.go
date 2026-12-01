@@ -18,6 +18,19 @@ func TestReceivesService_WiredOnClient(t *testing.T) {
 	}
 }
 
+func TestFeesService_WiredOnClient(t *testing.T) {
+	client, err := New("api-key", "secret-key")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if client.Fees == nil {
+		t.Fatal("Fees is nil")
+	}
+	if unexportedField(client.Fees, "client").Pointer() != reflect.ValueOf(client.http).Pointer() {
+		t.Error("Fees does not share the client's transport")
+	}
+}
+
 func TestPaymentsService_WiredOnClient(t *testing.T) {
 	client, err := New("api-key", "secret-key")
 	if err != nil {

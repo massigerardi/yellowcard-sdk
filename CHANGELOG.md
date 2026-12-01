@@ -40,6 +40,7 @@ All notable changes to this project are documented in this file. The format is b
 - `examples/sends`, a runnable sandbox example that submits an Africa send, looks it up by sequence ID and accepts it.
 - `sends.Service.List` lists sends (`GET /business/sends/`, decoding the `payments` envelope) with the same `payments.ListParams` as `payments.Service.List`; it never calls the custody `GET /business/sends/{id}`.
 - `shared.ShouldLookUpBeforeResubmit` reports whether a failed create (`Payments.Submit`, `Sends.Submit`, `Receives.Submit`) may have reached the server, with the `shared.UnreadableResponseError` marker for a 2xx or 5xx whose body could not be read or decoded, and the README "Recovering after a failed create" recipe: look the resource up by sequence ID before resubmitting with the same `sequenceId`. The SDK never retries.
+- `Client.Fees` (`fees.Service`) for the Fees docs section, and `Fees.GetConfig` gets the transaction fee config (`POST /business/fees/get-config`) with `fees.ConfigGetParams` (`txType` as the open-set `fees.TransactionType` with `TransactionTypeSend` and `TransactionTypeReceive`, `country`, `currency`, `channelType` and `directSettlement`, all required and checked locally with `*ValidationError`), decoding `fees.Config` with its service-fee and partner-fee `fees.Schedule` and their `fees.Tier` bands as `Amount`; `directSettlement` is sent even when false.
 
 ### Changed
 

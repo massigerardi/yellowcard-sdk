@@ -21,6 +21,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../receives` | Receives: Africa collections (`client.Receives`), `SubmitParams`, `ListParams` and `Collection` |
 | `.../payments` | Payouts under `/business/payments` (`client.Payments`), `SubmitParams` and `ListParams` |
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
+| `.../fees` | Fees: the transaction fee config (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule` and `Tier` |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
 
@@ -322,6 +323,25 @@ default:
 ```
 
 `client.Sends.Accept`, `client.Sends.Deny` and `client.Sends.FailPendingLiquidity` act on a send at `/business/send/{id}/accept|deny|fail-pending-liquidity` exactly as the payment actions above do, with the same caveats.
+
+### Fee config
+
+`client.Fees.GetConfig` returns the service-fee and partner-fee schedules for one transaction type, country, currency, channel type and `directSettlement` (`POST /business/fees/get-config`). All five fields are required and checked locally: a missing one, or a nil `DirectSettlement`, fails with a `*shared.ValidationError` before any request is sent. `DirectSettlement` takes `new(false)` or `new(true)` and is sent even when false. Every fee is a `shared.Amount`; the `*Local` fields are in the local currency, and a `FeePercentage` of 1.5 means 1.5%. `TransactionType` is `fees.TransactionTypeSend` or `fees.TransactionTypeReceive`: the API rejects the `payment` and `collection` the docs page lists, and fields it leaves out decode as zero (CD-49).
+
+```go
+config, err := client.Fees.GetConfig(ctx, fees.ConfigGetParams{
+    TransactionType:  fees.TransactionTypeSend,
+    Country:          "NG",
+    Currency:         "NGN",
+    ChannelType:      shared.ChannelTypeBank,
+    DirectSettlement: new(false),
+})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Printf("service fee: %s%% (min %s, max %s), %d tiers\n",
+    config.ServiceFee.FeePercentage, config.ServiceFee.MinFeeLocal, config.ServiceFee.MaxFeeLocal, len(config.ServiceFee.TieredFees))
+```
 
 ### Account balances
 

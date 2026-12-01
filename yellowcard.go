@@ -1,8 +1,8 @@
 // Package yellowcard provides a Go client for the YellowCard API,
 // a crypto exchange and payment platform serving African markets.
 //
-// The services live in their own packages: referencedata, receives, payments
-// and sends. Errors, Amount, Timestamp and the enums live in shared.
+// The services live in their own packages: referencedata, receives, payments,
+// sends and fees. Errors, Amount, Timestamp and the enums live in shared.
 //
 // Usage:
 //
@@ -25,6 +25,7 @@ import (
 	"context"
 	"errors"
 
+	"github.com/ambulando/yellowcard-sdk/fees"
 	"github.com/ambulando/yellowcard-sdk/internal/transport"
 	"github.com/ambulando/yellowcard-sdk/payments"
 	"github.com/ambulando/yellowcard-sdk/receives"
@@ -46,6 +47,7 @@ type Client struct {
 	Receives      *receives.Service
 	Payments      *payments.Service
 	Sends         *sends.Service
+	Fees          *fees.Service
 }
 
 // New creates a new YellowCard API client. It returns an error, and no client,
@@ -73,6 +75,7 @@ func New(apiKey, secretKey string, opts ...Option) (*Client, error) {
 	c.Receives = receives.NewService(hc)
 	c.Payments = payments.NewService(hc)
 	c.Sends = sends.NewService(hc)
+	c.Fees = fees.NewService(hc)
 	return c, nil
 }
 
