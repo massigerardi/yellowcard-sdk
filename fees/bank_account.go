@@ -54,8 +54,11 @@ type BankAccount struct {
 // Nigeria. Callers compare AccountName with the expected account holder
 // before submitting a payout or send. A missing required field returns a
 // *shared.ValidationError (match it with errors.As), and no request is sent
-// then. An HTTP error returns *shared.APIError. The SDK never caches
-// resolutions; every call sends a request.
+// then. An HTTP error returns *shared.APIError. An account that cannot be
+// resolved returns *shared.APIError with code ResolveAccountError (HTTP 400),
+// which shared.IsValidation matches, as documented in errors-api.md; the
+// sandbox resolves every account, so this path is not sandbox-verified
+// (CD-51). The SDK never caches resolutions; every call sends a request.
 func (s *Service) ResolveBankAccount(ctx context.Context, params BankAccountResolveParams) (*BankAccount, error) {
 	if err := params.validate(); err != nil {
 		return nil, err

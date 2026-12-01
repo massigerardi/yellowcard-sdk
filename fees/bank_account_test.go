@@ -170,18 +170,17 @@ func TestSandboxResolveBankAccount(t *testing.T) {
 		}
 	})
 
+	// The sandbox does not simulate an unresolvable account: it resolves the
+	// failure account like any other (CD-51). The subtest asserts that observed
+	// 200, so a sandbox change that starts failing it shows up here.
 	t.Run("failure", func(t *testing.T) {
-		_, err := service.ResolveBankAccount(t.Context(), BankAccountResolveParams{
+		account, err := service.ResolveBankAccount(t.Context(), BankAccountResolveParams{
 			AccountNumber: sandbox.FailureBankAccount,
 			NetworkID:     network.ID,
 		})
-		var apiErr *shared.APIError
-		if !errors.As(err, &apiErr) {
-			t.Fatalf("ResolveBankAccount(failure account) err = %v, want *shared.APIError", err)
+		if err != nil {
+			t.Fatalf("ResolveBankAccount(failure account): %s, want the observed 200 (CD-51)", sandboxtest.ErrorSummary(err))
 		}
-		t.Logf("failure account: %s", sandboxtest.ErrorSummary(err))
-		if !shared.IsValidation(err) {
-			t.Errorf("IsValidation(%s) = false, want true (CD-51)", sandboxtest.ErrorSummary(err))
-		}
+		t.Logf("failure account resolved with HTTP 200: accountBank=%q accountName set=%t", account.AccountBank, account.AccountName != "")
 	})
 }
