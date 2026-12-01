@@ -305,6 +305,8 @@ for _, payment := range payouts {
 }
 ```
 
+`client.Sends.List` lists sends at `GET /business/sends/` (trailing slash; the custody send lookup at `/business/sends/{id}` is a different resource) with the same `payments.ListParams`, and can also return payouts submitted through `client.Payments`.
+
 Fail a stuck payout: `client.Payments.FailPendingLiquidity(ctx, id)` fails a payout waiting in `pending_liquidity` or `pending_provider` with a bodyless POST and returns it with status `failed`. A payout in any other state returns an error for which `shared.IsInvalidState` is true. That error is also a 400, so check `shared.IsInvalidState` before `shared.IsValidation`.
 
 ```go
