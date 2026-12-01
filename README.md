@@ -583,6 +583,18 @@ as above:
 go run ./examples/sends
 ```
 
+The Fees example gets the send fee config for NG/NGN bank, quotes a Sell of
+100 USDT on TRC20 for NGN through the first active NG withdraw channel, and
+resolves the sandbox success bank account on the first active NG bank network.
+For the resolution it prints the bank and only whether the account holder was
+resolved, never the name. It only targets the sandbox, is read-only and
+creates nothing. Run it from the repository root, with `.env.test` filled in
+as above:
+
+```bash
+go run ./examples/fees
+```
+
 ### Sandbox test values
 
 The `sandbox` package exports YellowCard's documented sandbox simulation values:
