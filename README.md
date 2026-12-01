@@ -23,6 +23,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
 | `.../webhooks` | Webhooks: `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (no `Client` needed) |
+| `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
 
@@ -484,6 +485,30 @@ case event.Event.IsCustody():
 The legacy `PAYMENT.*` and `COLLECTION.*` names are deprecated constants (`shared.EventTypePaymentComplete`, `shared.EventTypeCollectionFailed`, ...) that the helpers do not match, because an account set to receive both formats gets each event twice.
 
 YellowCard signs no timestamp, so a valid delivery can be replayed: make handlers idempotent and re-fetch the payment, send or receive before acting on it.
+
+### Testing your webhook handler
+
+`webhooktest.NewRequest` builds a signed delivery from a `webhooktest.Event`, ready to serve to your handler in a test:
+
+```go
+func TestWebhook(t *testing.T) {
+    request := webhooktest.NewRequest(t, webhooktest.Event{
+        ID:         "pay-1",
+        SequenceID: "seq-1",
+        Status:     shared.StatusComplete,
+        APIKey:     apiKeyID,
+        Event:      shared.EventTypeSendComplete,
+        ExecutedAt: time.Now(),
+    }, secret)
+    recorder := httptest.NewRecorder()
+    handler.ServeHTTP(recorder, request)
+    if recorder.Code != http.StatusOK {
+        t.Fatalf("status = %d, want 200", recorder.Code)
+    }
+}
+```
+
+For a payload `Event` does not model, such as a custody event, set the `X-YC-Signature` header to `webhooktest.Sign(body, secret)` over your raw body bytes.
 
 ## Error handling
 

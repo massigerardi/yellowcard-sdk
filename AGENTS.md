@@ -61,6 +61,7 @@ Variables already set in the environment take precedence over `.env.test`.
   | `shared` | `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` and its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the shared enums, `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment` |
   | `referencedata`, `receives`, `payments`, `sends`, `fees` | One `Service` each, with its own request and response types and API paths |
   | `webhooks` | `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (no network) |
+  | `webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for callers' webhook handler tests; imports only `shared` |
   | `internal/transport` | The signed HTTP client (`transport.Client`): signing, redirect refusal, the response size cap, `*shared.APIError` building and its redaction |
   | `internal/payout` | The payout core (`payout.Core`) behind `payments.Service` and `sends.Service`, set up only by the path roots those packages own |
   | `internal/request` | `PathSegment`, `EnumViolations` and the shared list query encoder |
@@ -71,8 +72,9 @@ Variables already set in the environment take precedence over `.env.test`.
   `internal/transport` imports only `shared`. `internal/payout` imports only
   `shared`, `internal/transport` and internal helpers. Service packages import
   only `shared` and `internal/...`, except that `sends` imports `payments` for
-  `payments.SubmitParams`. Only `examples/...` and external `_test` packages
-  import the root package.
+  `payments.SubmitParams`. `webhooks/webhooktest` imports only `shared` (not
+  `webhooks`, the root package or `internal/...`). Only `examples/...` and
+  external `_test` packages import the root package.
 - One shared transport (`internal/transport`). `yellowcard.New` builds one
   `*transport.Client` and passes it to each service's
   `NewService(client *transport.Client) *Service`. Services are the only layer
