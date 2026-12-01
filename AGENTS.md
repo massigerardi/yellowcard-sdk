@@ -112,8 +112,8 @@ Variables already set in the environment take precedence over `.env.test`.
   `<Action>Params` (`payments.SubmitParams`, `receives.ListParams`). Other
   resources keep `<Resource><Action>Params` (`referencedata.RateListParams`).
   Responses: singular nouns (`shared.Payment`, `receives.Collection`).
-- Don't repeat the package name in a type name (`receives.Recipient`, not
-  `receives.ReceiveRecipient`).
+- Don't repeat the package name in a type name (`receives.Recipient`,
+  `payments.Sender`).
 - Wallets-as-a-Service types use the `Custody` prefix (`CustodySend`,
   `CustodyStatus`) so they never collide with fiat Sends.
 - Enum constants are prefixed with their type (`StatusComplete`,
