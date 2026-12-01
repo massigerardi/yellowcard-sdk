@@ -62,7 +62,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [ ] **PAY-02**: Developer can submit a payment (`POST /business/payments`) with the generic request type and a required `sequenceId`. Spec-required fields and the amount xor localAmount rule are validated locally.
 - [x] **PAY-03**: Developer can get a payment by ID or by sequence ID (`GET /business/payments/{id}`, `/business/payments/sequence-id/{id}`). A 404 maps to `IsNotFound`.
 - [ ] **PAY-04**: Developer can accept or deny a payment (`POST /business/payments/{id}/accept|deny`), getting the updated `*Payment`.
-- [ ] **PAY-05**: Developer can fail a payment stuck in `PENDING_LIQUIDITY` or `PENDING_PROVIDER` (`POST /business/payments/{id}/fail-pending-liquidity`).
+- [x] **PAY-05**: Developer can fail a payment stuck in `PENDING_LIQUIDITY` or `PENDING_PROVIDER` (`POST /business/payments/{id}/fail-pending-liquidity`).
 - [x] **PAY-06**: Developer can list payments with date, paging and sort filters (`GET /business/payments/`, `payments` envelope). The godoc documents the 24-hour default window and the both-dates rule.
 - [ ] **PAY-07**: Developer can run `examples/payments` (submit, get, accept) against the sandbox.
 
@@ -213,7 +213,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | PAY-02 | Phase 4 | Pending |
 | PAY-03 | Phase 4 | Complete |
 | PAY-04 | Phase 4 | Pending |
-| PAY-05 | Phase 4 | Pending |
+| PAY-05 | Phase 4 | Complete |
 | PAY-06 | Phase 4 | Complete |
 | PAY-07 | Phase 4 | Pending |
 | SND-01 | Phase 4 | Pending |
