@@ -13,6 +13,8 @@ import (
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/ambulando/yellowcard-sdk/shared"
 )
 
 // sdkVersion is the SDK version sent in the User-Agent. REL-06 sets the
@@ -106,6 +108,9 @@ func (c *Client) Do(ctx context.Context, method, path string, body, out any) err
 
 	respBody, err := readResponseBody(resp.Body)
 	if err != nil {
+		if statusMayBeProcessed(resp.StatusCode) {
+			return &shared.UnreadableResponseError{StatusCode: resp.StatusCode, Err: err}
+		}
 		return err
 	}
 
@@ -115,10 +120,16 @@ func (c *Client) Do(ctx context.Context, method, path string, body, out any) err
 
 	if out != nil && len(respBody) > 0 {
 		if err := json.Unmarshal(respBody, out); err != nil {
-			return fmt.Errorf("yellowcard: decode response: %w", err)
+			return &shared.UnreadableResponseError{StatusCode: resp.StatusCode, Err: fmt.Errorf("yellowcard: decode response: %w", err)}
 		}
 	}
 	return nil
+}
+
+// statusMayBeProcessed reports whether a response with status may come from a
+// request the server processed: a 2xx, or a 5xx (CD-47).
+func statusMayBeProcessed(status int) bool {
+	return (status >= 200 && status < 300) || status >= 500
 }
 
 // readResponseBody reads at most maxResponseBytes from body and returns an

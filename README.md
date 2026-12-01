@@ -21,7 +21,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../receives` | Receives: Africa collections (`client.Receives`), `SubmitParams`, `ListParams` and `Collection` |
 | `.../payments` | Payouts under `/business/payments` (`client.Payments`), `SubmitParams` and `ListParams` |
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
-| `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
+| `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
 
 You reach every service through the `Client` fields; import a service package
@@ -140,7 +140,7 @@ if err != nil {
 fmt.Println(collection.ID, collection.Status)
 ```
 
-Look a receive up by its collection ID with `Get`, or by the `sequenceId` you submitted it with using `GetBySequenceID`. After a timeout or 5xx on submit, call `GetBySequenceID` before resubmitting, so you never create the receive twice. A receive that does not exist returns an error for which `shared.IsNotFound` is true.
+Look a receive up by its collection ID with `Get`, or by the `sequenceId` you submitted it with using `GetBySequenceID`. After a timeout or 5xx on submit, call `GetBySequenceID` before resubmitting, so you never create the receive twice (see Recovering after a failed create). A receive that does not exist returns an error for which `shared.IsNotFound` is true.
 
 ```go
 collection, err := client.Receives.Get(ctx, id)
@@ -151,7 +151,7 @@ fmt.Println(collection.SequenceID, collection.Status)
 
 collection, err = client.Receives.GetBySequenceID(ctx, "order-12345")
 if shared.IsNotFound(err) {
-    // the submit never reached YellowCard: resubmit with the same sequenceId
+    // not found yet: follow Recovering after a failed create before you resubmit
 }
 ```
 
@@ -397,6 +397,53 @@ if errors.As(err, &validationErr) {
     fmt.Println(validationErr.Field, validationErr.Message)
 }
 ```
+
+### Recovering after a failed create
+
+The SDK never retries a request and never sends an idempotency header, so one call sends one request. When `client.Payments.Submit`, `client.Sends.Submit` or `client.Receives.Submit` returns an error, call `shared.ShouldLookUpBeforeResubmit(err)`:
+
+- `false`: the request was rejected (a 4xx, 429 included, or a local `*shared.ValidationError`) or never sent (a dial or DNS failure). Fix the request or give up.
+- `true`: a timeout, a cancellation, a connection lost after it was established, a 5xx, or a 2xx or 5xx response whose body could not be read or decoded. The server may have created the resource. Look it up with the matching `GetBySequenceID` (`client.Payments.GetBySequenceID`, `client.Sends.GetBySequenceID` or `client.Receives.GetBySequenceID`), up to 5 times 2 seconds apart on a fresh context, because a lookup straight after a create can miss and the original context may be the one that just expired.
+  - A found resource is the one you created: adopt it. For a payout, check that its amount and destination match your params, then accept it if it is still `pending_approval` and its `ExpiresAt` has not passed.
+  - Any other lookup error means the outcome is still unknown: try the lookup again later.
+  - Only when every attempt returns `shared.IsNotFound`, resubmit with the same `sequenceId`, never a new one. The API rejects a second payout submit that reuses a `sequenceId` with a 400 `PaymentValidationError` and keeps the first payout (CD-48), so this resubmit cannot pay twice. A 400 on it can mean the first submit did create the payout: look it up again before you treat the payout as failed.
+
+```go
+payment, err := client.Payments.Submit(ctx, params)
+if shared.ShouldLookUpBeforeResubmit(err) {
+    // ctx may be the one that just expired: look up on a fresh context
+    lookupCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), time.Minute)
+    defer cancel()
+    payment, err = findPayoutBySequenceID(lookupCtx, client, params.SequenceID)
+    if shared.IsNotFound(err) {
+        payment, err = client.Payments.Submit(lookupCtx, params) // same sequenceId, never a new one
+    }
+}
+
+// findPayoutBySequenceID looks the payout up to 5 times, 2 seconds apart, and
+// returns on the first answer other than not-found.
+func findPayoutBySequenceID(ctx context.Context, client *yellowcard.Client, sequenceID string) (*shared.Payment, error) {
+    const attempts = 5
+    var err error
+    for attempt := range attempts {
+        if attempt > 0 {
+            select {
+            case <-ctx.Done():
+                return nil, ctx.Err()
+            case <-time.After(2 * time.Second):
+            }
+        }
+        var payment *shared.Payment
+        payment, err = client.Payments.GetBySequenceID(ctx, sequenceID)
+        if !shared.IsNotFound(err) {
+            return payment, err // found, or still unknown: never resubmit on it
+        }
+    }
+    return nil, err
+}
+```
+
+The same loop works with `client.Sends.GetBySequenceID` and `client.Receives.GetBySequenceID`. The sandbox rejected a repeated `sequenceId` on a payments submit, and sends share the same payout core. What a receives submit does with a repeated `sequenceId` has not been probed (CD-48).
 
 ## Configuration options
 
