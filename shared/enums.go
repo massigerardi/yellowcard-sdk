@@ -40,12 +40,6 @@ const (
 	StatusDocumentCompleted        Status = "document_completed"
 )
 
-// EventType is the name of a webhook event, uppercase and dotted
-// (RECEIVE.COMPLETE) as on webhooks-api.md and events-api.md (CD-11). It is an
-// open set: unknown values decode unchanged and are never normalized. The
-// event constants (SEND.*, RECEIVE.*, CUSTODY.*) are added by WHK-03.
-type EventType string
-
 // ChannelType is the kind of payment channel. It is an open set: unknown
 // values decode unchanged and are never normalized. Values come from
 // reference/get-channels.md, reference/submit-send-africa.md,
