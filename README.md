@@ -22,7 +22,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../payments` | Payouts under `/business/payments` (`client.Payments`), `SubmitParams` and `ListParams` |
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
-| `.../webhooks` | Webhooks: `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (no `Client` needed) |
+| `.../webhooks` | Webhooks: `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (no `Client` needed) |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
 
@@ -408,7 +408,40 @@ err := client.Do(ctx, http.MethodGet, "/business/account", nil, &out)
 
 ## Verifying webhooks
 
-YellowCard signs each webhook delivery in the `X-YC-Signature` header. Verify it with `webhooks.VerifyWebhookSignature` over the body bytes exactly as received, before any JSON decoding, using the API secret key of the key that signed the delivery:
+YellowCard signs each webhook delivery in the `X-YC-Signature` header with the API secret key of the key named in the payload's `apiKey` field. Mount `webhooks.WebhookHandler` to verify, parse and pass on each delivery:
+
+```go
+http.Handle("/webhooks/yellowcard", webhooks.WebhookHandler(
+    webhooks.StaticSecret(apiKeyID, secret),
+    func(ctx context.Context, event *webhooks.WebhookEvent) error {
+        log.Printf("%s %s %s", event.Event, event.ID, event.Status)
+        return nil
+    },
+))
+```
+
+The handler reads at most 1 MiB, looks up the secret for the payload's `apiKey`, verifies the signature over the exact body bytes, parses the event and calls your function with the request context. It responds:
+
+| Status | When |
+|--------|------|
+| `200` | Your function returned `nil` |
+| `401` | The body is not a JSON object, the `apiKey` is unknown, or the signature does not match |
+| `413` | The body is larger than 1 MiB |
+| `400` | The body could not be read, or a verified body could not be parsed |
+| `500` | Your function returned an error, so YellowCard can retry |
+
+Internally triggered events are signed by the account's oldest `api_write` key, so a receiver may need several secrets. A `webhooks.SecretLookup` serves them all:
+
+```go
+secrets := map[string]string{firstKeyID: firstSecret, secondKeyID: secondSecret}
+lookup := func(apiKeyID string) (string, bool) {
+    secret, ok := secrets[apiKeyID]
+    return secret, ok
+}
+http.Handle("/webhooks/yellowcard", webhooks.WebhookHandler(lookup, handle))
+```
+
+For your own handler, verify with `webhooks.VerifyWebhookSignature` over the body bytes exactly as received, before any JSON decoding, then parse with `webhooks.ParseWebhookEvent`:
 
 ```go
 http.HandleFunc("/webhooks/yellowcard", func(w http.ResponseWriter, r *http.Request) {
