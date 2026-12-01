@@ -45,6 +45,7 @@ All notable changes to this project are documented in this file. The format is b
 - `Fees.ResolveBankAccount` resolves a bank account to its account holder (`POST /business/details/bank`) with `fees.BankAccountResolveParams` (`accountNumber` and `networkId` required and checked locally with `*ValidationError`; optional `accountName` and `accountBank` sent only when set), decoding `fees.BankAccount` with `accountNumber`, `accountName` and `accountBank`.
 - `examples/fees`, a runnable read-only sandbox example that gets the fee config, a quote and a bank account resolution.
 - `webhooks.VerifyWebhookSignature` verifies an incoming webhook delivery: the standard-base64 HMAC-SHA256 of the raw body bytes, keyed with the API secret, compared in constant time with the `X-YC-Signature` header value (CD-12, pending a captured sandbox delivery). A mismatch, including an empty header, returns the sentinel `webhooks.ErrInvalidSignature`; an empty secret returns a different error.
+- `webhooks.ParseWebhookEvent` parses a verified delivery body into a `webhooks.WebhookEvent` (`ID`, `SequenceID`, `Status`, `APIKey`, `Event`, `ErrorCode`, `ExecutedAt` and the full payload in `Raw`). Unknown fields and custody payloads decode without error, and `ExecutedAt` accepts an ISO-8601 string or Unix milliseconds.
 
 ### Changed
 
