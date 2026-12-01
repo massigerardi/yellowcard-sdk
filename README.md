@@ -188,6 +188,10 @@ for _, collection := range collections {
 }
 ```
 
+### Payments and sends
+
+`client.Payments` covers payouts under `/business/payments`, and `client.Sends` covers the Africa payouts of the Sends docs section under `/business/send`, listed at `/business/sends/`. The spec documents both identically, so they share one implementation. Every payout response decodes into `yellowcard.Payment`, which holds every documented field, with money as `Amount`, times as `Timestamp` and status as `Status`. `Sender` is a `CustomerDetails` and `Destination` is a `FiatAccount`, the same types `Collection` uses. `Payment` never carries the partner API key that some raw payout responses include, so don't log raw payout responses.
+
 ### Account balances
 
 `ListAccountBalances` returns the partner's available balances, and each `Available` is an exact decimal `Amount`.

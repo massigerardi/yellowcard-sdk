@@ -22,10 +22,18 @@ const userAgent = "yellowcard-sdk-go/" + sdkVersion
 const maxResponseBytes = 10 << 20
 
 type httpClient struct {
+	credentials *credentials
+	baseURL     string
+	http        *http.Client
+}
+
+// credentials holds the API key and secret key behind a pointer. fmt cannot
+// call httpClient.String through an unexported field, and for a bad verb
+// such as %s on a service struct it prints the *httpClient raw; the pointer
+// makes that print an address instead of the credentials (FND-11).
+type credentials struct {
 	apiKey    string
 	secretKey string
-	baseURL   string
-	http      *http.Client
 }
 
 // newHTTPClient copies cfg.httpClient so that redirects can be refused without
@@ -34,10 +42,9 @@ func newHTTPClient(apiKey, secretKey string, cfg *config) *httpClient {
 	httpCopy := *cfg.httpClient
 	httpCopy.CheckRedirect = refuseRedirect
 	return &httpClient{
-		apiKey:    apiKey,
-		secretKey: secretKey,
-		baseURL:   cfg.baseURL,
-		http:      &httpCopy,
+		credentials: &credentials{apiKey: apiKey, secretKey: secretKey},
+		baseURL:     cfg.baseURL,
+		http:        &httpCopy,
 	}
 }
 
@@ -74,7 +81,7 @@ func (c *httpClient) do(ctx context.Context, method, path string, body, out any)
 	req.Header.Set("User-Agent", userAgent)
 	timestamp := time.Now().UTC().Format(timestampLayout)
 	req.Header.Set("X-YC-Timestamp", timestamp)
-	req.Header.Set("Authorization", "YcHmacV1 "+c.apiKey+":"+sign(c.secretKey, timestamp, req.Method, req.URL.EscapedPath(), bodyBytes))
+	req.Header.Set("Authorization", "YcHmacV1 "+c.credentials.apiKey+":"+sign(c.credentials.secretKey, timestamp, req.Method, req.URL.EscapedPath(), bodyBytes))
 
 	resp, err := c.http.Do(req)
 	if err != nil {

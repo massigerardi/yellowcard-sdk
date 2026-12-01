@@ -31,13 +31,13 @@ func TestCollection_DecodesEveryDocumentedProperty(t *testing.T) {
 	if err := decoder.Decode(&collection); err != nil {
 		t.Fatal(err)
 	}
-	checkCollectionLeaves(t, reflect.ValueOf(collection), "")
+	checkDocumentedLeaves(t, reflect.ValueOf(collection), "", collectionZeroExampleLeaves)
 
 	var object map[string]any
 	if err := json.Unmarshal(raw, &object); err != nil {
 		t.Fatal(err)
 	}
-	checkCollectionKeys(t, reflect.TypeFor[Collection](), object, "")
+	checkDocumentedKeys(t, reflect.TypeFor[Collection](), object, "", collectionUndocumentedKeys)
 }
 
 func TestCollection_DecodesVerbatimExample(t *testing.T) {
@@ -215,11 +215,11 @@ func TestCollection_DecodesEmptyAndNullObjects(t *testing.T) {
 				name string
 				zero bool
 			}{
-				{"Recipient", collection.Recipient == CollectionRecipient{}},
-				{"Source", collection.Source == CollectionSource{}},
+				{"Recipient", reflect.ValueOf(collection.Recipient).IsZero()},
+				{"Source", reflect.ValueOf(collection.Source).IsZero()},
 				{"BankInfo", collection.BankInfo == CollectionBankInfo{}},
 				{"TravelRuleData", collection.TravelRuleData == CollectionTravelRuleData{}},
-				{"MetaData", collection.MetaData == CollectionMetaData{}},
+				{"MetaData", reflect.ValueOf(collection.MetaData).IsZero()},
 				{"Amount", collection.Amount.IsZero()},
 				{"CreatedAt", collection.CreatedAt.IsZero()},
 			}
