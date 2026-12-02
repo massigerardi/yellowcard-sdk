@@ -736,6 +736,26 @@ as above:
 go run ./examples/fees
 ```
 
+The Webhooks example has two modes. By default it creates a webhook on an
+example.com URL, lists the registrations, pauses the new webhook with a
+partial update and deletes it, printing only IDs, states and active flags. It
+only targets the sandbox, and each run creates and deletes one registration.
+With `serve` it listens on `http://localhost:8080/webhooks/yellowcard`,
+verifies each delivery with the secret key from `.env.test`, and logs the
+event type, ID, sequence ID and status of each verified delivery. To receive
+real sandbox deliveries, expose port 8080 through a tunnel and register its
+public HTTPS URL with `client.Webhooks.Create` (see
+[Webhook registrations](#webhook-registrations)). Run it from the repository
+root, with `.env.test` filled in as above:
+
+```bash
+go run ./examples/webhooks
+```
+
+```bash
+go run ./examples/webhooks serve
+```
+
 ### Sandbox test values
 
 The `sandbox` package exports YellowCard's documented sandbox simulation values:
