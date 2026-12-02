@@ -56,6 +56,7 @@ All notable changes to this project are documented in this file. The format is b
 - `Webhooks.Delete` deletes a webhook by ID (`DELETE /business/webhooks/{id}`, the ID escaped into the path). An empty, `.` or `..` ID is rejected locally with `*ValidationError`, and any 2xx is success with the response body ignored (CD-34).
 - `examples/webhooks`, a runnable sandbox example that creates, lists, pauses and deletes a webhook registration, and with `serve` runs a local `WebhookHandler` that verifies and logs deliveries.
 - `Client.Vaults` (`vaults.Service`) and `Vaults.Create`, which creates a custody vault (`POST /business/vaults`) with `vaults.CreateParams` (`name` required, checked locally with `*ValidationError`) and returns the created `vaults.Vault`.
+- `Vaults.List` lists the partner's custody vaults (`GET /business/vaults`, decoding the `vaults` envelope) as `[]vaults.Vault`.
 
 ### Changed
 

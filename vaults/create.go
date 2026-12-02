@@ -16,7 +16,8 @@ type CreateParams struct {
 	Name string `json:"name"`
 }
 
-// Vault is a custody vault as returned by POST /business/vaults.
+// Vault is a custody vault as returned by POST /business/vaults and, inside
+// the vaults envelope, by GET /business/vaults.
 type Vault struct {
 	ID        string `json:"id"`
 	PartnerID string `json:"partnerId"`
