@@ -51,7 +51,7 @@ func TestVaultsService_List(t *testing.T) {
 // TestVault_JSONTagsMatchSpec compares the keys of the fixture's single vault
 // with the Vault json tags exactly. encoding/json matches keys
 // case-insensitively, so the decode test alone misses a tag whose case
-// changed.
+// changed. The get-vaults spec documents no assets, so Assets is skipped.
 func TestVault_JSONTagsMatchSpec(t *testing.T) {
 	data, err := os.ReadFile(testkit.Path(t, "testdata", "spec", "get-vaults.json"))
 	if err != nil {
@@ -66,7 +66,7 @@ func TestVault_JSONTagsMatchSpec(t *testing.T) {
 	if len(envelope.Vaults) != 1 {
 		t.Fatalf("len(vaults) = %d, want 1", len(envelope.Vaults))
 	}
-	testkit.CheckDocumentedKeys(t, reflect.TypeFor[Vault](), envelope.Vaults[0], "", nil)
+	testkit.CheckDocumentedKeys(t, reflect.TypeFor[Vault](), envelope.Vaults[0], "", map[string]bool{"Assets": true})
 }
 
 func TestVaultsService_List_APIError(t *testing.T) {

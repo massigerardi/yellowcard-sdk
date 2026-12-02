@@ -16,12 +16,15 @@ type CreateParams struct {
 	Name string `json:"name"`
 }
 
-// Vault is a custody vault as returned by POST /business/vaults and, inside
-// the vaults envelope, by GET /business/vaults.
+// Vault is a custody vault as returned by POST /business/vaults, inside the
+// vaults envelope by GET /business/vaults, and by
+// GET /business/vaults/{vaultId}. Only Get fills Assets; the other responses
+// leave it nil (the CD-31 union-type precedent).
 type Vault struct {
-	ID        string `json:"id"`
-	PartnerID string `json:"partnerId"`
-	Name      string `json:"name"`
+	ID        string  `json:"id"`
+	PartnerID string  `json:"partnerId"`
+	Name      string  `json:"name"`
+	Assets    []Asset `json:"assets"`
 }
 
 // validate reports a missing Name as a *shared.ValidationError. It checks
