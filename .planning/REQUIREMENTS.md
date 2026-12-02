@@ -99,7 +99,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 - [x] **VLT-01**: Developer can create a vault by name (`POST /business/vaults`).
 - [x] **VLT-02**: Developer can list vaults (`GET /business/vaults`, `vaults` envelope).
-- [ ] **VLT-03**: Developer can get a vault's details (`GET /business/vaults/{vaultId}`), with each asset's available and pending balances decoded from strings as `Amount`, plus its deposit address.
+- [x] **VLT-03**: Developer can get a vault's details (`GET /business/vaults/{vaultId}`), with each asset's available and pending balances decoded from strings as `Amount`, plus its deposit address.
 - [ ] **VLT-04**: Developer can get the crypto configuration (`GET /business/vaults/config`): supported tokens, address regex and memo requirement.
 - [ ] **VLT-05**: Developer can generate a deposit address for a vault and token (`POST /business/addresses`).
 - [ ] **VLT-06**: Developer can run `examples/vaults` against the sandbox.
@@ -238,7 +238,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | WHK-11 | Phase 6 | Complete |
 | VLT-01 | Phase 7 | Complete |
 | VLT-02 | Phase 7 | Complete |
-| VLT-03 | Phase 7 | Pending |
+| VLT-03 | Phase 7 | Complete |
 | VLT-04 | Phase 7 | Pending |
 | VLT-05 | Phase 7 | Pending |
 | VLT-06 | Phase 7 | Pending |
