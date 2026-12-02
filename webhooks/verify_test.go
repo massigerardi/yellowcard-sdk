@@ -2,18 +2,30 @@ package webhooks
 
 import (
 	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"os"
 	"strings"
 	"testing"
 
+	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
 	"github.com/ambulando/yellowcard-sdk/internal/testkit"
 )
 
 // nonCanonicalVector is the vector whose body has spaces and unordered keys,
 // so json.Marshal of its decoded map gives different bytes.
 const nonCanonicalVector = "receive-failed-spaced-unordered"
+
+// sandboxDeliveryKeyPlaceholder stands in for the key ID in the captured
+// sandbox delivery's apiKey, so the repository holds no key ID.
+const sandboxDeliveryKeyPlaceholder = "{{YC_API_KEY}}"
+
+// sandboxDeliveryKeySHA256 is the hex SHA-256 of the key ID that signed the
+// captured sandbox delivery. It tells that key apart from others without
+// committing the key ID.
+const sandboxDeliveryKeySHA256 = "e99933b6f1b5fd287a5813cd5c86adc7e41dc8c316820b5d5994c8fa66d21a76"
 
 type webhookVector struct {
 	Name      string `json:"name"`
@@ -49,6 +61,22 @@ func findWebhookVector(t *testing.T, name string) webhookVector {
 	return webhookVector{}
 }
 
+// loadSandboxDeliveryVector loads the delivery captured from the sandbox
+// (CD-12). Its Secret is empty: the vector holds no secret, and its body's
+// apiKey is sandboxDeliveryKeyPlaceholder.
+func loadSandboxDeliveryVector(t *testing.T) webhookVector {
+	t.Helper()
+	data, err := os.ReadFile(testkit.Path(t, "testdata", "signing", "webhook-sandbox-delivery.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var vector webhookVector
+	if err := json.Unmarshal(data, &vector); err != nil {
+		t.Fatal(err)
+	}
+	return vector
+}
+
 func assertInvalidSignature(t *testing.T, err error) {
 	t.Helper()
 	if !errors.Is(err, ErrInvalidSignature) {
@@ -63,6 +91,26 @@ func TestVerifyWebhookSignature_KnownAnswerVectors(t *testing.T) {
 				t.Errorf("VerifyWebhookSignature = %v, want nil", err)
 			}
 		})
+	}
+}
+
+// TestSandboxVerifyWebhookSignature verifies the delivery captured from the
+// sandbox with the secret of the key that signed it, which pins the digest to
+// YellowCard's (CD-12). It puts YC_API_KEY back in place of the placeholder,
+// sends no request, and skips when .env.test holds a different key.
+func TestSandboxVerifyWebhookSignature(t *testing.T) {
+	apiKey, secretKey := sandboxtest.Credentials(t)
+	keyHash := sha256.Sum256([]byte(apiKey))
+	if hex.EncodeToString(keyHash[:]) != sandboxDeliveryKeySHA256 {
+		t.Skip("sandbox test: the captured delivery was signed by a different key than YC_API_KEY; it verifies only with that key's .env.test")
+	}
+	vector := loadSandboxDeliveryVector(t)
+	if strings.Count(vector.Body, sandboxDeliveryKeyPlaceholder) != 1 {
+		t.Fatalf("captured delivery body must hold the placeholder %s exactly once", sandboxDeliveryKeyPlaceholder)
+	}
+	body := strings.Replace(vector.Body, sandboxDeliveryKeyPlaceholder, apiKey, 1)
+	if err := VerifyWebhookSignature([]byte(body), vector.Signature, secretKey); err != nil {
+		t.Errorf("VerifyWebhookSignature = %v, want nil", err)
 	}
 }
 
