@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-12-02T09:02:19.502Z",
+  "phase": "6",
+  "phase_name": "Webhooks",
+  "phase_dir": null,
+  "plan": null,
+  "task": 10,
+  "total_tasks": 11,
+  "status": "paused",
+  "completed_tasks": [
+    {"id": "WHK-01..09", "name": "Verify, parse, route, handler, webhooktest, List/Create/Update/Delete (jobs 049-057)", "status": "done", "commit": "2052590"},
+    {"id": "WHK-10", "name": "Digest confirmed as HMAC-SHA256 from a real sandbox delivery; vector with {{YC_API_KEY}} placeholder (job 058)", "status": "done", "commit": "d2c1ee1"}
+  ],
+  "remaining_tasks": [
+    {"id": "WHK-11", "name": "examples/webhooks (manage registrations, serve verifying handler)", "status": "not_started"}
+  ],
+  "blockers": [],
+  "async_jobs": [],
+  "human_actions_pending": [
+    {"action": "Copy .env.test into the WHK-11 worktree right after /factory next creates it", "context": "Agents cannot copy it; sandbox runs block without it", "blocking": true},
+    {"action": "Optionally rotate the sandbox API key", "context": "Job 058's first attempt committed the key ID on a branch that was rewritten and never pushed; main history is clean, but the old commits were unreachable local objects", "blocking": false},
+    {"action": "Keep `tunnel` and `run-apps` out of git", "context": "`tunnel` holds a Pinggy access token; they were staged in the main checkout during job 058 and then unstaged", "blocking": false}
+  ],
+  "decisions": [
+    {"decision": "Webhook signature is HMAC-SHA256 of the raw body keyed with the API secret, base64 (CD-12 verified)", "rationale": "Two real sandbox deliveries matched only HMAC-SHA256", "phase": "6"},
+    {"decision": "Committed sandbox delivery uses a {{YC_API_KEY}} placeholder; the sandbox test substitutes YC_API_KEY from .env.test and skips when the key's SHA-256 differs", "rationale": "User required the key ID not to be in the repo", "phase": "6"},
+    {"decision": "SecretLookup is func(ctx, apiKeyID) (secret, ok, err); lookup error or nil args answer 500", "rationale": "User rework on job 052", "phase": "6"},
+    {"decision": "Keep Webhook-prefixed names; registration type is webhooks.Registration", "rationale": "User approved job 049 as is", "phase": "6"}
+  ],
+  "uncommitted_files": [" M factory/backlog.md"],
+  "next_action": "Run /factory next (claims WHK-11, examples/webhooks); copy .env.test into the new worktree immediately",
+  "context_notes": "Phase 6 is built by the factory skill, one requirement per job; there is no .planning/phases/06-* directory and STATE.md's position fields are stale. All factory jobs 044-058 are merged locally; nothing is pushed. After WHK-11, Phase 6 is complete; next roadmap phase is 7 (Wallets as a Service)."
+}
