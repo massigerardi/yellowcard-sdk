@@ -810,6 +810,19 @@ go run ./examples/webhooks
 go run ./examples/webhooks serve
 ```
 
+The Vaults example prints the custody crypto config (each token's networks
+with their memo flag and address regex), tries to create a vault, lists the
+vaults, and prints the chosen vault's assets and its `USDT_TRC20` deposit
+address. The sandbox currently answers vault creation with HTTP 500
+`InternalServerError`, so the example prints that and falls back to the first
+listed vault. A repeat run returns the same deposit address. It only targets
+the sandbox, and each run tries to create one vault, which cannot be deleted.
+Run it from the repository root, with `.env.test` filled in as above:
+
+```bash
+go run ./examples/vaults
+```
+
 ### Sandbox test values
 
 The `sandbox` package exports YellowCard's documented sandbox simulation values:
