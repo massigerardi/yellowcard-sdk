@@ -23,7 +23,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
 | `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
-| `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `Service.Get`, `Service.GetConfig`, `CreateParams`, `Vault` and `Asset` |
+| `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `Service.Get`, `Service.GetConfig`, `Service.GenerateAddress`, `CreateParams`, `AddressGenerateParams`, `Vault`, `Asset` and `Address` |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment`, `CryptoChannel` and `CryptoChannelNetwork` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
@@ -476,6 +476,16 @@ for _, token := range tokens {
         fmt.Printf("%s on %s: address must match %s, memo required %t\n", token.Code, name, network.AddressRegex, network.RequiresMemo)
     }
 }
+```
+
+`client.Vaults.GenerateAddress` returns the deposit address for a token in a vault as `vaults.Address`. `VaultID` and `Token` are required, and the token is `CURRENCY_NETWORK`, such as `USDT_TRC20`. It generates the address on the first call and returns the existing one on repeat calls, so calling it again is safe:
+
+```go
+address, err := client.Vaults.GenerateAddress(ctx, vaults.AddressGenerateParams{VaultID: vaultID, Token: "USDT_TRC20"})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Printf("deposit %s to %s\n", address.Token, address.Address)
 ```
 
 ### Any endpoint
