@@ -23,9 +23,9 @@ The root package builds the client, and each docs section has its own package:
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
 | `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
-| `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `Service.Get`, `CreateParams`, `Vault` and `Asset` |
+| `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `Service.Get`, `Service.GetConfig`, `CreateParams`, `Vault` and `Asset` |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
-| `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
+| `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment`, `CryptoChannel` and `CryptoChannelNetwork` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
 
 You reach every service through the `Client` fields; import a service package
@@ -461,6 +461,20 @@ if err != nil {
 }
 for _, asset := range vault.Assets {
     fmt.Printf("%s: available %s, pending %s, deposit to %s\n", asset.ID, asset.Available, asset.Pending, asset.DepositAddress)
+}
+```
+
+`client.Vaults.GetConfig` returns the cryptocurrencies custody supports as `[]shared.CryptoChannel`. Each token's `Networks` map is keyed by network name; check a destination address against the network's `AddressRegex`, and send a memo or tag when `RequiresMemo` is true:
+
+```go
+tokens, err := client.Vaults.GetConfig(ctx)
+if err != nil {
+    log.Fatal(err)
+}
+for _, token := range tokens {
+    for name, network := range token.Networks {
+        fmt.Printf("%s on %s: address must match %s, memo required %t\n", token.Code, name, network.AddressRegex, network.RequiresMemo)
+    }
 }
 ```
 

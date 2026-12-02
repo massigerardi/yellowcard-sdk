@@ -85,7 +85,7 @@ func TestReferenceDataService_ListCryptoChannels(t *testing.T) {
 	if !found {
 		t.Fatalf("Networks[%q] missing; keys: %v", "TRC20", channel.Networks)
 	}
-	wantNetwork := CryptoChannelNetwork{
+	wantNetwork := shared.CryptoChannelNetwork{
 		Activities:      []string{"send"},
 		AddressRegex:    "^T[1-9A-HJ-NP-Za-km-z]{33}$",
 		ChainCurrencyID: "tron-trx",
@@ -113,7 +113,7 @@ func TestCryptoChannel_DecodesTrueFlagsAndFractionalLimits(t *testing.T) {
 		`"networks":{"XRPL":{"network":"XRPL","enabled":true,"requiresMemo":true,"widgetEnabled":false},` +
 		`"XLM":{"network":"XLM","enabled":true,"requiresMemo":true,"widgetEnabled":false}},` +
 		`"buyMinLocal":{"NGN":1000.25},"sellMaxLocal":{"NGN":"1000000.5"}}`
-	var channel CryptoChannel
+	var channel shared.CryptoChannel
 	if err := json.Unmarshal([]byte(body), &channel); err != nil {
 		t.Fatal(err)
 	}

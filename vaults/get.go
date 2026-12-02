@@ -29,8 +29,8 @@ type Asset struct {
 // then. An HTTP error returns *shared.APIError. An unknown vault ID returns an
 // error for which shared.IsNotFound is true (sandbox: HTTP 404
 // VaultNotFoundError, CD-36). The ID is escaped with no special case, so the
-// ID "config" routes to the Asset Config endpoint instead (CD-35). The SDK
-// never caches vaults.
+// ID "config" routes to the Asset Config endpoint instead; use GetConfig for
+// that (CD-35). The SDK never caches vaults.
 func (s *Service) Get(ctx context.Context, vaultID string) (*Vault, error) {
 	segment, err := request.PathSegment("vaultId", vaultID)
 	if err != nil {
