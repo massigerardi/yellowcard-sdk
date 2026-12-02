@@ -91,13 +91,18 @@ func TestVaultsService_Create_APIError(t *testing.T) {
 // TestSandboxCreateVault creates a vault with a unique sdk-test- name and
 // checks that the sandbox returns an ID, a partner ID and the sent name. The
 // docs offer no way to delete a vault, so each run leaves one sdk-test- vault
-// in the sandbox account.
+// in the sandbox account. The sandbox answers every valid create with HTTP 500
+// InternalServerError, so the test skips on that response (CD-53).
 func TestSandboxCreateVault(t *testing.T) {
 	client := sandboxtest.Client(t)
 	sandboxtest.RequireWrite(t)
 
 	name := sandboxtest.UniqueSequenceID(t)
 	vault, err := NewService(client).Create(t.Context(), CreateParams{Name: name})
+	var apiErr *shared.APIError
+	if errors.As(err, &apiErr) && apiErr.StatusCode == http.StatusInternalServerError && apiErr.Code == "InternalServerError" {
+		t.Skip("sandbox test: the sandbox answers every valid vault create with HTTP 500 InternalServerError (CD-53)")
+	}
 	if err != nil {
 		t.Fatalf("Create: %v", err)
 	}
