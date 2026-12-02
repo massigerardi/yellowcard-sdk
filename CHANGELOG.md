@@ -58,6 +58,7 @@ All notable changes to this project are documented in this file. The format is b
 - `Client.Vaults` (`vaults.Service`) and `Vaults.Create`, which creates a custody vault (`POST /business/vaults`) with `vaults.CreateParams` (`name` required, checked locally with `*ValidationError`) and returns the created `vaults.Vault`.
 - `Vaults.List` lists the partner's custody vaults (`GET /business/vaults`, decoding the `vaults` envelope) as `[]vaults.Vault`.
 - `Vaults.Get` gets a custody vault by ID (`GET /business/vaults/{vaultId}`) with its `Assets` (`vaults.Asset`: `ID`, `Available` and `Pending` as `Amount` decoded from strings, `DepositAddress`). An empty, `.` or `..` ID is rejected locally with `*ValidationError`, and an unknown ID matches `IsNotFound`.
+- `Vaults.GetConfig` gets the custody crypto configuration (`GET /business/vaults/config`) as `[]shared.CryptoChannel`, with each network's `AddressRegex` and `RequiresMemo`. It decodes the documented bare JSON array and the object keyed by array index that the sandbox returns, in index order (CD-35).
 
 ### Changed
 
@@ -77,6 +78,7 @@ All notable changes to this project are documented in this file. The format is b
 - Receives moved to `receives` (breaking): `yellowcard.ReceivesService` → `receives.Service`, `yellowcard.ReceiveSubmitParams` → `receives.SubmitParams`, `yellowcard.ReceiveRecipient` → `receives.Recipient`, `yellowcard.ReceiveSource` → `receives.Source`, `yellowcard.ReceiveListParams` → `receives.ListParams`, `yellowcard.ReceiveSettlementInfo` → `receives.SettlementInfo`, `yellowcard.Collection` → `receives.Collection`, `yellowcard.CollectionBankInfo` → `receives.CollectionBankInfo` and `yellowcard.CollectionTravelRuleData` → `receives.CollectionTravelRuleData`.
 - Payments moved to `payments` (breaking): `yellowcard.PaymentsService` → `payments.Service`, `yellowcard.PaymentSubmitParams` → `payments.SubmitParams`, `yellowcard.PaymentSender` → `payments.Sender`, `yellowcard.PaymentDestination` → `payments.Destination` and `yellowcard.PaymentListParams` → `payments.ListParams`.
 - Sends moved to `sends` (breaking): `yellowcard.SendsService` → `sends.Service`, whose `Submit` takes `payments.SubmitParams`.
+- `referencedata.CryptoChannel` and `referencedata.CryptoChannelNetwork` moved to `shared` (breaking): `referencedata.CryptoChannel` → `shared.CryptoChannel` and `referencedata.CryptoChannelNetwork` → `shared.CryptoChannelNetwork`, unchanged in fields and JSON tags. `ReferenceData.ListCryptoChannels` now returns `[]shared.CryptoChannel`.
 
 ### Fixed
 
