@@ -55,6 +55,7 @@ All notable changes to this project are documented in this file. The format is b
 - The webhook digest is confirmed against a real sandbox delivery: YellowCard signs `X-YC-Signature` with the standard-base64 HMAC-SHA256 of the raw body keyed with the API secret, as `webhooks.VerifyWebhookSignature` already computes (CD-12). The captured delivery is the vector `testdata/signing/webhook-sandbox-delivery.json`, checked by the sandbox-gated `TestSandboxVerifyWebhookSignature`.
 - `Webhooks.Delete` deletes a webhook by ID (`DELETE /business/webhooks/{id}`, the ID escaped into the path). An empty, `.` or `..` ID is rejected locally with `*ValidationError`, and any 2xx is success with the response body ignored (CD-34).
 - `examples/webhooks`, a runnable sandbox example that creates, lists, pauses and deletes a webhook registration, and with `serve` runs a local `WebhookHandler` that verifies and logs deliveries.
+- `Client.Vaults` (`vaults.Service`) and `Vaults.Create`, which creates a custody vault (`POST /business/vaults`) with `vaults.CreateParams` (`name` required, checked locally with `*ValidationError`) and returns the created `vaults.Vault`.
 
 ### Changed
 

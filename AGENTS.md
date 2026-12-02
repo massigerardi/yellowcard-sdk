@@ -61,6 +61,7 @@ Variables already set in the environment take precedence over `.env.test`.
   | `shared` | `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` and its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the shared enums, `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment` |
   | `referencedata`, `receives`, `payments`, `sends`, `fees` | One `Service` each, with its own request and response types and API paths |
   | `webhooks` | A `Service` for webhook registration management (`List`, `Create`, `CreateParams`, `Update`, `UpdateParams`, `Delete`, `Registration`), plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries, which send no request |
+  | `vaults` | A `Service` for the Wallets as a Service - Vaults section: `Create`, `CreateParams`, `Vault` |
   | `webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for callers' webhook handler tests; imports only `shared` |
   | `internal/transport` | The signed HTTP client (`transport.Client`): signing, redirect refusal, the response size cap, `*shared.APIError` building and its redaction |
   | `internal/payout` | The payout core (`payout.Core`) behind `payments.Service` and `sends.Service`, set up only by the path roots those packages own |
