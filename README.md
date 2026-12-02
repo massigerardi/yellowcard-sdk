@@ -23,7 +23,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
 | `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
-| `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `CreateParams` and `Vault` |
+| `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `Service.Get`, `CreateParams`, `Vault` and `Asset` |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
@@ -447,6 +447,21 @@ vault, err := client.Vaults.Create(ctx, vaults.CreateParams{Name: "Treasury Vaul
 
 ```go
 list, err := client.Vaults.List(ctx)
+```
+
+`client.Vaults.Get` returns one vault by ID with its `Assets`. Each `vaults.Asset` carries its `Available` and `Pending` balances as `shared.Amount` (the API sends them as strings) and its `DepositAddress`. An unknown vault ID returns an error that matches `shared.IsNotFound`:
+
+```go
+vault, err = client.Vaults.Get(ctx, vaultID)
+if shared.IsNotFound(err) {
+    log.Fatal("vault not found")
+}
+if err != nil {
+    log.Fatal(err)
+}
+for _, asset := range vault.Assets {
+    fmt.Printf("%s: available %s, pending %s, deposit to %s\n", asset.ID, asset.Available, asset.Pending, asset.DepositAddress)
+}
 ```
 
 ### Any endpoint
