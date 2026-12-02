@@ -174,7 +174,10 @@ after the body has been fully read.
   has only per-property `example` values, the fixture is assembled from exactly
   those values, with nothing invented.
 - Signing vectors live in `testdata/signing/`, with `generate.sh` as
-  provenance.
+  provenance. `webhook-sandbox-delivery.json` is a delivery captured from the
+  sandbox, holds no secret (its `apiKey` is a `{{YC_API_KEY}}` placeholder the
+  test replaces from `.env.test`), is verified only by the sandbox-gated
+  `TestSandboxVerifyWebhookSignature`, and has its provenance recorded in CD-12.
 - Routes are a `map[string]fakeserver.Route` keyed exactly `METHOD /escaped/path`,
   with no query and a significant trailing slash. Each route has a status and
   a fixture path relative to `testdata/`.

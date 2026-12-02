@@ -22,8 +22,8 @@ var ErrInvalidSignature = errors.New("yellowcard: invalid webhook signature")
 // of the key that signed the delivery.
 //
 // The scheme is the standard-base64 HMAC-SHA256 of rawBody keyed with secret,
-// compared in constant time (CD-12, pending confirmation against a sandbox
-// delivery). YellowCard signs no timestamp, so a valid delivery can be
+// compared in constant time, confirmed against a real sandbox delivery
+// (CD-12). YellowCard signs no timestamp, so a valid delivery can be
 // replayed: make handlers idempotent and re-fetch the resource before acting.
 func VerifyWebhookSignature(rawBody []byte, signatureHeader string, secret string) error {
 	if secret == "" {

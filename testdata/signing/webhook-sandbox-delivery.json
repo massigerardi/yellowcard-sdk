@@ -1,0 +1,5 @@
+{
+  "name": "sandbox-receive-pending-approval-2026-12-02",
+  "body": "{\"id\":\"929ecc13-681a-5f1c-95d4-e25dc633547e\",\"sequenceId\":\"example-2PPUGTOSFVCXKBRW62BBTA4HIE\",\"status\":\"pending_approval\",\"apiKey\":\"{{YC_API_KEY}}\",\"event\":\"RECEIVE.PENDING_APPROVAL\",\"executedAt\":1796200077057}",
+  "signature": "zhN1SSVDIcluNRiMS+0tuW8aBkqzA/T4p/dgkTnvnpQ="
+}

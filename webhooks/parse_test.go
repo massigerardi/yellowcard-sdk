@@ -170,3 +170,17 @@ func TestParseWebhookEvent_RawIsCopy(t *testing.T) {
 		t.Errorf("Raw = %s, want the original fixture bytes", event.Raw)
 	}
 }
+
+func TestParseWebhookEvent_CapturedSandboxDelivery(t *testing.T) {
+	vector := loadSandboxDeliveryVector(t)
+	event, err := ParseWebhookEvent([]byte(vector.Body))
+	if err != nil {
+		t.Fatalf("ParseWebhookEvent = %v, want nil", err)
+	}
+	if event.Event == "" {
+		t.Error("Event is empty")
+	}
+	if event.APIKey == "" {
+		t.Error("APIKey is empty")
+	}
+}
