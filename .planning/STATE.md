@@ -86,6 +86,6 @@ Items acknowledged and deferred at milestone close, most recent first:
 
 ## Session Continuity
 
-Last session: 2026-11-30T16:13:51.353Z
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-payments-sends/04-CONTEXT.md
+Last session: 2026-12-02
+Stopped at: Session resumed; Phase 6 (factory-driven) at 9/11, proceeding to WHK-10 / WHK-11 via /factory next
+Resume file: .planning/.continue-here.md
