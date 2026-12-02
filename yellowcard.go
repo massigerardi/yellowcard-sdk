@@ -2,7 +2,8 @@
 // a crypto exchange and payment platform serving African markets.
 //
 // The services live in their own packages: referencedata, receives, payments,
-// sends, fees and webhooks. Errors, Amount, Timestamp and the enums live in shared.
+// sends, fees, webhooks and vaults. Errors, Amount, Timestamp and the enums live
+// in shared.
 //
 // Usage:
 //
@@ -31,6 +32,7 @@ import (
 	"github.com/ambulando/yellowcard-sdk/receives"
 	"github.com/ambulando/yellowcard-sdk/referencedata"
 	"github.com/ambulando/yellowcard-sdk/sends"
+	"github.com/ambulando/yellowcard-sdk/vaults"
 	"github.com/ambulando/yellowcard-sdk/webhooks"
 )
 
@@ -50,6 +52,7 @@ type Client struct {
 	Sends         *sends.Service
 	Fees          *fees.Service
 	Webhooks      *webhooks.Service
+	Vaults        *vaults.Service
 }
 
 // New creates a new YellowCard API client. It returns an error, and no client,
@@ -79,6 +82,7 @@ func New(apiKey, secretKey string, opts ...Option) (*Client, error) {
 	c.Sends = sends.NewService(hc)
 	c.Fees = fees.NewService(hc)
 	c.Webhooks = webhooks.NewService(hc)
+	c.Vaults = vaults.NewService(hc)
 	return c, nil
 }
 

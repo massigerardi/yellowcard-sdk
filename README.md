@@ -23,6 +23,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
 | `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
+| `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `CreateParams` and `Vault` |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData` and `Payment` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
@@ -432,6 +433,14 @@ registration, err = client.Webhooks.Update(ctx, webhooks.UpdateParams{
 
 ```go
 err = client.Webhooks.Delete(ctx, registration.ID)
+```
+
+### Vaults
+
+`client.Vaults.Create` creates a custody vault and returns the created `vaults.Vault`. `Name` is required, and the API accepts 2 to 255 characters. Dedicate each vault to one end user and keep the vault ID to user mapping on your side: on account-based and memo-based chains every asset and deposit address in a vault shares one owner.
+
+```go
+vault, err := client.Vaults.Create(ctx, vaults.CreateParams{Name: "Treasury Vault"})
 ```
 
 ### Any endpoint
