@@ -57,6 +57,7 @@ All notable changes to this project are documented in this file. The format is b
 - `examples/webhooks`, a runnable sandbox example that creates, lists, pauses and deletes a webhook registration, and with `serve` runs a local `WebhookHandler` that verifies and logs deliveries.
 - `Client.Vaults` (`vaults.Service`) and `Vaults.Create`, which creates a custody vault (`POST /business/vaults`) with `vaults.CreateParams` (`name` required, checked locally with `*ValidationError`) and returns the created `vaults.Vault`.
 - `Vaults.List` lists the partner's custody vaults (`GET /business/vaults`, decoding the `vaults` envelope) as `[]vaults.Vault`.
+- `Vaults.Get` gets a custody vault by ID (`GET /business/vaults/{vaultId}`) with its `Assets` (`vaults.Asset`: `ID`, `Available` and `Pending` as `Amount` decoded from strings, `DepositAddress`). An empty, `.` or `..` ID is rejected locally with `*ValidationError`, and an unknown ID matches `IsNotFound`.
 
 ### Changed
 
