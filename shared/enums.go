@@ -40,6 +40,35 @@ const (
 	StatusDocumentCompleted        Status = "document_completed"
 )
 
+// IsTerminal reports whether s is terminal: YellowCard moves the transaction
+// no further unless the caller makes a new request. It is true for complete,
+// failed, denied, expired, cancelled, refunded, refund_failed, rejected,
+// settlement_complete and settlement_failed. A complete receive can still be
+// refunded, a refund_failed receive can be refunded again, and a cancelled
+// receive is refunded if a payment arrives late. Unknown values, including
+// differently cased spellings, return false (CD-56).
+func (s Status) IsTerminal() bool {
+	switch s {
+	case StatusComplete, StatusFailed, StatusDenied, StatusExpired,
+		StatusCancelled, StatusRefunded, StatusRefundFailed, StatusRejected,
+		StatusSettlementComplete, StatusSettlementFailed:
+		return true
+	}
+	return false
+}
+
+// IsPendingAction reports whether s is pending action: YellowCard waits for
+// the caller to Accept or Deny. It is true only for pending_approval, which
+// expires after 5 minutes (10 in the sandbox) if unanswered. Unknown values,
+// including differently cased spellings, return false (CD-56).
+func (s Status) IsPendingAction() bool {
+	switch s {
+	case StatusPendingApproval:
+		return true
+	}
+	return false
+}
+
 // ChannelType is the kind of payment channel. It is an open set: unknown
 // values decode unchanged and are never normalized. Values come from
 // reference/get-channels.md, reference/submit-send-africa.md,
