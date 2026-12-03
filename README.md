@@ -24,8 +24,9 @@ The root package builds the client, and each docs section has its own package:
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
 | `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
 | `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `Service.Get`, `Service.GetConfig`, `Service.GenerateAddress`, `CreateParams`, `AddressGenerateParams`, `Vault`, `Asset` and `Address` |
+| `.../transactions` | Wallets as a Service - Transactions: custody sends (`client.Transactions`), `Service.CreateSend`, `CustodySendCreateParams`, `CustodyDestination` and `CustodySenderDetails` |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
-| `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment`, `CryptoChannel` and `CryptoChannelNetwork` |
+| `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`, `CustodyStatus`, `CustodyDestinationType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment`, `CryptoChannel`, `CryptoChannelNetwork` and `CustodyTransaction` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
 
 You reach every service through the `Client` fields; import a service package
@@ -487,6 +488,26 @@ if err != nil {
 }
 fmt.Printf("deposit %s to %s\n", address.Token, address.Address)
 ```
+
+### Custody sends
+
+`client.Transactions.CreateSend` sends crypto out of a vault (`POST /business/sends`) and returns the created `shared.CustodyTransaction`. `Token` is `CURRENCY_NETWORK`, `Amount` is in token units (not USD), `VaultID` is the source vault, and `Token`, `Amount`, `Destination.Type`, `VaultID` and `SequenceID` are required. An INTERNAL send moves crypto to another vault and needs `Destination.VaultID`:
+
+```go
+transaction, err := client.Transactions.CreateSend(ctx, transactions.CustodySendCreateParams{
+    Token:       "USDT_TRC20",
+    Amount:      shared.Amount{Decimal: decimal.RequireFromString("25.5")},
+    Destination: transactions.CustodyDestination{Type: shared.CustodyDestinationTypeInternal, VaultID: destinationVaultID},
+    VaultID:     sourceVaultID,
+    SequenceID:  "send-2026-000123",
+})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Printf("send %s is %s\n", transaction.ID, transaction.Status)
+```
+
+An EXTERNAL send needs `Destination.Address` (plus `Destination.DestinationTag` on memo networks), `CountryCode`, `TravelRuleData` and `SenderDetails`, and a USD_BALANCE send needs `SenderDetails`; a set `SenderDetails` needs `FirstName`, `LastName` and `Country`. A missing field returns joined `*shared.ValidationError` values before any request is sent. EXTERNAL and USD_BALANCE sends also need YellowCard's travel-rule setup on your account to succeed. `SequenceID` is your idempotency key: the SDK never generates it and never retries, so after a timeout or a 5xx, look the send up before you resubmit.
 
 ### Any endpoint
 

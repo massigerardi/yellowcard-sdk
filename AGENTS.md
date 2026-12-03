@@ -58,10 +58,11 @@ Variables already set in the environment take precedence over `.env.test`.
   | Package | Holds |
   |---|---|
   | root `yellowcard` | `Client`, `New`, `Client.Do`, the options and the base URL constants. Wiring only. |
-  | `shared` | `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` and its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the shared enums, `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment`, `CryptoChannel`, `CryptoChannelNetwork` |
+  | `shared` | `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` and its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the shared enums, `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment`, `CryptoChannel`, `CryptoChannelNetwork`, `CustodyTransaction`, `CustodyStatus`, `CustodyDestinationType` |
   | `referencedata`, `receives`, `payments`, `sends`, `fees` | One `Service` each, with its own request and response types and API paths |
   | `webhooks` | A `Service` for webhook registration management (`List`, `Create`, `CreateParams`, `Update`, `UpdateParams`, `Delete`, `Registration`), plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries, which send no request |
   | `vaults` | A `Service` for the Wallets as a Service - Vaults section: `Create`, `CreateParams`, `List`, `Get`, `GetConfig`, `GenerateAddress`, `AddressGenerateParams`, `Vault`, `Asset`, `Address` |
+  | `transactions` | A `Service` for the Wallets as a Service - Transactions section: `CreateSend`, `CustodySendCreateParams`, `CustodyDestination`, `CustodySenderDetails` |
   | `webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for callers' webhook handler tests; imports only `shared` |
   | `internal/transport` | The signed HTTP client (`transport.Client`): signing, redirect refusal, the response size cap, `*shared.APIError` building and its redaction |
   | `internal/payout` | The payout core (`payout.Core`) behind `payments.Service` and `sends.Service`, set up only by the path roots those packages own |
