@@ -119,7 +119,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **EXT-02**: Developer can import a `sandbox` package that exports the documented magic test values (success and failure bank accounts, momo numbers per country code, crypto addresses per network, refund markers). It is clearly named and documented as sandbox-only, and the SDK's own sandbox tests use it.
 - [x] **EXT-03**: Developer can iterate every page of a list with `iter.Seq2` helpers: offset paging for payments, sends and receives, and cursor paging for custody transactions. The paging behaviour is first confirmed in the sandbox and recorded in `docs/CONTRACT-DECISIONS.md`.
 - [x] **EXT-04**: Developer can use a retry-recovery helper and the README recipe: after a timeout or 5xx on a create call, look the resource up with `GetBySequenceID` before resubmitting. The SDK itself never retries.
-- [ ] **EXT-05**: Africa corridor rules that the spec states explicitly are checked locally on payments, sends and receives, for example Nigerian retail requiring an additional ID and South Africa and Côte d'Ivoire receives requiring `redirectUrl`. Each rule has a test and cites its spec source.
+- [x] **EXT-05**: Africa corridor rules that the spec states explicitly are checked locally on payments, sends and receives, for example Nigerian retail requiring an additional ID and South Africa and Côte d'Ivoire receives requiring `redirectUrl`. Each rule has a test and cites its spec source.
 
 ### Release
 
@@ -252,7 +252,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | EXT-02 | Phase 2 | Complete |
 | EXT-03 | Phase 8 | Complete |
 | EXT-04 | Phase 4 | Complete |
-| EXT-05 | Phase 8 | Pending |
+| EXT-05 | Phase 8 | Complete |
 | REL-01 | Phase 9 | Pending |
 | REL-02 | Phase 9 | Pending |
 | REL-03 | Phase 9 | Pending |
