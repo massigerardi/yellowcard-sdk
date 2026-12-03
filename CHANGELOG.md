@@ -68,6 +68,7 @@ All notable changes to this project are documented in this file. The format is b
 - `examples/transactions`, a runnable sandbox example that estimates a USDT_TRC20 send fee, sends 1 USDT_TRC20 between two vaults, gets the send and lists the source vault's custody transactions.
 - `Status.IsTerminal`, `Status.IsPendingAction` and `CustodyStatus.IsTerminal` classify a status as terminal (no further moves without a new caller request) or pending action (`pending_approval`, waiting for Accept or Deny); unknown or differently cased values return false (CD-56).
 - `Payments.All`, `Sends.All`, `Receives.All` and `Transactions.All` range over every page of their list as an `iter.Seq2[item, error]`, fetching each page lazily. The payout and receive lists page by offset, advancing `startAt` by the items each page returned and ending on the first empty page; `Transactions.All` follows `NextCursor` until it is empty. The first error is yielded once and ends the walk, with no retry (CD-57).
+- Africa corridor checks (CD-58): `payments.SubmitParams.Validate`, and so `Payments.Submit` and `Sends.Submit`, requires `sender.additionalIdType` and `sender.additionalIdNumber` for a retail (or unset) sender with country NG; `receives.SubmitParams.Validate` requires `recipient.additionalIdType` and `recipient.additionalIdNumber` for a retail payer with country NG, `redirectUrl` when `country` is ZA or CI, and a leading `+` on a momo `source.accountNumber`. Each is a `*ValidationError` returned before any request.
 
 ### Changed
 
