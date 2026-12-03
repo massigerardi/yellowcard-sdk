@@ -1,6 +1,6 @@
 // Package transactions covers the Wallets as a Service - Transactions section
 // of the YellowCard API docs: custody (crypto) sends out of the partner's
-// vaults. Integrators reach it through yellowcard.Client.Transactions. It is
+// vaults and their network fee estimates. Integrators reach it through yellowcard.Client.Transactions. It is
 // distinct from the fiat payouts of the sends package.
 package transactions
 

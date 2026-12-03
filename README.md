@@ -24,7 +24,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
 | `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
 | `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `Service.Get`, `Service.GetConfig`, `Service.GenerateAddress`, `CreateParams`, `AddressGenerateParams`, `Vault`, `Asset` and `Address` |
-| `.../transactions` | Wallets as a Service - Transactions: custody sends (`client.Transactions`), `Service.CreateSend`, `Service.GetSend`, `CustodySendCreateParams`, `CustodyDestination` and `CustodySenderDetails` |
+| `.../transactions` | Wallets as a Service - Transactions: custody sends and their fee estimates (`client.Transactions`), `Service.CreateSend`, `Service.GetSend`, `Service.EstimateSendFee`, `CustodySendCreateParams`, `CustodyDestination`, `CustodySenderDetails`, `CustodySendFeeEstimateParams` and `CustodySendFee` |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`, `CustodyStatus`, `CustodyDestinationType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment`, `CryptoChannel`, `CryptoChannelNetwork` and `CustodyTransaction` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
@@ -517,6 +517,20 @@ if err != nil {
     log.Fatal(err)
 }
 fmt.Printf("send %s is %s\n", transaction.ID, transaction.Status)
+```
+
+`client.Transactions.EstimateSendFee` estimates the network fee of a custody send (`POST /business/sends/fee`) and returns a `transactions.CustodySendFee`. `Token` is required; `Amount` is optional, in token units, and omitted when nil. `GasFee` is an estimate in the network's native asset named by `GasToken` (for example `TRX`), and the fee charged at send time can differ, so keep a buffer of the gas token in the vault:
+
+```go
+sendAmount := shared.Amount{Decimal: decimal.RequireFromString("25.5")}
+fee, err := client.Transactions.EstimateSendFee(ctx, transactions.CustodySendFeeEstimateParams{
+    Token:  "USDT_TRC20",
+    Amount: &sendAmount,
+})
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Printf("estimated fee %s %s\n", fee.GasFee, fee.GasToken)
 ```
 
 ### Any endpoint

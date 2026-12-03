@@ -63,6 +63,7 @@ All notable changes to this project are documented in this file. The format is b
 - `examples/vaults`, a runnable sandbox example that gets the crypto config, tries to create a vault, lists vaults, gets one and generates its USDT_TRC20 deposit address.
 - `Client.Transactions` (`transactions.Service`) and `Transactions.CreateSend`, which creates a custody send (`POST /business/sends`) to an INTERNAL, EXTERNAL or USD_BALANCE destination with `transactions.CustodySendCreateParams`, `CustodyDestination` and `CustodySenderDetails` (each destination type's required fields checked locally with `*ValidationError`, CD-39) and returns `shared.CustodyTransaction`, with the `CustodyStatus` and `CustodyDestinationType` open-set enums.
 - `Transactions.GetSend` gets a custody send (`GET /business/sends/{id}`, no trailing slash) by its transaction ID or sequence ID and returns `shared.CustodyTransaction`; an unknown ID matches `IsNotFound` (CD-37).
+- `Transactions.EstimateSendFee` estimates the network fee of a custody send (`POST /business/sends/fee`) with `transactions.CustodySendFeeEstimateParams` (`Token` required, optional `*Amount` that must be greater than 0 when set, checked locally with `*ValidationError`) and returns `transactions.CustodySendFee` (`GasFee` as `Amount`, `GasToken`, the network's native asset).
 
 ### Changed
 
