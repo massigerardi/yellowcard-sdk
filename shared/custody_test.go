@@ -59,3 +59,53 @@ func TestCustodyTransaction_DecodesTravelRuleData(t *testing.T) {
 		}
 	}
 }
+
+// TestCustodyTransaction_NetworkFee decodes inline networkFee values: the
+// sandbox sends "" on custody receives, which leaves NetworkFee nil like null
+// and an absent key (CD-54), while sends carry decimal strings.
+func TestCustodyTransaction_NetworkFee(t *testing.T) {
+	cases := []struct {
+		name string
+		raw  string
+		want string
+	}{
+		{"empty string", `{"id":"a","networkFee":""}`, ""},
+		{"null", `{"id":"a","networkFee":null}`, ""},
+		{"absent", `{"id":"a"}`, ""},
+		{"zero string", `{"id":"a","networkFee":"0.00"}`, "0"},
+		{"decimal string", `{"id":"a","networkFee":"0.000053859"}`, "0.000053859"},
+		{"number", `{"id":"a","networkFee":1.2}`, "1.2"},
+	}
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			var transaction shared.CustodyTransaction
+			if err := json.Unmarshal([]byte(testCase.raw), &transaction); err != nil {
+				t.Fatalf("Unmarshal: %v", err)
+			}
+			if transaction.ID != "a" {
+				t.Errorf("ID = %q, want %q", transaction.ID, "a")
+			}
+			if testCase.want == "" {
+				if transaction.NetworkFee != nil {
+					t.Errorf("NetworkFee = %s, want nil", transaction.NetworkFee)
+				}
+				return
+			}
+			if transaction.NetworkFee == nil || transaction.NetworkFee.String() != testCase.want {
+				t.Errorf("NetworkFee = %v, want %s", transaction.NetworkFee, testCase.want)
+			}
+		})
+	}
+}
+
+// TestCustodyTransaction_InvalidAmountsFail checks that only networkFee
+// accepts "" (CD-54): an invalid networkFee and an empty amount still fail
+// the decode (CD-9).
+func TestCustodyTransaction_InvalidAmountsFail(t *testing.T) {
+	for _, raw := range []string{`{"networkFee":"abc"}`, `{"networkFee":" "}`, `{"amount":""}`} {
+		var transaction shared.CustodyTransaction
+		if err := json.Unmarshal([]byte(raw), &transaction); err == nil {
+			t.Errorf("Unmarshal(%s) = nil error, want an error", raw)
+		}
+	}
+}

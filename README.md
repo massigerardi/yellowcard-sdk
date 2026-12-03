@@ -24,7 +24,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
 | `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
 | `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `Service.Get`, `Service.GetConfig`, `Service.GenerateAddress`, `CreateParams`, `AddressGenerateParams`, `Vault`, `Asset` and `Address` |
-| `.../transactions` | Wallets as a Service - Transactions: custody sends and their fee estimates (`client.Transactions`), `Service.CreateSend`, `Service.GetSend`, `Service.EstimateSendFee`, `CustodySendCreateParams`, `CustodyDestination`, `CustodySenderDetails`, `CustodySendFeeEstimateParams` and `CustodySendFee` |
+| `.../transactions` | Wallets as a Service - Transactions: custody sends, their fee estimates and custody transaction listing (`client.Transactions`), `Service.CreateSend`, `Service.GetSend`, `Service.EstimateSendFee`, `Service.List`, `CustodySendCreateParams`, `CustodyDestination`, `CustodySenderDetails`, `CustodySendFeeEstimateParams`, `CustodySendFee`, `CustodyTransactionListParams`, `CustodyTransactionPage` and `CustodyPagination` |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`, `CustodyStatus`, `CustodyDestinationType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment`, `CryptoChannel`, `CryptoChannelNetwork` and `CustodyTransaction` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
@@ -531,6 +531,31 @@ if err != nil {
     log.Fatal(err)
 }
 fmt.Printf("estimated fee %s %s\n", fee.GasFee, fee.GasToken)
+```
+
+### Custody transactions
+
+`client.Transactions.List` lists custody sends and receives (`GET /business/transactions`, no trailing slash) with `transactions.CustodyTransactionListParams` and returns one `transactions.CustodyTransactionPage`. Only the filters you set are sent. `StartDate` and `EndDate` go out as ISO dates (`2006-01-02`) in the time's own location, so the time of day is dropped (CD-38). The server pages by cursor (15 per page by default, at most 100): pass `page.Pagination.NextCursor` back as `Cursor` with the same filters, and an empty `NextCursor` means the last page:
+
+```go
+params := transactions.CustodyTransactionListParams{
+    VaultID:   vaultID,
+    StartDate: time.Now().AddDate(0, 0, -30),
+    EndDate:   time.Now(),
+}
+for {
+    page, err := client.Transactions.List(ctx, params)
+    if err != nil {
+        log.Fatal(err)
+    }
+    for _, transaction := range page.Transactions {
+        fmt.Printf("%s %s %s %s\n", transaction.ID, transaction.Type, transaction.Status, transaction.Token)
+    }
+    if page.Pagination.NextCursor == "" {
+        break
+    }
+    params.Cursor = page.Pagination.NextCursor
+}
 ```
 
 ### Any endpoint

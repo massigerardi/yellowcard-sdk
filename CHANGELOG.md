@@ -64,6 +64,7 @@ All notable changes to this project are documented in this file. The format is b
 - `Client.Transactions` (`transactions.Service`) and `Transactions.CreateSend`, which creates a custody send (`POST /business/sends`) to an INTERNAL, EXTERNAL or USD_BALANCE destination with `transactions.CustodySendCreateParams`, `CustodyDestination` and `CustodySenderDetails` (each destination type's required fields checked locally with `*ValidationError`, CD-39) and returns `shared.CustodyTransaction`, with the `CustodyStatus` and `CustodyDestinationType` open-set enums.
 - `Transactions.GetSend` gets a custody send (`GET /business/sends/{id}`, no trailing slash) by its transaction ID or sequence ID and returns `shared.CustodyTransaction`; an unknown ID matches `IsNotFound` (CD-37).
 - `Transactions.EstimateSendFee` estimates the network fee of a custody send (`POST /business/sends/fee`) with `transactions.CustodySendFeeEstimateParams` (`Token` required, optional `*Amount` that must be greater than 0 when set, checked locally with `*ValidationError`) and returns `transactions.CustodySendFee` (`GasFee` as `Amount`, `GasToken`, the network's native asset).
+- `Transactions.List` lists custody transactions (`GET /business/transactions`, no trailing slash) with `transactions.CustodyTransactionListParams` (`VaultID`, `StartDate`, `EndDate`, `Token`, `Status`, `SourceVaultID`, `DestinationVaultID`, `SourceAddress`, `DestinationAddress`, `TransactionHash` as `txHash`, `PageSize`, `Cursor`; only set filters are sent, and the dates go out as ISO dates `2006-01-02`, CD-38) and returns one `transactions.CustodyTransactionPage` (`Transactions` as `[]shared.CustodyTransaction`, plus `CustodyPagination` with `PageSize`, `NextCursor` and `Total`). Pass `NextCursor` back as `Cursor` for the next page; an empty `NextCursor` means the last page.
 
 ### Changed
 
@@ -84,6 +85,7 @@ All notable changes to this project are documented in this file. The format is b
 - Payments moved to `payments` (breaking): `yellowcard.PaymentsService` → `payments.Service`, `yellowcard.PaymentSubmitParams` → `payments.SubmitParams`, `yellowcard.PaymentSender` → `payments.Sender`, `yellowcard.PaymentDestination` → `payments.Destination` and `yellowcard.PaymentListParams` → `payments.ListParams`.
 - Sends moved to `sends` (breaking): `yellowcard.SendsService` → `sends.Service`, whose `Submit` takes `payments.SubmitParams`.
 - `referencedata.CryptoChannel` and `referencedata.CryptoChannelNetwork` moved to `shared` (breaking): `referencedata.CryptoChannel` → `shared.CryptoChannel` and `referencedata.CryptoChannelNetwork` → `shared.CryptoChannelNetwork`, unchanged in fields and JSON tags. `ReferenceData.ListCryptoChannels` now returns `[]shared.CryptoChannel`.
+- `shared.CustodyTransaction.NetworkFee` is now `*shared.Amount` (breaking): it is nil when the server sends `networkFee` as `""`, null or not at all, as the sandbox does on custody receives (CD-54). Every other `Amount` field still rejects `""` (CD-9).
 
 ### Fixed
 
