@@ -42,10 +42,10 @@ type SubmitParams struct {
 // Sender is the party on whose behalf a payout is sent.
 //
 // A retail sender (customerType retail or unset) needs Name, Country, Phone,
-// Address, DateOfBirth (MM/DD/YYYY), Email, IDType and IDNumber. A Nigerian
-// retail sender also needs AdditionalIDType BVN with its AdditionalIDNumber;
-// Validate does not check that corridor rule, which EXT-05 owns. An
-// institution needs BusinessID, BusinessName and Email.
+// Address, DateOfBirth (MM/DD/YYYY), Email, IDType and IDNumber. A retail
+// sender with Country NG also needs AdditionalIDType and AdditionalIDNumber
+// (CD-58); Validate checks that both are set, and the server checks the ID
+// type value (BVN). An institution needs BusinessID, BusinessName and Email.
 type Sender struct {
 	Name               string `json:"name,omitempty"`
 	Country            string `json:"country,omitempty"`
@@ -92,9 +92,13 @@ type Destination struct {
 // customerType is retail or unset, and sender.businessId,
 // sender.businessName and sender.email when customerType is institution.
 //
-// Validate leaves the Nigerian additionalIdType BVN rule and every other
-// corridor rule to the server (EXT-05). It does not check amount positivity
-// or the Reason values. The server still enforces all of them.
+// From the Africa corridor rules the spec states (CD-58), Validate requires
+// sender.additionalIdType and sender.additionalIdNumber when sender.country is
+// exactly NG and customerType is retail or unset.
+//
+// Validate leaves the additionalIdType value (BVN), the non-Africa corridor
+// rules, amount positivity and the Reason values to the server, which still
+// enforces all of them.
 func (p SubmitParams) Validate() error {
 	var violations []error
 	violations = append(violations, p.requiredViolations()...)
@@ -104,6 +108,7 @@ func (p SubmitParams) Validate() error {
 	violations = append(violations, p.destinationViolations()...)
 	violations = append(violations, p.customerTypeViolations()...)
 	violations = append(violations, p.senderViolations()...)
+	violations = append(violations, p.nigerianSenderViolations()...)
 	return errors.Join(violations...)
 }
 

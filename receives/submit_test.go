@@ -109,6 +109,11 @@ func TestReceivesService_Submit_InvalidNeverSent(t *testing.T) {
 		{"both amounts", func(params *SubmitParams) { params.Amount = &shared.Amount{Decimal: decimal.NewFromInt(50)} }, "amount"},
 		{"momo without network", func(params *SubmitParams) { params.Source.AccountType = shared.AccountTypeMomo }, "source.networkId"},
 		{"redirectUrl without scheme", func(params *SubmitParams) { params.RedirectURL = "example.com/return" }, "redirectUrl"},
+		{"NG retail payer without additional ID (CD-58)", func(params *SubmitParams) { params.Recipient.AdditionalIDType = "" }, "recipient.additionalIdType"},
+		{"ZA without redirectUrl (CD-58)", func(params *SubmitParams) { params.Country = "ZA" }, "redirectUrl"},
+		{"momo number without leading + (CD-58)", func(params *SubmitParams) {
+			params.Source = Source{AccountType: shared.AccountTypeMomo, AccountNumber: "2348031234567", NetworkID: "20823163-f55c-4fa5-8cdb-d59c5289a137"}
+		}, "source.accountNumber"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
