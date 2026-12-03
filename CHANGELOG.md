@@ -62,6 +62,7 @@ All notable changes to this project are documented in this file. The format is b
 - `Vaults.GenerateAddress` generates, or returns the existing, deposit address for a token in a vault (`POST /business/addresses`) with `vaults.AddressGenerateParams` (`vaultId` and `token` required, checked locally with `*ValidationError`) and returns `vaults.Address` (`Address`, `Token`, `VaultID`).
 - `examples/vaults`, a runnable sandbox example that gets the crypto config, tries to create a vault, lists vaults, gets one and generates its USDT_TRC20 deposit address.
 - `Client.Transactions` (`transactions.Service`) and `Transactions.CreateSend`, which creates a custody send (`POST /business/sends`) to an INTERNAL, EXTERNAL or USD_BALANCE destination with `transactions.CustodySendCreateParams`, `CustodyDestination` and `CustodySenderDetails` (each destination type's required fields checked locally with `*ValidationError`, CD-39) and returns `shared.CustodyTransaction`, with the `CustodyStatus` and `CustodyDestinationType` open-set enums.
+- `Transactions.GetSend` gets a custody send (`GET /business/sends/{id}`, no trailing slash) by its transaction ID or sequence ID and returns `shared.CustodyTransaction`; an unknown ID matches `IsNotFound` (CD-37).
 
 ### Changed
 
