@@ -57,6 +57,19 @@ func TestVaultsService_WiredOnClient(t *testing.T) {
 	}
 }
 
+func TestTransactionsService_WiredOnClient(t *testing.T) {
+	client, err := New("api-key", "secret-key")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if client.Transactions == nil {
+		t.Fatal("Transactions is nil")
+	}
+	if unexportedField(client.Transactions, "client").Pointer() != reflect.ValueOf(client.http).Pointer() {
+		t.Error("Transactions does not share the client's transport")
+	}
+}
+
 func TestPaymentsService_WiredOnClient(t *testing.T) {
 	client, err := New("api-key", "secret-key")
 	if err != nil {
