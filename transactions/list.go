@@ -113,7 +113,8 @@ type CustodyPagination struct {
 // The server pages by cursor, with a default page size of 15 and at most 100.
 // To get the next page, pass Pagination.NextCursor back as Cursor with the
 // same filters. An empty NextCursor (null, absent or empty in the response)
-// means the last page (CD-38). The SDK never iterates pages itself.
+// means the last page (CD-38). To range over every page instead, use
+// Service.All.
 //
 // An HTTP error returns *shared.APIError.
 func (s *Service) List(ctx context.Context, params CustodyTransactionListParams) (*CustodyTransactionPage, error) {
