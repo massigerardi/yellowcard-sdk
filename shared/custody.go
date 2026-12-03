@@ -29,8 +29,9 @@ const (
 )
 
 // CustodyTransaction is a custody (crypto) send or receive transaction, as
-// returned by POST /business/sends (reference/create-send.md) and
-// GET /business/sends/{id} (reference/get-custody-send.md).
+// returned by POST /business/sends (reference/create-send.md),
+// GET /business/sends/{id} (reference/get-custody-send.md) and
+// GET /business/transactions (reference/list-transactions.md).
 //
 // Token is CURRENCY_NETWORK (for example USDT_TRC20), and Type is send or
 // receive. CreatedAt and UpdatedAt are ISO date-time strings (CD-8).
