@@ -96,6 +96,7 @@ All notable changes to this project are documented in this file. The format is b
 - Path segments and queries are escaped.
 - `APIError.StatusCode` always comes from the HTTP response.
 - `%s` and `%q` output of the services no longer prints the API key or secret key.
+- `Transactions.List` (and the other custody transaction responses) decode a comma-grouped `amount` such as `"5,490.00"` (CD-55).
 
 ### Removed
 

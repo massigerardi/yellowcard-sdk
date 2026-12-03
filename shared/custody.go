@@ -1,6 +1,10 @@
 package shared
 
-import "encoding/json"
+import (
+	"bytes"
+	"encoding/json"
+	"regexp"
+)
 
 // CustodyStatus is the lifecycle state of a custody (crypto) send or receive.
 // It is an open set: unknown values decode unchanged and are never
@@ -42,7 +46,8 @@ const (
 // holds the counterparty KYC fields of an EXTERNAL send, keyed as the
 // travel-rule config defines them. NetworkFee is nil when the server sends
 // networkFee as "", null or not at all, as the sandbox does on custody
-// receives (CD-54).
+// receives (CD-54). An amount sent as a comma-grouped string, such as
+// "5,490.00", decodes without the commas (CD-55).
 type CustodyTransaction struct {
 	ID                 string                 `json:"id"`
 	SequenceID         string                 `json:"sequenceId"`
@@ -70,19 +75,34 @@ type CustodyTransaction struct {
 	TravelRuleData     map[string]any         `json:"travelRuleData"`
 }
 
-// UnmarshalJSON decodes a custody transaction. A networkFee of "", null or
-// absent leaves NetworkFee nil (CD-54); any other value must be a valid
-// Amount (CD-9).
+// groupedAmount matches a JSON string holding a comma-grouped decimal, such
+// as "5,490.00" or "-1,234,567.891" (CD-55).
+var groupedAmount = regexp.MustCompile(`^"-?[0-9]{1,3}(,[0-9]{3})+(\.[0-9]+)?"$`)
+
+// UnmarshalJSON decodes a custody transaction. A comma-grouped amount string
+// decodes without the commas (CD-55); any other amount must be a valid Amount
+// (CD-9). A networkFee of "", null or absent leaves NetworkFee nil (CD-54);
+// any other value must be a valid Amount (CD-9).
 func (t *CustodyTransaction) UnmarshalJSON(data []byte) error {
 	type plainTransaction CustodyTransaction
 	var wire struct {
 		plainTransaction
+		Amount     json.RawMessage `json:"amount"`
 		NetworkFee json.RawMessage `json:"networkFee"`
 	}
 	if err := json.Unmarshal(data, &wire); err != nil {
 		return err
 	}
 	*t = CustodyTransaction(wire.plainTransaction)
+	amount := wire.Amount
+	if groupedAmount.Match(amount) {
+		amount = bytes.ReplaceAll(amount, []byte(","), nil)
+	}
+	if len(amount) > 0 {
+		if err := json.Unmarshal(amount, &t.Amount); err != nil {
+			return err
+		}
+	}
 	switch string(wire.NetworkFee) {
 	case "", "null", `""`:
 		return nil

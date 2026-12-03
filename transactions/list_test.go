@@ -125,6 +125,23 @@ func TestTransactionsService_List_LastPage(t *testing.T) {
 	}
 }
 
+// TestTransactionsService_List_GroupedAmount decodes an inline page literal:
+// the sandbox listed a transaction with a comma-grouped amount, which must
+// not fail the whole page (CD-55).
+func TestTransactionsService_List_GroupedAmount(t *testing.T) {
+	body := `{"transactions":[{"id":"a","amount":"5,490.00","networkFee":""}],"pagination":{"pageSize":15,"total":1}}`
+	var page CustodyTransactionPage
+	if err := json.Unmarshal([]byte(body), &page); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	if len(page.Transactions) != 1 {
+		t.Fatalf("got %d transactions, want 1", len(page.Transactions))
+	}
+	if got := page.Transactions[0].Amount.String(); got != "5490" {
+		t.Errorf("Amount = %s, want 5490", got)
+	}
+}
+
 func TestTransactionsService_List_APIError(t *testing.T) {
 	client, server := fakeserver.New(t, map[string]fakeserver.Route{
 		"GET /business/transactions": {Status: http.StatusBadRequest},
@@ -167,6 +184,24 @@ func TestSandboxListCustodyTransactions(t *testing.T) {
 	second := sandboxListPage(t, NewService(client), params, "second page")
 	if len(first.Transactions) > 0 && len(second.Transactions) > 0 && second.Transactions[0].ID == first.Transactions[0].ID {
 		t.Errorf("second page starts with %s, the first page's transaction", second.Transactions[0].ID)
+	}
+}
+
+// TestSandboxListCustodyTransactions_NoFilters lists custody transactions
+// against the sandbox with no filters and the server's default page size,
+// the call that returned a comma-grouped amount (CD-55). It changes no
+// state. It logs only the count and each ID, Status and Token, never
+// PartnerID, EndUserID or TravelRuleData.
+func TestSandboxListCustodyTransactions_NoFilters(t *testing.T) {
+	client := sandboxtest.Client(t)
+
+	page, err := NewService(client).List(t.Context(), CustodyTransactionListParams{})
+	if err != nil {
+		t.Fatalf("List: %s", sandboxtest.ErrorSummary(err))
+	}
+	t.Logf("List: %d transactions", len(page.Transactions))
+	for _, transaction := range page.Transactions {
+		t.Logf("List: ID %s, Status %s, Token %s", transaction.ID, transaction.Status, transaction.Token)
 	}
 }
 
