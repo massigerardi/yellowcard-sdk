@@ -20,6 +20,18 @@ const (
 	CustodyStatusFailed     CustodyStatus = "failed"
 )
 
+// IsTerminal reports whether s is terminal: YellowCard moves the custody
+// transaction no further unless the caller makes a new request. It is true
+// for complete and failed. Unknown values, including differently cased
+// spellings, return false (CD-56).
+func (s CustodyStatus) IsTerminal() bool {
+	switch s {
+	case CustodyStatusComplete, CustodyStatusFailed:
+		return true
+	}
+	return false
+}
+
 // CustodyDestinationType is where a custody send goes: INTERNAL is
 // vault-to-vault, EXTERNAL is an off-platform blockchain address and
 // USD_BALANCE settles into the partner USD balance. It is an open set:
