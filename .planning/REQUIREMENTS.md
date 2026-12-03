@@ -115,7 +115,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Extras
 
-- [ ] **EXT-01**: Developer can call `Status.IsTerminal()`, `Status.IsPendingAction()` and `CustodyStatus.IsTerminal()`, with each status's classification covered by a test.
+- [x] **EXT-01**: Developer can call `Status.IsTerminal()`, `Status.IsPendingAction()` and `CustodyStatus.IsTerminal()`, with each status's classification covered by a test.
 - [x] **EXT-02**: Developer can import a `sandbox` package that exports the documented magic test values (success and failure bank accounts, momo numbers per country code, crypto addresses per network, refund markers). It is clearly named and documented as sandbox-only, and the SDK's own sandbox tests use it.
 - [ ] **EXT-03**: Developer can iterate every page of a list with `iter.Seq2` helpers: offset paging for payments, sends and receives, and cursor paging for custody transactions. The paging behaviour is first confirmed in the sandbox and recorded in `docs/CONTRACT-DECISIONS.md`.
 - [x] **EXT-04**: Developer can use a retry-recovery helper and the README recipe: after a timeout or 5xx on a create call, look the resource up with `GetBySequenceID` before resubmitting. The SDK itself never retries.
@@ -248,7 +248,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | CTX-04 | Phase 7 | Complete |
 | CTX-05 | Phase 8 | Pending |
 | CTX-06 | Phase 7 | Complete |
-| EXT-01 | Phase 8 | Pending |
+| EXT-01 | Phase 8 | Complete |
 | EXT-02 | Phase 2 | Complete |
 | EXT-03 | Phase 8 | Pending |
 | EXT-04 | Phase 4 | Complete |
