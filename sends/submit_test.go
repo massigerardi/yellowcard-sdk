@@ -68,6 +68,7 @@ func TestSendsService_Submit_InvalidNeverSent(t *testing.T) {
 		{"empty destination.networkId", func(params *payments.SubmitParams) { params.Destination.NetworkID = "" }, "destination.networkId"},
 		{"customerType Retail", func(params *payments.SubmitParams) { params.CustomerType = "Retail" }, "customerType"},
 		{"both amounts", func(params *payments.SubmitParams) { params.Amount = &shared.Amount{Decimal: decimal.NewFromInt(10)} }, "amount"},
+		{"NG retail sender without additional ID (CD-58)", func(params *payments.SubmitParams) { params.Sender.AdditionalIDType = "" }, "sender.additionalIdType"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

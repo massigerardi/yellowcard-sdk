@@ -20,10 +20,9 @@ import (
 // Set exactly one of Amount (USD) and LocalAmount (local currency). Presence
 // counts, so a non-nil zero amount is sent as 0.
 //
-// The server requires RedirectURL on hosted-checkout channels, for example in
-// South Africa and Côte d'Ivoire. The SDK does not check that corridor rule
-// (EXT-05); it only checks that a RedirectURL that is set is an absolute http
-// or https URL.
+// RedirectURL is required when Country is ZA or CI (hosted checkout), and a
+// RedirectURL that is set must be an absolute http or https URL; Validate
+// checks both (CD-41, CD-58).
 //
 // Required fields are always sent. Unset optional fields are omitted.
 // DirectSettlement is a *bool so false can be sent explicitly: new(false)
@@ -49,11 +48,12 @@ type SubmitParams struct {
 // Recipient is the payer of a submitted receive: the party that sends
 // funds into the collection.
 //
-// The spec says which fields each customerType needs, and the SDK checks none
-// of them (CD-33). A retail payer needs Name, Country, Phone, Email, Address,
-// DateOfBirth (MM/DD/YYYY), IDType and IDNumber, and a Nigerian retail payer
-// also needs AdditionalIDType and AdditionalIDNumber. An institution needs
-// BusinessName and BusinessID, and Email is recommended.
+// The spec says which fields each customerType needs. A retail payer needs
+// Name, Country, Phone, Email, Address, DateOfBirth (MM/DD/YYYY), IDType and
+// IDNumber, and a retail payer with Country NG also needs AdditionalIDType and
+// AdditionalIDNumber. An institution needs BusinessName and BusinessID, and
+// Email is recommended. The SDK checks only the Nigerian additional ID
+// (CD-58), by presence; the server checks the rest (CD-33).
 type Recipient struct {
 	Name               string `json:"name,omitempty"`
 	Country            string `json:"country,omitempty"`
@@ -100,11 +100,15 @@ type Source struct {
 // http or https RedirectURL when one is set, and the settlementInfo fields of
 // CD-32 when DirectSettlement is true.
 //
-// Validate does not check the recipient fields each customerType needs (see
-// Recipient), the Nigerian additional ID or the institution email
-// (CD-33). Nor does it check that hosted-checkout channels, for example in
-// South Africa and Côte d'Ivoire, have a RedirectURL; EXT-05 owns that
-// corridor rule. The server still enforces all of them.
+// From the Africa corridor rules the spec states (CD-58), Validate also
+// requires recipient.additionalIdType and recipient.additionalIdNumber when
+// recipient.country is exactly NG and customerType is retail, a RedirectURL
+// when country is exactly ZA or CI, and a leading + on a momo
+// source.accountNumber.
+//
+// Validate does not check the other recipient fields each customerType needs
+// (see Recipient), the additional ID type value or the institution email
+// (CD-33). The server still enforces all of them.
 func (p SubmitParams) Validate() error {
 	var violations []error
 	violations = append(violations, p.requiredViolations()...)
@@ -115,6 +119,9 @@ func (p SubmitParams) Validate() error {
 	violations = append(violations, p.momoSourceViolations()...)
 	violations = append(violations, p.redirectURLViolations()...)
 	violations = append(violations, p.settlementViolations()...)
+	violations = append(violations, p.nigerianPayerViolations()...)
+	violations = append(violations, p.hostedCheckoutRedirectViolations()...)
+	violations = append(violations, p.momoNumberFormatViolations()...)
 	return errors.Join(violations...)
 }
 
