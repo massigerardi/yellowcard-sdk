@@ -22,7 +22,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../payments` | Payouts under `/business/payments` (`client.Payments`), `SubmitParams` and `ListParams` |
 | `.../sends` | Fiat sends under `/business/send` (`client.Sends`), which take `payments.SubmitParams` |
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
-| `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
+| `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent`, `WebhookEvent` and `WebhookEvent.CustodyTransaction` for incoming deliveries (deliveries need no `Client`) |
 | `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `Service.Get`, `Service.GetConfig`, `Service.GenerateAddress`, `CreateParams`, `AddressGenerateParams`, `Vault`, `Asset` and `Address` |
 | `.../transactions` | Wallets as a Service - Transactions: custody sends, their fee estimates and custody transaction listing (`client.Transactions`), `Service.CreateSend`, `Service.GetSend`, `Service.EstimateSendFee`, `Service.List`, `Service.All`, `CustodySendCreateParams`, `CustodyDestination`, `CustodySenderDetails`, `CustodySendFeeEstimateParams`, `CustodySendFee`, `CustodyTransactionListParams`, `CustodyTransactionPage` and `CustodyPagination` |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
@@ -676,7 +676,7 @@ http.HandleFunc("/webhooks/yellowcard", func(w http.ResponseWriter, r *http.Requ
 })
 ```
 
-`event.Raw` keeps the full payload as received, so fields `WebhookEvent` does not model, such as the custody transaction record, stay readable.
+`event.CustodyTransaction()` decodes the custody transaction of a `CUSTODY.*` event into a `*shared.CustodyTransaction` (its `Status` is a `shared.CustodyStatus`) and returns an error for any other event (CD-59). `event.Raw` keeps the full payload as received, for other fields `WebhookEvent` does not model.
 
 Route an event on its family with `IsSend()`, `IsReceive()` and `IsCustody()`, or on one event with the `shared.EventType` constants:
 
@@ -690,6 +690,12 @@ case event.Event.IsSend():
     // Any SEND.* event.
 case event.Event.IsCustody():
     // Any CUSTODY.* event.
+    transaction, err := event.CustodyTransaction()
+    if err != nil {
+        http.Error(w, "bad request", http.StatusBadRequest)
+        return
+    }
+    log.Printf("custody %s %s", transaction.ID, transaction.Status)
 }
 ```
 
