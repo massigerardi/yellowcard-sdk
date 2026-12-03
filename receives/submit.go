@@ -20,9 +20,9 @@ import (
 // Set exactly one of Amount (USD) and LocalAmount (local currency). Presence
 // counts, so a non-nil zero amount is sent as 0.
 //
-// RedirectURL is required when Country is ZA or CI (hosted checkout), and a
-// RedirectURL that is set must be an absolute http or https URL; Validate
-// checks both (CD-41, CD-58).
+// RedirectURL is required when Country is ZA, or CI with ChannelType momo
+// (hosted checkout), and a RedirectURL that is set must be an absolute http or
+// https URL; Validate checks both (CD-41, CD-58).
 //
 // Required fields are always sent. Unset optional fields are omitted.
 // DirectSettlement is a *bool so false can be sent explicitly: new(false)
@@ -50,10 +50,11 @@ type SubmitParams struct {
 //
 // The spec says which fields each customerType needs. A retail payer needs
 // Name, Country, Phone, Email, Address, DateOfBirth (MM/DD/YYYY), IDType and
-// IDNumber, and a retail payer with Country NG also needs AdditionalIDType and
-// AdditionalIDNumber. An institution needs BusinessName and BusinessID, and
-// Email is recommended. The SDK checks only the Nigerian additional ID
-// (CD-58), by presence; the server checks the rest (CD-33).
+// IDNumber, and a retail payer with Country NG on a receive whose top-level
+// country is also NG needs AdditionalIDType and AdditionalIDNumber. An
+// institution needs BusinessName and BusinessID, and Email is recommended. The
+// SDK checks only the Nigerian additional ID (CD-58), by presence; the server
+// checks the rest (CD-33).
 type Recipient struct {
 	Name               string `json:"name,omitempty"`
 	Country            string `json:"country,omitempty"`
@@ -102,9 +103,9 @@ type Source struct {
 //
 // From the Africa corridor rules the spec states (CD-58), Validate also
 // requires recipient.additionalIdType and recipient.additionalIdNumber when
-// recipient.country is exactly NG and customerType is retail, a RedirectURL
-// when country is exactly ZA or CI, and a leading + on a momo
-// source.accountNumber.
+// country and recipient.country are both exactly NG and customerType is
+// retail, a RedirectURL when country is exactly ZA, or exactly CI with
+// channelType momo, and a leading + on a momo source.accountNumber.
 //
 // Validate does not check the other recipient fields each customerType needs
 // (see Recipient), the additional ID type value or the institution email

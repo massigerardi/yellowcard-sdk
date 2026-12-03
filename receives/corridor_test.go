@@ -10,7 +10,9 @@ import (
 
 // TestReceiveSubmitParams_Validate_Corridor covers the Africa corridor rules
 // of reference/submit-receive-africa.md (CD-58): the Nigerian retail payer's
-// additional ID, the ZA and CI redirectUrl, and the momo leading +.
+// additional ID, the ZA and CI redirectUrl, and the momo leading +. The cases
+// labelled R-both, R-top, R-person and probe match the
+// 075-corridor-sandbox-probe probes.
 func TestReceiveSubmitParams_Validate_Corridor(t *testing.T) {
 	withoutAdditionalID := func(params *SubmitParams) {
 		params.Recipient.AdditionalIDType = ""
@@ -24,40 +26,49 @@ func TestReceiveSubmitParams_Validate_Corridor(t *testing.T) {
 	}
 
 	tests := []struct {
-		name      string
-		mutate    func(params *SubmitParams)
-		wantField string // empty means valid
+		name       string
+		mutate     func(params *SubmitParams)
+		wantFields []string // empty means valid
 	}{
-		{"submit-receive-africa Nigeria: retail without recipient.additionalIdType", func(params *SubmitParams) { params.Recipient.AdditionalIDType = "" }, "recipient.additionalIdType"},
-		{"submit-receive-africa Nigeria: retail without recipient.additionalIdNumber", func(params *SubmitParams) { params.Recipient.AdditionalIDNumber = "" }, "recipient.additionalIdNumber"},
-		{"submit-receive-africa Nigeria: GH retail without additional ID", func(params *SubmitParams) {
+		{"submit-receive-africa Nigeria: retail without recipient.additionalIdType", func(params *SubmitParams) { params.Recipient.AdditionalIDType = "" }, []string{"recipient.additionalIdType"}},
+		{"submit-receive-africa Nigeria: retail without recipient.additionalIdNumber", func(params *SubmitParams) { params.Recipient.AdditionalIDNumber = "" }, []string{"recipient.additionalIdNumber"}},
+		{"submit-receive-africa Nigeria: NG top-level, NG payer without additional ID (R-both)", withoutAdditionalID, []string{"recipient.additionalIdType", "recipient.additionalIdNumber"}},
+		{"submit-receive-africa Nigeria: NG top-level, GH payer without additional ID (R-top)", func(params *SubmitParams) {
 			withoutAdditionalID(params)
 			params.Recipient.Country = "GH"
-		}, ""},
+		}, nil},
+		{"submit-receive-africa Nigeria: KE top-level, NG payer without additional ID (R-person)", func(params *SubmitParams) {
+			withoutAdditionalID(params)
+			params.Country, params.Currency = "KE", "KES"
+		}, nil},
 		{"submit-receive-africa Nigeria: NG institution without additional ID", func(params *SubmitParams) {
 			withoutAdditionalID(params)
 			params.CustomerType = shared.CustomerTypeInstitution
-		}, ""},
-		{"submit-receive-africa South Africa: ZA without redirectUrl", func(params *SubmitParams) { params.Country = "ZA" }, "redirectUrl"},
-		{"submit-receive-africa Côte d'Ivoire: CI without redirectUrl", func(params *SubmitParams) { params.Country = "CI" }, "redirectUrl"},
+		}, nil},
+		{"submit-receive-africa South Africa: ZA bank without redirectUrl (probe)", func(params *SubmitParams) { params.Country = "ZA" }, []string{"redirectUrl"}},
+		{"submit-receive-africa Côte d'Ivoire: CI bank without redirectUrl (probe)", func(params *SubmitParams) { params.Country = "CI" }, nil},
+		{"submit-receive-africa Côte d'Ivoire: CI momo without redirectUrl (probe)", func(params *SubmitParams) {
+			momoSource(sandbox.SuccessMomoNumber("225"))(params)
+			params.Country = "CI"
+		}, []string{"redirectUrl"}},
 		{"submit-receive-africa South Africa: ZA momo without redirectUrl", func(params *SubmitParams) {
 			momoSource(sandbox.SuccessMomoNumber("27"))(params)
 			params.Country = "ZA"
-		}, "redirectUrl"},
+		}, []string{"redirectUrl"}},
 		{"submit-receive-africa South Africa: ZA with redirectUrl", func(params *SubmitParams) {
 			params.Country = "ZA"
 			params.RedirectURL = "https://example.com/return"
-		}, ""},
+		}, nil},
 		{"submit-receive-africa South Africa: ZA with redirectUrl without scheme", func(params *SubmitParams) {
 			params.Country = "ZA"
 			params.RedirectURL = "example.com/return"
-		}, "redirectUrl"},
-		{"submit-receive-africa South Africa: lower-case za without redirectUrl", func(params *SubmitParams) { params.Country = "za" }, ""},
-		{"submit-receive-africa: NG without redirectUrl", func(params *SubmitParams) {}, ""},
-		{"submit-receive-africa momo: number without leading +", momoSource("2348031234567"), "source.accountNumber"},
-		{"submit-receive-africa momo: sandbox number with leading +", momoSource(sandbox.SuccessMomoNumber("234")), ""},
-		{"submit-receive-africa momo: empty number", momoSource(""), "source.accountNumber"},
-		{"submit-receive-africa momo: bank source number without leading +", func(params *SubmitParams) { params.Source.AccountNumber = "2348031234567" }, ""},
+		}, []string{"redirectUrl"}},
+		{"submit-receive-africa South Africa: lower-case za without redirectUrl", func(params *SubmitParams) { params.Country = "za" }, nil},
+		{"submit-receive-africa: NG without redirectUrl", func(params *SubmitParams) {}, nil},
+		{"submit-receive-africa momo: number without leading +", momoSource("2348031234567"), []string{"source.accountNumber"}},
+		{"submit-receive-africa momo: sandbox number with leading +", momoSource(sandbox.SuccessMomoNumber("234")), nil},
+		{"submit-receive-africa momo: empty number", momoSource(""), []string{"source.accountNumber"}},
+		{"submit-receive-africa momo: bank source number without leading +", func(params *SubmitParams) { params.Source.AccountNumber = "2348031234567" }, nil},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -65,37 +76,20 @@ func TestReceiveSubmitParams_Validate_Corridor(t *testing.T) {
 			tt.mutate(&params)
 
 			err := params.Validate()
-			if tt.wantField == "" {
+			if len(tt.wantFields) == 0 {
 				if err != nil {
 					t.Errorf("Validate() = %v, want nil", err)
 				}
 				return
 			}
-			if violations := testkit.FlattenErrors(err); len(violations) != 1 {
-				t.Errorf("Validate() returned %d violations, want 1: %v", len(violations), err)
+			if violations := testkit.FlattenErrors(err); len(violations) != len(tt.wantFields) {
+				t.Errorf("Validate() returned %d violations, want %d: %v", len(violations), len(tt.wantFields), err)
 			}
-			if !testkit.HasValidationError(err, tt.wantField) {
-				t.Errorf("Validate() = %v, want a *ValidationError for %q", err, tt.wantField)
+			for _, field := range tt.wantFields {
+				if !testkit.HasValidationError(err, field) {
+					t.Errorf("Validate() = %v, want a *ValidationError for %q", err, field)
+				}
 			}
 		})
-	}
-}
-
-// TestReceiveSubmitParams_Validate_CorridorBothMissing checks that an NG
-// retail payer with neither additional ID field gets one violation for each
-// (reference/submit-receive-africa.md Nigeria, CD-58).
-func TestReceiveSubmitParams_Validate_CorridorBothMissing(t *testing.T) {
-	params := validSubmitParams()
-	params.Recipient.AdditionalIDType = ""
-	params.Recipient.AdditionalIDNumber = ""
-
-	err := params.Validate()
-	if violations := testkit.FlattenErrors(err); len(violations) != 2 {
-		t.Errorf("Validate() returned %d violations, want 2: %v", len(violations), err)
-	}
-	for _, field := range []string{"recipient.additionalIdType", "recipient.additionalIdNumber"} {
-		if !testkit.HasValidationError(err, field) {
-			t.Errorf("Validate() = %v, want a *ValidationError for %q", err, field)
-		}
 	}
 }

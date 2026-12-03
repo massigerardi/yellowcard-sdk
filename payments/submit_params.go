@@ -43,9 +43,10 @@ type SubmitParams struct {
 //
 // A retail sender (customerType retail or unset) needs Name, Country, Phone,
 // Address, DateOfBirth (MM/DD/YYYY), Email, IDType and IDNumber. A retail
-// sender with Country NG also needs AdditionalIDType and AdditionalIDNumber
-// (CD-58); Validate checks that both are set, and the server checks the ID
-// type value (BVN). An institution needs BusinessID, BusinessName and Email.
+// sender with Country NG on a payout whose top-level country is also NG needs
+// AdditionalIDType and AdditionalIDNumber (CD-58); Validate checks that both
+// are set, and the server checks the ID type value (BVN). An institution needs
+// BusinessID, BusinessName and Email.
 type Sender struct {
 	Name               string `json:"name,omitempty"`
 	Country            string `json:"country,omitempty"`
@@ -93,8 +94,8 @@ type Destination struct {
 // sender.businessName and sender.email when customerType is institution.
 //
 // From the Africa corridor rules the spec states (CD-58), Validate requires
-// sender.additionalIdType and sender.additionalIdNumber when sender.country is
-// exactly NG and customerType is retail or unset.
+// sender.additionalIdType and sender.additionalIdNumber when country and
+// sender.country are both exactly NG and customerType is retail or unset.
 //
 // Validate leaves the additionalIdType value (BVN), the non-Africa corridor
 // rules, amount positivity and the Reason values to the server, which still
