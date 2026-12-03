@@ -143,7 +143,13 @@ func emptyFieldViolations(message string, fields ...sendField) []error {
 // YellowCard's travel-rule setup is in place for the account.
 //
 // The SDK never retries the create and never generates SequenceID. After a
-// timeout or a 5xx, look the send up by its sequence ID before resubmitting.
+// timeout or a 5xx, look the send up with GetSend and its sequence ID before
+// resubmitting (CD-37). The sandbox answered that lookup with 404 for a send
+// that existed, so a 404 does not prove the send was never created. Resubmit
+// only with the same SequenceID: the sandbox rejected a repeated sequenceId
+// with HTTP 400 CustodyValidationError (shared.IsValidation) instead of
+// sending twice, so a 400 on the resubmit can mean the first send went
+// through (CD-37).
 func (s *Service) CreateSend(ctx context.Context, params CustodySendCreateParams) (*shared.CustodyTransaction, error) {
 	if err := params.validate(); err != nil {
 		return nil, err

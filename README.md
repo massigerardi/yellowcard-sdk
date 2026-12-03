@@ -24,7 +24,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
 | `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
 | `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `Service.Get`, `Service.GetConfig`, `Service.GenerateAddress`, `CreateParams`, `AddressGenerateParams`, `Vault`, `Asset` and `Address` |
-| `.../transactions` | Wallets as a Service - Transactions: custody sends (`client.Transactions`), `Service.CreateSend`, `CustodySendCreateParams`, `CustodyDestination` and `CustodySenderDetails` |
+| `.../transactions` | Wallets as a Service - Transactions: custody sends (`client.Transactions`), `Service.CreateSend`, `Service.GetSend`, `CustodySendCreateParams`, `CustodyDestination` and `CustodySenderDetails` |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`, `CustodyStatus`, `CustodyDestinationType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment`, `CryptoChannel`, `CryptoChannelNetwork` and `CustodyTransaction` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
@@ -507,7 +507,17 @@ if err != nil {
 fmt.Printf("send %s is %s\n", transaction.ID, transaction.Status)
 ```
 
-An EXTERNAL send needs `Destination.Address` (plus `Destination.DestinationTag` on memo networks), `CountryCode`, `TravelRuleData` and `SenderDetails`, and a USD_BALANCE send needs `SenderDetails`; a set `SenderDetails` needs `FirstName`, `LastName` and `Country`. A missing field returns joined `*shared.ValidationError` values before any request is sent. EXTERNAL and USD_BALANCE sends also need YellowCard's travel-rule setup on your account to succeed. `SequenceID` is your idempotency key: the SDK never generates it and never retries, so after a timeout or a 5xx, look the send up before you resubmit.
+An EXTERNAL send needs `Destination.Address` (plus `Destination.DestinationTag` on memo networks), `CountryCode`, `TravelRuleData` and `SenderDetails`, and a USD_BALANCE send needs `SenderDetails`; a set `SenderDetails` needs `FirstName`, `LastName` and `Country`. A missing field returns joined `*shared.ValidationError` values before any request is sent. EXTERNAL and USD_BALANCE sends also need YellowCard's travel-rule setup on your account to succeed. `SequenceID` is your idempotency key: the SDK never generates it and never retries, so after a timeout or a 5xx, look the send up with `GetSend` and its sequence ID before you resubmit. The sandbox answered that lookup with 404 for a send that existed, so a 404 does not prove the send was never created. Resubmit only with the same `SequenceID`: the sandbox rejected a repeated `sequenceId` with HTTP 400 `CustodyValidationError` (`shared.IsValidation`) instead of sending twice, so a 400 on the resubmit can mean the first send went through (CD-37).
+
+`client.Transactions.GetSend` gets a custody send (`GET /business/sends/{id}`, no trailing slash) and returns its `shared.CustodyTransaction`. It takes the transaction ID or the sequence ID on the same path; this is the custody send, not the fiat `client.Sends.Get`. An unknown ID returns an error for which `shared.IsNotFound` is true. A lookup straight after `CreateSend` can lag, so look again after a short delay before you resubmit. The sandbox found a send by its transaction ID but answered its sequence ID with 404 (CD-37):
+
+```go
+transaction, err := client.Transactions.GetSend(ctx, idOrSequenceID)
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Printf("send %s is %s\n", transaction.ID, transaction.Status)
+```
 
 ### Any endpoint
 
