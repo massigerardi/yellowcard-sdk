@@ -194,24 +194,14 @@ func TestSandboxCreateCustodySend(t *testing.T) {
 	client := sandboxtest.Client(t)
 	sandboxtest.RequireWrite(t)
 
-	var listed struct {
-		Vaults []struct {
-			ID string `json:"id"`
-		} `json:"vaults"`
-	}
-	if err := client.Get(t.Context(), "/business/vaults", &listed); err != nil {
-		t.Fatalf("list vaults: %s", sandboxtest.ErrorSummary(err))
-	}
-	if len(listed.Vaults) < 2 {
-		t.Skipf("sandbox test: the sandbox account lists %d vaults, and an INTERNAL send needs two; the sandbox cannot create vaults (CD-53)", len(listed.Vaults))
-	}
+	sourceVaultID, destinationVaultID := sandboxVaultPair(t, client)
 
 	sequenceID := sandboxtest.UniqueSequenceID(t)
 	transaction, err := NewService(client).CreateSend(t.Context(), CustodySendCreateParams{
 		Token:       "USDT_TRC20",
 		Amount:      amount("1"),
-		Destination: CustodyDestination{Type: shared.CustodyDestinationTypeInternal, VaultID: listed.Vaults[1].ID},
-		VaultID:     listed.Vaults[0].ID,
+		Destination: CustodyDestination{Type: shared.CustodyDestinationTypeInternal, VaultID: destinationVaultID},
+		VaultID:     sourceVaultID,
 		SequenceID:  sequenceID,
 		EndUserID:   sandboxtest.RandomReceiveUUID(t),
 	})
@@ -234,8 +224,9 @@ func TestSandboxCreateCustodySend(t *testing.T) {
 	}
 }
 
-// assertSpecTransaction checks every field of the create-send.json fixture
-// against its spec example.
+// assertSpecTransaction checks every field of the create-send.json and
+// get-custody-send.json fixtures, which hold the same spec examples, against
+// those examples.
 func assertSpecTransaction(t *testing.T, transaction *shared.CustodyTransaction) {
 	t.Helper()
 	stringFields := []struct{ name, got, want string }{

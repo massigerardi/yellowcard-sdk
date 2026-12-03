@@ -143,7 +143,8 @@ func emptyFieldViolations(message string, fields ...sendField) []error {
 // YellowCard's travel-rule setup is in place for the account.
 //
 // The SDK never retries the create and never generates SequenceID. After a
-// timeout or a 5xx, look the send up by its sequence ID before resubmitting.
+// timeout or a 5xx, look the send up with GetSend and its sequence ID before
+// resubmitting (CD-37).
 func (s *Service) CreateSend(ctx context.Context, params CustodySendCreateParams) (*shared.CustodyTransaction, error) {
 	if err := params.validate(); err != nil {
 		return nil, err

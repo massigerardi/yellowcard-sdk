@@ -8,6 +8,8 @@ import (
 	"github.com/shopspring/decimal"
 
 	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
+	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
+	"github.com/ambulando/yellowcard-sdk/internal/transport"
 	"github.com/ambulando/yellowcard-sdk/shared"
 )
 
@@ -101,4 +103,24 @@ func assertBodyValue(t *testing.T, body map[string]any, key string, want any) {
 	if value, ok := body[key]; !ok || value != want {
 		t.Errorf("%s = %v (present %t), want %v", key, value, ok, want)
 	}
+}
+
+// sandboxVaultPair returns the IDs of the first two vaults the sandbox account
+// lists, the source and the destination of an INTERNAL send. It skips the
+// test when fewer than two are listed, since the sandbox cannot create vaults
+// (CD-53).
+func sandboxVaultPair(t *testing.T, client *transport.Client) (sourceVaultID, destinationVaultID string) {
+	t.Helper()
+	var listed struct {
+		Vaults []struct {
+			ID string `json:"id"`
+		} `json:"vaults"`
+	}
+	if err := client.Get(t.Context(), "/business/vaults", &listed); err != nil {
+		t.Fatalf("list vaults: %s", sandboxtest.ErrorSummary(err))
+	}
+	if len(listed.Vaults) < 2 {
+		t.Skipf("sandbox test: the sandbox account lists %d vaults, and an INTERNAL send needs two; the sandbox cannot create vaults (CD-53)", len(listed.Vaults))
+	}
+	return listed.Vaults[0].ID, listed.Vaults[1].ID
 }
