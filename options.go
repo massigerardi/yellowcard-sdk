@@ -57,7 +57,7 @@ func validateBaseURL(rawURL string) (string, error) {
 	if u.Host == "" {
 		return "", errors.New("yellowcard: base URL must include a scheme and host")
 	}
-	if u.Scheme != "https" && !(u.Scheme == "http" && isLoopbackHost(u.Hostname())) {
+	if u.Scheme != "https" && (u.Scheme != "http" || !isLoopbackHost(u.Hostname())) {
 		return "", errors.New("yellowcard: base URL must use https (http is allowed only for localhost)")
 	}
 	if u.User != nil {

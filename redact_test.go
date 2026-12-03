@@ -60,13 +60,17 @@ func TestRedact_StringIsStable(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if client.http.String() != client.http.String() {
+	firstTransportString := client.http.String()
+	secondTransportString := client.http.String()
+	if firstTransportString != secondTransportString {
 		t.Error("transport.Client String differs between calls")
 	}
 	if client.http.GoString() != client.http.String() {
 		t.Error("transport.Client GoString differs from String")
 	}
-	if client.String() != client.String() {
+	firstClientString := client.String()
+	secondClientString := client.String()
+	if firstClientString != secondClientString {
 		t.Error("Client String differs between calls")
 	}
 	if client.GoString() != client.String() {

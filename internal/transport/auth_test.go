@@ -64,7 +64,9 @@ func TestSign_TransportGETSignsWirePath(t *testing.T) {
 		if got := r.Header.Get("Authorization"); got != want {
 			t.Errorf("Authorization = %q, want %q", got, want)
 		}
-		w.Write([]byte(`{}`))
+		if _, err := w.Write([]byte(`{}`)); err != nil {
+			t.Errorf("write response: %v", err)
+		}
 	}))
 	defer srv.Close()
 
@@ -103,7 +105,9 @@ func TestSign_TransportBodyRequests(t *testing.T) {
 				if got := r.Header.Get("Authorization"); got != want {
 					t.Errorf("Authorization = %q, want %q", got, want)
 				}
-				w.Write([]byte(`{}`))
+				if _, err := w.Write([]byte(`{}`)); err != nil {
+					t.Errorf("write response: %v", err)
+				}
 			}))
 			defer srv.Close()
 
@@ -142,7 +146,9 @@ func TestSign_TransportBodylessRequests(t *testing.T) {
 				if got := r.Header.Get("Authorization"); got != want {
 					t.Errorf("Authorization = %q, want %q", got, want)
 				}
-				w.Write([]byte(`{}`))
+				if _, err := w.Write([]byte(`{}`)); err != nil {
+					t.Errorf("write response: %v", err)
+				}
 			}))
 			defer srv.Close()
 

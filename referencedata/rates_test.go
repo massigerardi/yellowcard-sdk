@@ -53,7 +53,7 @@ func TestReferenceDataService_ListRates(t *testing.T) {
 		t.Errorf("Code = %q, want %q", rate.Code, "NGN")
 	}
 	wantUpdatedAt := time.Date(2024, time.February, 13, 10, 8, 57, 0, time.UTC)
-	if !rate.UpdatedAt.Time.Equal(time.UnixMilli(1707818937000)) || !rate.UpdatedAt.Time.Equal(wantUpdatedAt) {
+	if !rate.UpdatedAt.Equal(time.UnixMilli(1707818937000)) || !rate.UpdatedAt.Equal(wantUpdatedAt) {
 		t.Errorf("UpdatedAt = %s, want %s", rate.UpdatedAt.Time, wantUpdatedAt)
 	}
 	if rate.UpdatedAt.Location() != time.UTC {
@@ -103,7 +103,7 @@ func TestRate_DecodesFractionalRatesAndMilliseconds(t *testing.T) {
 	if !rate.Sell.Equal(decimal.RequireFromString("1598.1")) {
 		t.Errorf("Sell = %s, want 1598.1", rate.Sell)
 	}
-	if !rate.UpdatedAt.Time.Equal(time.UnixMilli(1707818937123)) {
+	if !rate.UpdatedAt.Equal(time.UnixMilli(1707818937123)) {
 		t.Errorf("UpdatedAt = %s, want %s", rate.UpdatedAt.Time, time.UnixMilli(1707818937123).UTC())
 	}
 }

@@ -33,7 +33,9 @@ func TestClientAuthHeadersGET(t *testing.T) {
 			t.Errorf("X-YC-Timestamp not RFC3339: %q", ts)
 		}
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(`{}`))
+		if _, err := w.Write([]byte(`{}`)); err != nil {
+			t.Errorf("write response: %v", err)
+		}
 	}))
 	defer srv.Close()
 
@@ -56,7 +58,9 @@ func TestClientAuthHeadersPOST(t *testing.T) {
 			t.Error("X-YC-Timestamp header missing")
 		}
 		w.WriteHeader(http.StatusOK)
-		w.Write([]byte(`{}`))
+		if _, err := w.Write([]byte(`{}`)); err != nil {
+			t.Errorf("write response: %v", err)
+		}
 	}))
 	defer srv.Close()
 
@@ -68,7 +72,9 @@ func TestClientAuthHeadersPOST(t *testing.T) {
 
 func TestClientDecodeResponse(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		json.NewEncoder(w).Encode(map[string]string{"foo": "bar"})
+		if err := json.NewEncoder(w).Encode(map[string]string{"foo": "bar"}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	}))
 	defer srv.Close()
 
@@ -86,10 +92,12 @@ func TestClientDecodeResponse(t *testing.T) {
 func TestClientAPIError4xx(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusBadRequest)
-		json.NewEncoder(w).Encode(map[string]string{
+		if err := json.NewEncoder(w).Encode(map[string]string{
 			"code":    "INVALID_REQUEST",
 			"message": "bad input",
-		})
+		}); err != nil {
+			t.Errorf("encode response: %v", err)
+		}
 	}))
 	defer srv.Close()
 
@@ -150,11 +158,15 @@ func TestClient_DoesNotFollowRedirects(t *testing.T) {
 	mux.HandleFunc("/start", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Location", "/elsewhere")
 		w.WriteHeader(http.StatusMovedPermanently)
-		w.Write([]byte(`{"foo":"redirected"}`))
+		if _, err := w.Write([]byte(`{"foo":"redirected"}`)); err != nil {
+			t.Errorf("write response: %v", err)
+		}
 	})
 	mux.HandleFunc("/elsewhere", func(w http.ResponseWriter, r *http.Request) {
 		elsewhereHits.Add(1)
-		w.Write([]byte(`{"foo":"elsewhere"}`))
+		if _, err := w.Write([]byte(`{"foo":"elsewhere"}`)); err != nil {
+			t.Errorf("write response: %v", err)
+		}
 	})
 	srv := httptest.NewServer(mux)
 	defer srv.Close()
@@ -223,7 +235,9 @@ func jsonStringOfLength(length int) string {
 func TestClient_AcceptsResponseAtSizeCap(t *testing.T) {
 	body := jsonStringOfLength(maxResponseBytes)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(body))
+		if _, err := w.Write([]byte(body)); err != nil {
+			t.Errorf("write response: %v", err)
+		}
 	}))
 	defer srv.Close()
 
@@ -239,7 +253,9 @@ func TestClient_AcceptsResponseAtSizeCap(t *testing.T) {
 func TestClient_RejectsOversizedResponse(t *testing.T) {
 	body := jsonStringOfLength(maxResponseBytes + 1)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte(body))
+		if _, err := w.Write([]byte(body)); err != nil {
+			t.Errorf("write response: %v", err)
+		}
 	}))
 	defer srv.Close()
 

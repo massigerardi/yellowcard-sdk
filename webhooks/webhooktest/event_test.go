@@ -140,7 +140,7 @@ func TestNewRequest_AcceptedByWebhookHandler(t *testing.T) {
 	if got.ID != failedReceive.ID || got.SequenceID != failedReceive.SequenceID ||
 		got.Status != failedReceive.Status || got.APIKey != failedReceive.APIKey ||
 		got.Event != failedReceive.Event || got.ErrorCode != failedReceive.ErrorCode ||
-		!got.ExecutedAt.Time.Equal(failedReceive.ExecutedAt) {
+		!got.ExecutedAt.Equal(failedReceive.ExecutedAt) {
 		t.Errorf("event = %+v, want the fields of %+v", got, failedReceive)
 	}
 }
