@@ -10,8 +10,9 @@ import (
 )
 
 // WebhookEvent is a decoded webhook delivery. It models the fields common to
-// fiat send and receive events; other payloads, such as custody and
-// virtual-account events, decode without error and stay readable through Raw.
+// fiat send and receive events; other payloads decode without error. Read the
+// transaction of a custody event with CustodyTransaction, and other payloads,
+// such as virtual-account events, through Raw.
 type WebhookEvent struct {
 	// ID is the ID of the resource the event is about.
 	ID string `json:"id"`
@@ -31,7 +32,7 @@ type WebhookEvent struct {
 	// custody events.
 	ExecutedAt shared.Timestamp `json:"executedAt"`
 	// Raw holds the full payload as received, for fields the struct does not
-	// model (for example the custody transaction record).
+	// model. CustodyTransaction decodes the custody transaction record from it.
 	Raw json.RawMessage `json:"-"`
 }
 
