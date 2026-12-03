@@ -8,7 +8,8 @@ import (
 
 // TestPaymentSubmitParams_Validate_Corridor covers the Nigerian retail sender
 // rule of reference/submit-send-africa.md ("Required for Nigerian senders",
-// CD-58), which applies to payments and sends alike.
+// CD-58), which applies to payments and sends alike. The cases labelled
+// P-both, P-top and P-person match the 075-corridor-sandbox-probe probes.
 func TestPaymentSubmitParams_Validate_Corridor(t *testing.T) {
 	withoutAdditionalID := func(params *SubmitParams) {
 		params.Sender.AdditionalIDType = ""
@@ -16,34 +17,39 @@ func TestPaymentSubmitParams_Validate_Corridor(t *testing.T) {
 	}
 
 	tests := []struct {
-		name      string
-		params    func() SubmitParams
-		mutate    func(params *SubmitParams)
-		wantField string // empty means valid
+		name       string
+		params     func() SubmitParams
+		mutate     func(params *SubmitParams)
+		wantFields []string // empty means valid
 	}{
-		{"submit-send-africa: NG retail without sender.additionalIdType", validSubmitParams, func(params *SubmitParams) { params.Sender.AdditionalIDType = "" }, "sender.additionalIdType"},
-		{"submit-send-africa: NG retail without sender.additionalIdNumber", validSubmitParams, func(params *SubmitParams) { params.Sender.AdditionalIDNumber = "" }, "sender.additionalIdNumber"},
+		{"submit-send-africa: NG retail without sender.additionalIdType", validSubmitParams, func(params *SubmitParams) { params.Sender.AdditionalIDType = "" }, []string{"sender.additionalIdType"}},
+		{"submit-send-africa: NG retail without sender.additionalIdNumber", validSubmitParams, func(params *SubmitParams) { params.Sender.AdditionalIDNumber = "" }, []string{"sender.additionalIdNumber"}},
 		{"submit-send-africa: NG unset customerType without sender.additionalIdType", validSubmitParams, func(params *SubmitParams) {
 			params.CustomerType = ""
 			params.Sender.AdditionalIDType = ""
-		}, "sender.additionalIdType"},
+		}, []string{"sender.additionalIdType"}},
 		{"submit-send-africa: NG unset customerType without sender.additionalIdNumber", validSubmitParams, func(params *SubmitParams) {
 			params.CustomerType = ""
 			params.Sender.AdditionalIDNumber = ""
-		}, "sender.additionalIdNumber"},
-		{"submit-send-africa: NG retail with any additionalIdType value", validSubmitParams, func(params *SubmitParams) { params.Sender.AdditionalIDType = "PASSPORT" }, ""},
-		{"submit-send-africa: GH retail without additional ID", validSubmitParams, func(params *SubmitParams) {
+		}, []string{"sender.additionalIdNumber"}},
+		{"submit-send-africa: NG retail with any additionalIdType value", validSubmitParams, func(params *SubmitParams) { params.Sender.AdditionalIDType = "PASSPORT" }, nil},
+		{"submit-send-africa: NG top-level, NG sender without additional ID (P-both)", validSubmitParams, withoutAdditionalID, []string{"sender.additionalIdType", "sender.additionalIdNumber"}},
+		{"submit-send-africa: NG top-level, GH sender without additional ID (P-top)", validSubmitParams, func(params *SubmitParams) {
 			withoutAdditionalID(params)
 			params.Sender.Country = "GH"
-		}, ""},
+		}, nil},
+		{"submit-send-africa: KE top-level, NG sender without additional ID (P-person)", validSubmitParams, func(params *SubmitParams) {
+			withoutAdditionalID(params)
+			params.Country, params.Currency = "KE", "KES"
+		}, nil},
 		{"submit-send-africa: lower-case ng retail without additional ID", validSubmitParams, func(params *SubmitParams) {
 			withoutAdditionalID(params)
 			params.Sender.Country = "ng"
-		}, ""},
+		}, nil},
 		{"submit-send-africa: NG institution without additional ID", institutionSubmitParams, func(params *SubmitParams) {
 			withoutAdditionalID(params)
 			params.Sender.Country = "NG"
-		}, ""},
+		}, nil},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -51,37 +57,20 @@ func TestPaymentSubmitParams_Validate_Corridor(t *testing.T) {
 			tt.mutate(&params)
 
 			err := params.Validate()
-			if tt.wantField == "" {
+			if len(tt.wantFields) == 0 {
 				if err != nil {
 					t.Errorf("Validate() = %v, want nil", err)
 				}
 				return
 			}
-			if violations := testkit.FlattenErrors(err); len(violations) != 1 {
-				t.Errorf("Validate() returned %d violations, want 1: %v", len(violations), err)
+			if violations := testkit.FlattenErrors(err); len(violations) != len(tt.wantFields) {
+				t.Errorf("Validate() returned %d violations, want %d: %v", len(violations), len(tt.wantFields), err)
 			}
-			if !testkit.HasValidationError(err, tt.wantField) {
-				t.Errorf("Validate() = %v, want a *ValidationError for %q", err, tt.wantField)
+			for _, field := range tt.wantFields {
+				if !testkit.HasValidationError(err, field) {
+					t.Errorf("Validate() = %v, want a *ValidationError for %q", err, field)
+				}
 			}
 		})
-	}
-}
-
-// TestPaymentSubmitParams_Validate_CorridorBothMissing checks that an NG
-// retail sender with neither additional ID field gets one violation for each
-// (reference/submit-send-africa.md, CD-58).
-func TestPaymentSubmitParams_Validate_CorridorBothMissing(t *testing.T) {
-	params := validSubmitParams()
-	params.Sender.AdditionalIDType = ""
-	params.Sender.AdditionalIDNumber = ""
-
-	err := params.Validate()
-	if violations := testkit.FlattenErrors(err); len(violations) != 2 {
-		t.Errorf("Validate() returned %d violations, want 2: %v", len(violations), err)
-	}
-	for _, field := range []string{"sender.additionalIdType", "sender.additionalIdNumber"} {
-		if !testkit.HasValidationError(err, field) {
-			t.Errorf("Validate() = %v, want a *ValidationError for %q", err, field)
-		}
 	}
 }
