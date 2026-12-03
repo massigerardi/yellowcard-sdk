@@ -110,7 +110,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **CTX-02**: Developer can get a custody send by ID or sequence ID (`GET /business/sends/{id}`, no trailing slash).
 - [x] **CTX-03**: Developer can estimate a custody send fee for a token and amount (`POST /business/sends/fee`), getting the gas fee and gas token.
 - [x] **CTX-04**: Developer can list custody transactions with their filters and cursor pagination (`GET /business/transactions`), with ISO date filters.
-- [ ] **CTX-05**: Developer can read the custody transaction from a `CUSTODY.*` webhook event through `WebhookEvent.CustodyTransaction()`.
+- [x] **CTX-05**: Developer can read the custody transaction from a `CUSTODY.*` webhook event through `WebhookEvent.CustodyTransaction()`.
 - [x] **CTX-06**: Developer can run `examples/transactions` against the sandbox.
 
 ### Extras
@@ -246,7 +246,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | CTX-02 | Phase 7 | Complete |
 | CTX-03 | Phase 7 | Complete |
 | CTX-04 | Phase 7 | Complete |
-| CTX-05 | Phase 8 | Pending |
+| CTX-05 | Phase 8 | Complete |
 | CTX-06 | Phase 7 | Complete |
 | EXT-01 | Phase 8 | Complete |
 | EXT-02 | Phase 2 | Complete |
