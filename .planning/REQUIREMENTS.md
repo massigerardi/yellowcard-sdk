@@ -106,7 +106,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Wallets as a Service: Transactions
 
-- [ ] **CTX-01**: Developer can create a custody send (`POST /business/sends`) to an INTERNAL, EXTERNAL or USD_BALANCE destination, with local validation of each destination's required fields. The sandbox test uses INTERNAL only, because EXTERNAL needs the out-of-scope travel-rule callback config.
+- [x] **CTX-01**: Developer can create a custody send (`POST /business/sends`) to an INTERNAL, EXTERNAL or USD_BALANCE destination, with local validation of each destination's required fields. The sandbox test uses INTERNAL only, because EXTERNAL needs the out-of-scope travel-rule callback config.
 - [ ] **CTX-02**: Developer can get a custody send by ID or sequence ID (`GET /business/sends/{id}`, no trailing slash).
 - [ ] **CTX-03**: Developer can estimate a custody send fee for a token and amount (`POST /business/sends/fee`), getting the gas fee and gas token.
 - [ ] **CTX-04**: Developer can list custody transactions with their filters and cursor pagination (`GET /business/transactions`), with ISO date filters.
@@ -242,7 +242,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | VLT-04 | Phase 7 | Complete |
 | VLT-05 | Phase 7 | Complete |
 | VLT-06 | Phase 7 | Complete |
-| CTX-01 | Phase 7 | Pending |
+| CTX-01 | Phase 7 | Complete |
 | CTX-02 | Phase 7 | Pending |
 | CTX-03 | Phase 7 | Pending |
 | CTX-04 | Phase 7 | Pending |
