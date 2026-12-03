@@ -893,6 +893,18 @@ Run it from the repository root, with `.env.test` filled in as above:
 go run ./examples/vaults
 ```
 
+The Transactions example prints the `USDT_TRC20` fee estimate, the vault pair,
+the created send, the lookup and up to two pages of the source vault's custody
+transactions. The send moves 1 `USDT_TRC20` from the first listed vault to the
+second, and the example looks it up by its transaction ID, because the sandbox
+answers sequence-ID lookups with 404 (CD-37). It only targets the sandbox, and
+each run creates one INTERNAL custody send. Run it from the repository root,
+with `.env.test` filled in as above:
+
+```bash
+go run ./examples/transactions
+```
+
 ### Sandbox test values
 
 The `sandbox` package exports YellowCard's documented sandbox simulation values:
