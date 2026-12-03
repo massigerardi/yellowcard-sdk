@@ -24,7 +24,7 @@ The root package builds the client, and each docs section has its own package:
 | `.../fees` | Fees: the transaction fee config, quotes and bank account resolution (`client.Fees`), `ConfigGetParams`, `TransactionType`, `Config`, `Schedule`, `Tier`, `QuoteGetParams`, `QuoteTransactionType`, `Quote`, `BankAccountResolveParams` and `BankAccount` |
 | `.../webhooks` | Webhooks: webhook registrations (`client.Webhooks`), `Service.List`, `Service.Create`, `CreateParams`, `Service.Update`, `UpdateParams`, `Service.Delete` and `Registration`, plus `WebhookHandler`, `SecretLookup`, `StaticSecret`, `VerifyWebhookSignature`, `ErrInvalidSignature`, `ParseWebhookEvent` and `WebhookEvent` for incoming deliveries (deliveries need no `Client`) |
 | `.../vaults` | Wallets as a Service - Vaults: custody vaults (`client.Vaults`), `Service.Create`, `Service.List`, `Service.Get`, `Service.GetConfig`, `Service.GenerateAddress`, `CreateParams`, `AddressGenerateParams`, `Vault`, `Asset` and `Address` |
-| `.../transactions` | Wallets as a Service - Transactions: custody sends, their fee estimates and custody transaction listing (`client.Transactions`), `Service.CreateSend`, `Service.GetSend`, `Service.EstimateSendFee`, `Service.List`, `CustodySendCreateParams`, `CustodyDestination`, `CustodySenderDetails`, `CustodySendFeeEstimateParams`, `CustodySendFee`, `CustodyTransactionListParams`, `CustodyTransactionPage` and `CustodyPagination` |
+| `.../transactions` | Wallets as a Service - Transactions: custody sends, their fee estimates and custody transaction listing (`client.Transactions`), `Service.CreateSend`, `Service.GetSend`, `Service.EstimateSendFee`, `Service.List`, `Service.All`, `CustodySendCreateParams`, `CustodyDestination`, `CustodySenderDetails`, `CustodySendFeeEstimateParams`, `CustodySendFee`, `CustodyTransactionListParams`, `CustodyTransactionPage` and `CustodyPagination` |
 | `.../webhooks/webhooktest` | `Sign`, `Event` and `NewRequest` for testing your own webhook handlers |
 | `.../shared` | Types every service uses: `APIError`, `ValidationError` and the `Is*` predicates, `ShouldLookUpBeforeResubmit` with its `UnreadableResponseError` marker, `Amount`, `Timestamp`, the enums (`Status`, `ChannelType`, `CustomerType`, `AccountType`, `DateField`, `SortOrder`, `EventType`, `CustodyStatus`, `CustodyDestinationType`), `CustomerDetails`, `FiatAccount`, `FiatMetaData`, `Payment`, `CryptoChannel`, `CryptoChannelNetwork` and `CustodyTransaction` |
 | `.../sandbox` | YellowCard's documented sandbox test values |
@@ -217,6 +217,23 @@ for _, collection := range collections {
 }
 ```
 
+`client.Receives.All` ranges over every page of the same list. It fetches each page as you range, starts at `StartAt` (a 0-based item offset), advances it by the number of receives each page returned, and stops at the first empty page or the first error, which it yields once without retrying. Receives created during a walk can shift the offsets, so set both dates to a fixed window in the past for a stable walk:
+
+```go
+end := time.Now().Add(-time.Hour)
+for collection, err := range client.Receives.All(ctx, receives.ListParams{
+    StartDate: end.AddDate(0, 0, -30),
+    EndDate:   end,
+    SortBy:    shared.DateFieldCreatedAt,
+    OrderBy:   shared.SortOrderAsc,
+}) {
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Println(collection.ID, collection.Status)
+}
+```
+
 ### Payments and sends
 
 `client.Payments` covers payouts under `/business/payments`, and `client.Sends` covers the Africa payouts of the Sends docs section under `/business/send`, listed at `/business/sends/`. The spec documents both identically, so they share one implementation. Every payout response decodes into `shared.Payment`, which holds every documented field, with money as `shared.Amount`, times as `shared.Timestamp` and status as `shared.Status`. `Sender` is a `shared.CustomerDetails` and `Destination` is a `shared.FiatAccount`, the same types `receives.Collection` uses. `Payment` never carries the partner API key that some raw payout responses include, so don't log raw payout responses.
@@ -307,6 +324,23 @@ if err != nil {
 }
 for _, payment := range payouts {
     fmt.Println(payment.ID, payment.Status, payment.CreatedAt)
+}
+```
+
+`client.Payments.All` ranges over every page of the same list. It fetches each page as you range, starts at `StartAt` (a 0-based item offset), advances it by the number of payouts each page returned, and stops at the first empty page or the first error, which it yields once without retrying. Payouts created during a walk can shift the offsets, so set both dates to a fixed window in the past for a stable walk. `client.Sends.All` walks `GET /business/sends/` the same way, with the same `payments.ListParams`:
+
+```go
+end := time.Now().Add(-time.Hour)
+for payment, err := range client.Payments.All(ctx, payments.ListParams{
+    StartDate: end.AddDate(0, 0, -30),
+    EndDate:   end,
+    SortBy:    shared.DateFieldCreatedAt,
+    OrderBy:   shared.SortOrderAsc,
+}) {
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Println(payment.ID, payment.Status)
 }
 ```
 
@@ -535,7 +569,24 @@ fmt.Printf("estimated fee %s %s\n", fee.GasFee, fee.GasToken)
 
 ### Custody transactions
 
-`client.Transactions.List` lists custody sends and receives (`GET /business/transactions`, no trailing slash) with `transactions.CustodyTransactionListParams` and returns one `transactions.CustodyTransactionPage`. Only the filters you set are sent. `StartDate` and `EndDate` go out as ISO dates (`2006-01-02`) in the time's own location, so the time of day is dropped (CD-38). The server pages by cursor (15 per page by default, at most 100): pass `page.Pagination.NextCursor` back as `Cursor` with the same filters, and an empty `NextCursor` means the last page:
+`client.Transactions.List` lists custody sends and receives (`GET /business/transactions`, no trailing slash) with `transactions.CustodyTransactionListParams` and returns one `transactions.CustodyTransactionPage`. Only the filters you set are sent. `StartDate` and `EndDate` go out as ISO dates (`2006-01-02`) in the time's own location, so the time of day is dropped (CD-38). The server pages by cursor (15 per page by default, at most 100).
+
+The simple way to walk every page is `client.Transactions.All`. It sends your `Cursor` first, then each page's `NextCursor` with the same filters, fetches each page as you range, and stops after the page with an empty `NextCursor` or at the first error, which it yields once without retrying:
+
+```go
+for transaction, err := range client.Transactions.All(ctx, transactions.CustodyTransactionListParams{
+    VaultID:   vaultID,
+    StartDate: time.Now().AddDate(0, 0, -30),
+    EndDate:   time.Now(),
+}) {
+    if err != nil {
+        log.Fatal(err)
+    }
+    fmt.Println(transaction.ID, transaction.Status, transaction.Token)
+}
+```
+
+When you need the page metadata (`PageSize`, `Total`), page by hand: pass `page.Pagination.NextCursor` back as `Cursor` with the same filters, and an empty `NextCursor` means the last page:
 
 ```go
 params := transactions.CustodyTransactionListParams{
