@@ -106,6 +106,8 @@ type CustodyPagination struct {
 // (reference/list-transactions.md), with no trailing slash (CD-17), and
 // returns one page. The SDK sends only the filters the caller sets and never
 // fills in a default; StartDate and EndDate go out as ISO dates (CD-38).
+// The page holds custody receives as well as sends; the sandbox sends a
+// receive's networkFee as "", so its NetworkFee is nil (CD-54).
 //
 // The server pages by cursor, with a default page size of 15 and at most 100.
 // To get the next page, pass Pagination.NextCursor back as Cursor with the

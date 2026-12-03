@@ -85,6 +85,7 @@ All notable changes to this project are documented in this file. The format is b
 - Payments moved to `payments` (breaking): `yellowcard.PaymentsService` → `payments.Service`, `yellowcard.PaymentSubmitParams` → `payments.SubmitParams`, `yellowcard.PaymentSender` → `payments.Sender`, `yellowcard.PaymentDestination` → `payments.Destination` and `yellowcard.PaymentListParams` → `payments.ListParams`.
 - Sends moved to `sends` (breaking): `yellowcard.SendsService` → `sends.Service`, whose `Submit` takes `payments.SubmitParams`.
 - `referencedata.CryptoChannel` and `referencedata.CryptoChannelNetwork` moved to `shared` (breaking): `referencedata.CryptoChannel` → `shared.CryptoChannel` and `referencedata.CryptoChannelNetwork` → `shared.CryptoChannelNetwork`, unchanged in fields and JSON tags. `ReferenceData.ListCryptoChannels` now returns `[]shared.CryptoChannel`.
+- `shared.CustodyTransaction.NetworkFee` is now `*shared.Amount` (breaking): it is nil when the server sends `networkFee` as `""`, null or not at all, as the sandbox does on custody receives (CD-54). Every other `Amount` field still rejects `""` (CD-9).
 
 ### Fixed
 

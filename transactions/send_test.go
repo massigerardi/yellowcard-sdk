@@ -257,8 +257,8 @@ func assertSpecTransaction(t *testing.T, transaction *shared.CustodyTransaction)
 	if !transaction.Amount.Equal(decimal.RequireFromString("250.5")) {
 		t.Errorf("Amount = %s, want 250.5", transaction.Amount)
 	}
-	if !transaction.NetworkFee.Equal(decimal.RequireFromString("1.2")) {
-		t.Errorf("NetworkFee = %s, want 1.2", transaction.NetworkFee)
+	if transaction.NetworkFee == nil || !transaction.NetworkFee.Equal(decimal.RequireFromString("1.2")) {
+		t.Errorf("NetworkFee = %v, want 1.2", transaction.NetworkFee)
 	}
 	if want := time.Date(2026, 4, 12, 11, 0, 0, 0, time.UTC); !transaction.CreatedAt.Equal(want) {
 		t.Errorf("CreatedAt = %s, want %s", transaction.CreatedAt, want)
