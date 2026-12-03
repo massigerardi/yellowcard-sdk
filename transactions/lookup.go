@@ -8,8 +8,8 @@ import (
 )
 
 // GetSend gets a custody send with GET /business/sends/{id}
-// (reference/get-custody-send.md). The id is the custody transaction ID or
-// the send's sequence ID; both go in as one escaped segment on the same path
+// (reference/get-custody-send.md). The id is the custody send's transaction
+// ID or sequence ID; both go in as one escaped segment on the same path
 // (CD-37), which has no trailing slash (CD-17). This is the custody (crypto)
 // send, not the fiat send that sends.Service.Get looks up at
 // /business/send/{id}.
