@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/ambulando/yellowcard-sdk/internal/testkit"
@@ -106,6 +107,61 @@ func TestCustodyTransaction_InvalidAmountsFail(t *testing.T) {
 		var transaction shared.CustodyTransaction
 		if err := json.Unmarshal([]byte(raw), &transaction); err == nil {
 			t.Errorf("Unmarshal(%s) = nil error, want an error", raw)
+		}
+	}
+}
+
+// TestCustodyTransaction_GroupedAmount decodes inline amount values: the
+// sandbox sends a comma-grouped amount such as "5,490.00", which decodes
+// without the commas (CD-55), while plain numbers and decimal strings decode
+// as before (CD-9).
+func TestCustodyTransaction_GroupedAmount(t *testing.T) {
+	cases := []struct {
+		name string
+		raw  string
+		want string
+	}{
+		{"grouped sandbox value", `{"id":"a","amount":"5,490.00"}`, "5490"},
+		{"grouped twice", `{"id":"a","amount":"1,234,567.891"}`, "1234567.891"},
+		{"grouped without fraction", `{"id":"a","amount":"1,000"}`, "1000"},
+		{"grouped negative", `{"id":"a","amount":"-5,490.00"}`, "-5490"},
+		{"number", `{"id":"a","amount":250.5}`, "250.5"},
+		{"decimal string", `{"id":"a","amount":"250.5"}`, "250.5"},
+		{"null", `{"id":"a","amount":null}`, "0"},
+		{"absent", `{"id":"a"}`, "0"},
+	}
+	for _, testCase := range cases {
+		t.Run(testCase.name, func(t *testing.T) {
+			var transaction shared.CustodyTransaction
+			if err := json.Unmarshal([]byte(testCase.raw), &transaction); err != nil {
+				t.Fatalf("Unmarshal: %v", err)
+			}
+			if transaction.ID != "a" {
+				t.Errorf("ID = %q, want %q", transaction.ID, "a")
+			}
+			if transaction.Amount.String() != testCase.want {
+				t.Errorf("Amount = %s, want %s", transaction.Amount, testCase.want)
+			}
+		})
+	}
+}
+
+// TestCustodyTransaction_MalformedAmountsFail checks that only well-formed
+// comma grouping is accepted (CD-55): malformed grouping, a decimal comma, ""
+// and a non-decimal amount still fail the decode with a yellowcard: error.
+func TestCustodyTransaction_MalformedAmountsFail(t *testing.T) {
+	for _, amount := range []string{
+		`"5,49"`, `"5,4900.00"`, `",490.00"`, `"5,490,"`, `"5,,490"`, `"5490,00"`, `""`, `"abc"`,
+	} {
+		raw := `{"amount":` + amount + `}`
+		var transaction shared.CustodyTransaction
+		err := json.Unmarshal([]byte(raw), &transaction)
+		if err == nil {
+			t.Errorf("Unmarshal(%s) = nil error, want an error", raw)
+			continue
+		}
+		if !strings.HasPrefix(err.Error(), "yellowcard:") {
+			t.Errorf("Unmarshal(%s) error = %q, want a yellowcard: prefix", raw, err)
 		}
 	}
 }
