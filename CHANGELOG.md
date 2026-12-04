@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-04
+
 ### Added
 
 - `Client.Do` sends a signed request to any endpoint, with the path checked before any request is built.
@@ -121,3 +123,6 @@ All notable changes to this project are documented in this file. The format is b
 
 - The bare constants `Retail`, `Institution`, `Bank` and `Momo` (use `CustomerTypeRetail`, `CustomerTypeInstitution`, `ChannelTypeBank` and `ChannelTypeMomo`).
 - `Payment`, `Recipient`, `Source`, `ReceivePaymentRequest`, `ReceiveQuery`, `SortRangeBy`, `OrderBy` and the bare constants `CreatedAt`, `UpdatedAt`, `Desc` and `Asc` (breaking).
+
+[Unreleased]: https://github.com/massigerardi/yellowcard-sdk/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/massigerardi/yellowcard-sdk/releases/tag/v0.1.0
