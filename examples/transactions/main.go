@@ -3,9 +3,10 @@
 // listed vaults, creates an INTERNAL custody send between them, gets the send
 // and lists up to two pages of the source vault's custody transactions.
 //
-// The example only targets the YellowCard sandbox. Each run creates one
-// INTERNAL custody send of 1 USDT_TRC20 from the first listed vault to the
-// second. It looks the send up by its transaction ID, because the sandbox
+// The example only targets the YellowCard sandbox. The sandbox answers the fee
+// estimate with HTTP 500 InternalServerError, so the example prints that and
+// continues (CD-61). Each run creates one INTERNAL custody send of 1 USDT_TRC20
+// from the first listed vault to the second. It looks the send up by its transaction ID, because the sandbox
 // answers sequence-ID lookups of a new send with 404 (CD-37). Run it from the
 // repository root:
 //
@@ -22,6 +23,7 @@ import (
 	"fmt"
 	"io/fs"
 	"log"
+	"net/http"
 	"os"
 	"time"
 
@@ -70,12 +72,20 @@ func sandboxClient() (*yellowcard.Client, error) {
 	return yellowcard.New(apiKey, secretKey, yellowcard.WithSandbox())
 }
 
+// printFeeEstimate prints the fee estimate of the send. It returns after one
+// line when the sandbox answers with HTTP 500 InternalServerError (CD-61), and
+// stops the example on any other error.
 func printFeeEstimate(ctx context.Context, client *yellowcard.Client) {
 	fee, err := client.Transactions.EstimateSendFee(ctx, transactions.CustodySendFeeEstimateParams{Token: sendToken, Amount: &sendAmount})
+	fmt.Printf("== Fee estimate (%s) ==\n", sendToken)
+	var apiErr *shared.APIError
+	if errors.As(err, &apiErr) && apiErr.StatusCode == http.StatusInternalServerError && apiErr.Code == "InternalServerError" {
+		fmt.Println("the sandbox cannot estimate custody send fees and answers with HTTP 500 InternalServerError (CD-61); continuing with the vault pair")
+		return
+	}
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("== Fee estimate (%s) ==\n", sendToken)
 	fmt.Printf("gasFee=%s gasToken=%s\n", fee.GasFee, fee.GasToken)
 }
 

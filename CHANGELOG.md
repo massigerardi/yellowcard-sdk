@@ -105,6 +105,7 @@ All notable changes to this project are documented in this file. The format is b
 - The GitHub Actions in `.github/workflows/ci.yml` and `.github/workflows/sandbox.yml` are pinned to full commit SHAs with a `# vX.Y.Z` version comment, which Dependabot updates.
 - CD-38 in `docs/CONTRACT-DECISIONS.md` records that the sandbox treats the custody list `endDate` as exclusive, and the README Known sandbox behaviour list and `examples/transactions` cite it.
 - `Transactions.All` ends with `transactions.ErrRepeatedCursor` instead of looping forever when a page's `NextCursor` repeats the cursor it was requested with (CD-60).
+- `TestSandboxEstimateSendFee` now skips, because the sandbox cannot estimate custody send fees (HTTP 500), and `examples/transactions` continues past the fee estimate. CD-61 in `docs/CONTRACT-DECISIONS.md` records that CTX-03 was verified in production.
 
 ### Fixed
 
