@@ -45,7 +45,7 @@ func assertWebhookEvent(t *testing.T, got *WebhookEvent, want WebhookEvent, fixt
 	if got.ErrorCode != want.ErrorCode {
 		t.Errorf("ErrorCode = %q, want %q", got.ErrorCode, want.ErrorCode)
 	}
-	if !got.ExecutedAt.Time.Equal(want.ExecutedAt.Time) {
+	if !got.ExecutedAt.Equal(want.ExecutedAt.Time) {
 		t.Errorf("ExecutedAt = %v, want %v", got.ExecutedAt.Time, want.ExecutedAt.Time)
 	}
 	if !bytes.Equal(got.Raw, fixture) {

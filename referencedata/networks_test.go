@@ -276,7 +276,7 @@ func TestNetworkModel(t *testing.T) {
 			t.Error(err)
 			return
 		}
-		if networks.Networks == nil || len(networks.Networks) == 0 {
+		if len(networks.Networks) == 0 {
 			t.Error("Networks should not be empty")
 		}
 	})

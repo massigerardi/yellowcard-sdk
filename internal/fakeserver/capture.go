@@ -28,7 +28,9 @@ func NewCaptureServer(t *testing.T) (*transport.Client, *CapturedRequest) {
 		captured.Method = r.Method
 		captured.RequestURI = r.RequestURI
 		captured.Mu.Unlock()
-		w.Write([]byte("null"))
+		if _, err := w.Write([]byte("null")); err != nil {
+			t.Errorf("write response: %v", err)
+		}
 	}))
 	t.Cleanup(srv.Close)
 	return transport.New("test-api-key", "test-secret", srv.URL, &http.Client{}), captured

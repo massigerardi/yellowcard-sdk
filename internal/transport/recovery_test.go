@@ -71,10 +71,12 @@ func hijackAndClose(t *testing.T, w http.ResponseWriter, r *http.Request, reset 
 }
 
 // respond returns a handler that writes status and body.
-func respond(status int, body string) http.HandlerFunc {
+func respond(t *testing.T, status int, body string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(status)
-		w.Write([]byte(body))
+		if _, err := w.Write([]byte(body)); err != nil {
+			t.Errorf("write response: %v", err)
+		}
 	}
 }
 
@@ -133,7 +135,9 @@ func TestShouldLookUpBeforeResubmit_RealTransport(t *testing.T) {
 		srv := newRecoveryServer(t, func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Content-Length", "100")
 			w.WriteHeader(http.StatusCreated)
-			w.Write([]byte("{"))
+			if _, err := w.Write([]byte("{")); err != nil {
+				t.Errorf("write response: %v", err)
+			}
 		})
 		err := postPayment(context.Background(), newTestHTTPClient(srv))
 		assertLookUp(t, err, true)
@@ -143,7 +147,7 @@ func TestShouldLookUpBeforeResubmit_RealTransport(t *testing.T) {
 	})
 
 	t.Run("undecodable 2xx", func(t *testing.T) {
-		srv := newRecoveryServer(t, respond(http.StatusCreated, "<html>"))
+		srv := newRecoveryServer(t, respond(t, http.StatusCreated, "<html>"))
 		err := postPayment(context.Background(), newTestHTTPClient(srv))
 		assertLookUp(t, err, true)
 		if !strings.HasPrefix(err.Error(), "yellowcard: decode response:") {
@@ -152,7 +156,7 @@ func TestShouldLookUpBeforeResubmit_RealTransport(t *testing.T) {
 	})
 
 	t.Run("oversized 2xx", func(t *testing.T) {
-		srv := newRecoveryServer(t, respond(http.StatusCreated, oversizedBody))
+		srv := newRecoveryServer(t, respond(t, http.StatusCreated, oversizedBody))
 		err := postPayment(context.Background(), newTestHTTPClient(srv))
 		assertLookUp(t, err, true)
 		if !strings.Contains(err.Error(), "response body exceeds") {
@@ -161,7 +165,7 @@ func TestShouldLookUpBeforeResubmit_RealTransport(t *testing.T) {
 	})
 
 	t.Run("503", func(t *testing.T) {
-		srv := newRecoveryServer(t, respond(http.StatusServiceUnavailable, `{"code":"InternalServerError","message":"x"}`))
+		srv := newRecoveryServer(t, respond(t, http.StatusServiceUnavailable, `{"code":"InternalServerError","message":"x"}`))
 		err := postPayment(context.Background(), newTestHTTPClient(srv))
 		assertLookUp(t, err, true)
 		if _, ok := errors.AsType[*shared.APIError](err); !ok {
@@ -170,17 +174,17 @@ func TestShouldLookUpBeforeResubmit_RealTransport(t *testing.T) {
 	})
 
 	t.Run("429", func(t *testing.T) {
-		srv := newRecoveryServer(t, respond(http.StatusTooManyRequests, `{}`))
+		srv := newRecoveryServer(t, respond(t, http.StatusTooManyRequests, `{}`))
 		assertLookUp(t, postPayment(context.Background(), newTestHTTPClient(srv)), false)
 	})
 
 	t.Run("400", func(t *testing.T) {
-		srv := newRecoveryServer(t, respond(http.StatusBadRequest, `{}`))
+		srv := newRecoveryServer(t, respond(t, http.StatusBadRequest, `{}`))
 		assertLookUp(t, postPayment(context.Background(), newTestHTTPClient(srv)), false)
 	})
 
 	t.Run("oversized 4xx", func(t *testing.T) {
-		srv := newRecoveryServer(t, respond(http.StatusBadRequest, oversizedBody))
+		srv := newRecoveryServer(t, respond(t, http.StatusBadRequest, oversizedBody))
 		err := postPayment(context.Background(), newTestHTTPClient(srv))
 		assertLookUp(t, err, false)
 		if _, ok := errors.AsType[*shared.UnreadableResponseError](err); ok {
@@ -189,7 +193,7 @@ func TestShouldLookUpBeforeResubmit_RealTransport(t *testing.T) {
 	})
 
 	t.Run("connection refused", func(t *testing.T) {
-		srv := httptest.NewServer(respond(http.StatusCreated, `{}`))
+		srv := httptest.NewServer(respond(t, http.StatusCreated, `{}`))
 		srv.Close()
 		assertLookUp(t, postPayment(context.Background(), newTestHTTPClient(srv)), false)
 	})
