@@ -211,14 +211,22 @@ not retracted (https://go.dev/ref/mod#go-mod-file-retract).
    ```bash
    git tag -a v1.0.1 -m "v1.0.1"
    git cat-file -t v1.0.1
+   git rev-parse 'v1.0.1^{commit}'
+   git rev-parse main
    ```
+
+   `git cat-file -t v1.0.1` prints `tag`, and the last two commands print the
+   same commit hash.
 
 3. Push `main`, then the tag by name (human step):
 
    ```bash
    git push ambulando main
    git push ambulando v1.0.1
+   git ls-remote ambulando refs/tags/v1.0.1
    ```
+
+   `git ls-remote` prints one line ending in `refs/tags/v1.0.1`.
 
 4. Warm the proxy, then verify `@latest`:
 
@@ -257,10 +265,11 @@ example. Substitute your own versions.
    and the new tag must be higher than those too. The retraction tag is the
    next `v1.0.x` above the highest version: `v1.0.2`.
 
-2. Publish the fixed `v0.1.1` first, by following steps 3-9 with `v0.1.1` in
-   place of `v0.1.0`. If the retraction tag goes out first, every published
-   version is retracted and `@latest` fails with
-   `no matching versions for query "latest"`.
+2. Publish the fixed `v0.1.1` first, by following sections 3 to 9 of this
+   guide (Where to tag, Pre-release checks, Stray-tag check, Release commit,
+   Create the tag, Push, Warm the proxy) with `v0.1.1` in place of `v0.1.0`.
+   If the retraction tag goes out first, every published version is retracted
+   and `@latest` fails with `no matching versions for query "latest"`.
 
 3. On `main`, edit `go.mod`. Widen the self-retraction to cover the new tag and
    add a line for the bad version:
@@ -288,16 +297,22 @@ example. Substitute your own versions.
    ```bash
    git tag -a v1.0.2 -m "v1.0.2"
    git cat-file -t v1.0.2
+   git rev-parse 'v1.0.2^{commit}'
+   git rev-parse main
    ```
 
-   `git cat-file -t v1.0.2` prints `tag`.
+   `git cat-file -t v1.0.2` prints `tag`, and the last two commands print the
+   same commit hash.
 
 5. Push `main`, then the tag by name (human step):
 
    ```bash
    git push ambulando main
    git push ambulando v1.0.2
+   git ls-remote ambulando refs/tags/v1.0.2
    ```
+
+   `git ls-remote` prints one line ending in `refs/tags/v1.0.2`.
 
 6. Warm the proxy, then verify `@latest` and the retraction:
 
