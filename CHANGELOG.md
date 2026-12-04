@@ -78,6 +78,7 @@ All notable changes to this project are documented in this file. The format is b
 - `CONTRIBUTING.md`: setup, the checks to run before a pull request, sandbox tests and the commit rules.
 - `.github/dependabot.yml`, with weekly `gomod` and `github-actions` updates.
 - `docs/RELEASING.md`: prerequisites, the published `v1.0.0` and its retraction, the pre-release checks, the release commit, the annotated tag, the push, the proxy warm-up, and how to retract a bad `v0.x` release with a new self-retracting `v1.0.x` tag.
+- The sandbox examples no longer import `internal/dotenv`: each loads `.env.test` with its own `envfile.go`, so an example builds when its directory is copied into another module.
 
 ### Changed
 

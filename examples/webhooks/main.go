@@ -33,7 +33,6 @@ import (
 	"time"
 
 	yellowcard "github.com/ambulando/yellowcard-sdk"
-	"github.com/ambulando/yellowcard-sdk/internal/dotenv"
 	"github.com/ambulando/yellowcard-sdk/shared"
 	"github.com/ambulando/yellowcard-sdk/webhooks"
 )
@@ -59,7 +58,7 @@ func main() {
 // loadCredentials loads .env.test when present and returns YC_API_KEY and
 // YC_SECRET_KEY. It returns an error when either is empty.
 func loadCredentials() (apiKey, secretKey string, err error) {
-	if err := dotenv.Load(".env.test"); err != nil && !errors.Is(err, fs.ErrNotExist) {
+	if err := loadEnvFile(".env.test"); err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return "", "", err
 	}
 	apiKey = os.Getenv("YC_API_KEY")

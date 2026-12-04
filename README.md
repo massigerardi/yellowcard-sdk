@@ -1012,6 +1012,10 @@ go run ./examples/referencedata
 
 Variables already exported in the shell win over `.env.test`.
 
+The sandbox examples import only public packages of the SDK. Each loads
+`.env.test` with its own `envfile.go`, so to reuse one in your own module, copy
+its whole directory (`main.go` and `envfile.go`).
+
 The Receives example first shows local validation: it sets both `amount` and
 `localAmount` and prints each `*shared.ValidationError` without sending a request.
 It then submits an NG bank receive funded from the sandbox success account,

@@ -1,6 +1,5 @@
 // Package dotenv is a minimal KEY=VALUE loader for the SDK's own sandbox
-// tests and examples. It handles no quotes, no export prefix and no variable
-// expansion.
+// tests. It handles no quotes, no export prefix and no variable expansion.
 package dotenv
 
 import (

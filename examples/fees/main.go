@@ -25,7 +25,6 @@ import (
 
 	yellowcard "github.com/ambulando/yellowcard-sdk"
 	"github.com/ambulando/yellowcard-sdk/fees"
-	"github.com/ambulando/yellowcard-sdk/internal/dotenv"
 	"github.com/ambulando/yellowcard-sdk/referencedata"
 	"github.com/ambulando/yellowcard-sdk/sandbox"
 	"github.com/ambulando/yellowcard-sdk/shared"
@@ -46,7 +45,7 @@ func main() {
 // sandboxClient loads .env.test when present and builds a sandbox Client from
 // YC_API_KEY and YC_SECRET_KEY. It returns an error when either is empty.
 func sandboxClient() (*yellowcard.Client, error) {
-	if err := dotenv.Load(".env.test"); err != nil && !errors.Is(err, fs.ErrNotExist) {
+	if err := loadEnvFile(".env.test"); err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return nil, err
 	}
 	apiKey := os.Getenv("YC_API_KEY")

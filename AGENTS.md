@@ -81,7 +81,7 @@ Variables already set in the environment take precedence over `.env.test`.
   | `internal/payout` | The payout core (`payout.Core`) behind `payments.Service` and `sends.Service`, set up only by the path roots those packages own |
   | `internal/request` | `PathSegment`, `EnumViolations`, the shared list query encoder and `AllByOffset`, the one offset-paging iterator behind the payout and receive `All` methods |
   | `internal/testkit`, `internal/fakeserver`, `internal/sandboxtest`, `internal/payouttest` | Test helpers more than one package needs |
-  | `sandbox`, `internal/dotenv` | Sandbox test values and the `.env.test` loader |
+  | `sandbox`, `internal/dotenv` | Sandbox test values, and the sandbox tests' `.env.test` loader |
 
 - Imports go one way. `shared` imports no package of this module.
   `internal/transport` imports only `shared`. `internal/payout` imports only
@@ -91,6 +91,10 @@ Variables already set in the environment take precedence over `.env.test`.
   `webhooks/webhooktest` imports only `shared` (not `webhooks`, the root
   package or `internal/...`). Only `examples/...` and external `_test`
   packages import the root package.
+- `examples/...` import only public packages of the module, never
+  `internal/...`. Each sandbox example carries its own copy of `envfile.go`
+  for `.env.test`. The eight copies are kept byte-identical, so an example can
+  be copied out of the module.
 - One shared transport (`internal/transport`). `yellowcard.New` builds one
   `*transport.Client` and passes it to each service's
   `NewService(client *transport.Client) *Service`. Services are the only layer
