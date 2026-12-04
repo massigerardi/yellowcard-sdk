@@ -102,6 +102,7 @@ All notable changes to this project are documented in this file. The format is b
 - `examples/quickstart` reads the sandbox credentials from `YC_API_KEY` and `YC_SECRET_KEY` in the environment instead of hard-coded placeholders, and exits with a message naming both when either is empty.
 - The GitHub Actions in `.github/workflows/ci.yml` and `.github/workflows/sandbox.yml` are pinned to full commit SHAs with a `# vX.Y.Z` version comment, which Dependabot updates.
 - CD-38 in `docs/CONTRACT-DECISIONS.md` records that the sandbox treats the custody list `endDate` as exclusive, and the README Known sandbox behaviour list and `examples/transactions` cite it.
+- `Transactions.All` ends with `transactions.ErrRepeatedCursor` instead of looping forever when a page's `NextCursor` repeats the cursor it was requested with (CD-60).
 
 ### Fixed
 

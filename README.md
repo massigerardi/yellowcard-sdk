@@ -697,7 +697,7 @@ fmt.Printf("estimated fee %s %s\n", fee.GasFee, fee.GasToken)
 
 `client.Transactions.List` lists custody sends and receives (`GET /business/transactions`, no trailing slash) with `transactions.CustodyTransactionListParams` and returns one `transactions.CustodyTransactionPage`. Only the filters you set are sent. `StartDate` and `EndDate` go out as ISO dates (`2006-01-02`) in the time's own location, so the time of day is dropped (CD-38). The server pages by cursor (15 per page by default, at most 100).
 
-The simple way to walk every page is `client.Transactions.All`. It sends your `Cursor` first, then each page's `NextCursor` with the same filters, fetches each page as you range, and stops after the page with an empty `NextCursor` or at the first error, which it yields once without retrying:
+The simple way to walk every page is `client.Transactions.All`. It sends your `Cursor` first, then each page's `NextCursor` with the same filters, fetches each page as you range, and stops after the page with an empty `NextCursor` or at the first error, which it yields once without retrying. When the server sends back the cursor it was just given, it stops with `transactions.ErrRepeatedCursor` instead of requesting the same page again:
 
 ```go
 for transaction, err := range client.Transactions.All(ctx, transactions.CustodyTransactionListParams{

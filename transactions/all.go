@@ -2,10 +2,16 @@ package transactions
 
 import (
 	"context"
+	"errors"
 	"iter"
 
 	"github.com/ambulando/yellowcard-sdk/shared"
 )
+
+// ErrRepeatedCursor is yielded by Service.All when a page's
+// Pagination.NextCursor equals the cursor that page was requested with, which
+// would otherwise make the walk request the same page forever (CD-60).
+var ErrRepeatedCursor = errors.New("yellowcard: custody transactions page repeated its cursor")
 
 // All ranges over every custody transaction of GET /business/transactions,
 // fetching each page with Service.List. Pages are fetched lazily as the
@@ -15,7 +21,9 @@ import (
 //
 // The first request sends params.Cursor. Each next request sends the previous
 // page's Pagination.NextCursor as Cursor, with every other filter unchanged.
-// The first page with an empty NextCursor ends the walk (CD-38, CD-57).
+// The first page with an empty NextCursor ends the walk (CD-38, CD-57). A page
+// whose NextCursor equals the cursor it was requested with ends the walk with
+// ErrRepeatedCursor, after that page's transactions (CD-60).
 //
 // The walk stops on the first error, which it yields once (an HTTP error as
 // *shared.APIError); it never retries.
@@ -34,6 +42,10 @@ func (s *Service) All(ctx context.Context, params CustodyTransactionListParams) 
 				}
 			}
 			if result.Pagination.NextCursor == "" {
+				return
+			}
+			if result.Pagination.NextCursor == page.Cursor {
+				yield(shared.CustodyTransaction{}, ErrRepeatedCursor)
 				return
 			}
 			page.Cursor = result.Pagination.NextCursor
