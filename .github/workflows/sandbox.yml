@@ -1,0 +1,39 @@
+name: Sandbox
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.x"
+          check-latest: true
+
+      - name: go test (sandbox)
+        shell: bash
+        env:
+          YC_SANDBOX: "1"
+          YC_API_KEY: ${{ secrets.YC_API_KEY }}
+          YC_SECRET_KEY: ${{ secrets.YC_SECRET_KEY }}
+        run: go test -count=1 -json -run Sandbox ./... | tee sandbox.json
+
+      - name: Count sandbox tests
+        run: |
+          passed=$(jq -s '[.[] | select(.Action == "pass" and (.Test // "" | test("^TestSandbox[^/]*$")) and .Package != "github.com/ambulando/yellowcard-sdk/internal/sandboxtest")] | length' sandbox.json)
+          echo "$passed sandbox tests passed"
+          if [ "$passed" -eq 0 ]; then
+            echo "::error::No sandbox calls were made. Check the repository secrets YC_API_KEY and YC_SECRET_KEY."
+            exit 1
+          fi
