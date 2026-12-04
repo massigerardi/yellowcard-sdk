@@ -44,6 +44,8 @@ go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
 
 `.github/workflows/ci.yml` runs `go mod tidy -diff`, `go vet`, `go test -race`, the example build, golangci-lint and govulncheck on every pull request and every push to `main`, on Go 1.26 and 1.27.
 
+`.github/workflows/sandbox.yml` runs `YC_SANDBOX=1 go test -count=1 -json -run Sandbox ./...` on manual dispatch and nightly, never on pull requests, on Go 1.27, with credentials from the `YC_API_KEY` and `YC_SECRET_KEY` repository secrets. It runs read-only (no `YC_SANDBOX_WRITE`) and fails when no sandbox test ran, so missing secrets cannot give a green run.
+
 Sandbox (opt-in, hits `https://sandbox.api.yellowcard.io`):
 
 ```bash
