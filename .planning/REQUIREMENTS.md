@@ -128,7 +128,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 - [x] **REL-03**: Personal data in request, response and event types (sender and recipient KYC, `apiKey`) is masked in `%v`, `%+v`, `%#v` and `slog` output, with tests for each type.
 - [x] **REL-04**: The README has a quickstart, a coverage table by docs section, the Go version policy and a sandbox-testing guide. Every exported symbol has godoc, which `go vet` and the linter confirm.
 - [x] **REL-05**: `CHANGELOG.md` (Keep a Changelog 1.1.0), `CONTRIBUTING.md` (setup, sandbox tests, commit rules) and Dependabot config are committed.
-- [ ] **REL-06**: Maintainer can follow `docs/RELEASING.md` to cut an annotated `v0.1.0` tag and warm the Go module proxy. The tag is created locally, and pushing it is a human step.
+- [x] **REL-06**: Maintainer can follow `docs/RELEASING.md` to cut an annotated `v0.1.0` tag and warm the Go module proxy. The tag is created locally, and pushing it is a human step.
 
 ## v2 Requirements
 
@@ -258,7 +258,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | REL-03 | Phase 9 | Complete |
 | REL-04 | Phase 9 | Complete |
 | REL-05 | Phase 9 | Complete |
-| REL-06 | Phase 9 | Pending |
+| REL-06 | Phase 9 | Complete |
 
 **Coverage:**
 - v1 requirements: 77 total
