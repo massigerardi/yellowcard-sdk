@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
-	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/fakeserver"
+	"github.com/massigerardi/yellowcard-sdk/internal/sandboxtest"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 var createWebhookRoute = map[string]fakeserver.Route{

@@ -3,7 +3,7 @@ package payout
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // Submit validates params and posts them to the core's BasePath, returning

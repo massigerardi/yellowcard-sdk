@@ -11,7 +11,7 @@ last_mapped_at: 2026-11-28
 
 **Runner:**
 - Go's built-in `testing` package. No third-party test framework.
-- Module: `github.com/ambulando/yellowcard-sdk`, `go 1.22` (`go.mod`).
+- Module: `github.com/massigerardi/yellowcard-sdk`, `go 1.22` (`go.mod`).
 - Config: none. There is no `testing` config file, Makefile, or CI workflow in the repo.
 
 **Assertion Library:**

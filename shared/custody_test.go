@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 func TestCustodyEnum_UnknownValuesDecode(t *testing.T) {

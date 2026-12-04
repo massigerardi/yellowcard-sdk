@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // newTestHTTPClient creates a Client pointed at the given test server.

@@ -7,8 +7,8 @@ package receives
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
 )
 
 // Receive paths are exact constants: each trailing slash is kept or omitted

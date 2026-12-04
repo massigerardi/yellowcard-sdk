@@ -3,8 +3,8 @@ package transactions
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // GetSend gets a custody send with GET /business/sends/{id}

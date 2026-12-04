@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
-	"github.com/ambulando/yellowcard-sdk/shared"
-	"github.com/ambulando/yellowcard-sdk/webhooks"
-	"github.com/ambulando/yellowcard-sdk/webhooks/webhooktest"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/webhooks"
+	"github.com/massigerardi/yellowcard-sdk/webhooks/webhooktest"
 )
 
 type webhookVector struct {

@@ -3,7 +3,7 @@ package sends
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // Accept approves a send awaiting approval (submitted without ForceAccept,

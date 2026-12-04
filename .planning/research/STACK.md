@@ -221,7 +221,7 @@ formatters:
   enable: [gofmt, goimports]   # not gofumpt: contributors' `go fmt` must produce a clean tree
   settings:
     goimports:
-      local-prefixes: [github.com/ambulando/yellowcard-sdk]
+      local-prefixes: [github.com/massigerardi/yellowcard-sdk]
 ```
 
 Do not enable `canonicalheader`. It would flag YellowCard's `X-YC-*` header names, and Go canonicalizes header keys anyway.
@@ -266,7 +266,7 @@ jobs:
 
 1. Keep `CHANGELOG.md` in **Keep a Changelog 1.1.0** format (`## [Unreleased]`, then `### Added/Changed/Deprecated/Removed/Fixed/Security`). Each factory job adds its line under `[Unreleased]` in the same PR, so the 4-lens review covers the changelog entry too.
 2. Release: move `[Unreleased]` to `## [0.1.0] - YYYY-MM-DD`, commit, then `git tag -a v0.1.0 -m "v0.1.0"` and `git push origin v0.1.0`.
-3. Warm the proxy and pkg.go.dev: `GOPROXY=proxy.golang.org go list -m github.com/ambulando/yellowcard-sdk@v0.1.0`. pkg.go.dev shows docs only if it detects a licence. `LICENSE.md` (MIT) is already present and detectable.
+3. Warm the proxy and pkg.go.dev: `GOPROXY=proxy.golang.org go list -m github.com/massigerardi/yellowcard-sdk@v0.1.0`. pkg.go.dev shows docs only if it detects a licence. `LICENSE.md` (MIT) is already present and detectable.
 4. `gh release create v0.1.0 --notes-file <(extracted section)`.
 5. To pull a bad tag, use a `retract v0.x.y` directive in `go.mod` and tag a fix. **Never** move or delete a pushed tag: the proxy and sumdb cache it forever.
 6. No goreleaser. It builds and ships binaries, and a library has none.

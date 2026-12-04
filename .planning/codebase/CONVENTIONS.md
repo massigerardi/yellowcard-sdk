@@ -44,7 +44,7 @@ last_mapped_at: 2026-11-28
 - No `golangci-lint` configuration is detected.
 
 **Module:**
-- Module path `github.com/ambulando/yellowcard-sdk`, `go 1.22` (`go.mod`). Use language features available in Go 1.22 (for example `errors.Join` in `receive.go`, `any` alias in `client.go`).
+- Module path `github.com/massigerardi/yellowcard-sdk`, `go 1.22` (`go.mod`). Use language features available in Go 1.22 (for example `errors.Join` in `receive.go`, `any` alias in `client.go`).
 
 ## Import Organization
 

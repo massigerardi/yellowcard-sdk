@@ -3,7 +3,7 @@ package webhooks
 import (
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 func TestParseWebhookEvent_Routing(t *testing.T) {

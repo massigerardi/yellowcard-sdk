@@ -31,7 +31,7 @@ jobs:
 
       - name: Count sandbox tests
         run: |
-          passed=$(jq -s '[.[] | select(.Action == "pass" and (.Test // "" | test("^TestSandbox[^/]*$")) and .Package != "github.com/ambulando/yellowcard-sdk/internal/sandboxtest")] | length' sandbox.json)
+          passed=$(jq -s '[.[] | select(.Action == "pass" and (.Test // "" | test("^TestSandbox[^/]*$")) and .Package != "github.com/massigerardi/yellowcard-sdk/internal/sandboxtest")] | length' sandbox.json)
           echo "$passed sandbox tests passed"
           if [ "$passed" -eq 0 ]; then
             echo "::error::No sandbox calls were made. Check the repository secrets YC_API_KEY and YC_SECRET_KEY."

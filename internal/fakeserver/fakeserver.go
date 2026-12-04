@@ -18,8 +18,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
 )
 
 // APIKey is the API key the fake server expects in every Authorization header.

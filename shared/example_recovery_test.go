@@ -6,9 +6,9 @@ import (
 	"log"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk"
-	"github.com/ambulando/yellowcard-sdk/payments"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk"
+	"github.com/massigerardi/yellowcard-sdk/payments"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // findPayoutBySequenceID looks the payout up to 5 times, 2 seconds apart,

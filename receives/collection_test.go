@@ -10,8 +10,8 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // collectionZeroExampleLeaves are the Collection leaves that

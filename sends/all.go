@@ -4,9 +4,9 @@ import (
 	"context"
 	"iter"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
-	"github.com/ambulando/yellowcard-sdk/payments"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/payments"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // All ranges over every payout of GET /business/sends/, the list of

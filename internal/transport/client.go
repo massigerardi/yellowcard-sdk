@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // sdkVersion is the release version sent in the User-Agent. The release

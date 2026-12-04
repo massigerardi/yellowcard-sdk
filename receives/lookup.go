@@ -3,7 +3,7 @@ package receives
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
 )
 
 // Get gets a receive by its collection ID (a UUID). An empty, "." or ".." id

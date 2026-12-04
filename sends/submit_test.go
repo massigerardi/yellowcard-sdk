@@ -11,15 +11,15 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
-	"github.com/ambulando/yellowcard-sdk/internal/payouttest"
-	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
-	"github.com/ambulando/yellowcard-sdk/payments"
-	"github.com/ambulando/yellowcard-sdk/referencedata"
-	"github.com/ambulando/yellowcard-sdk/sandbox"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/fakeserver"
+	"github.com/massigerardi/yellowcard-sdk/internal/payouttest"
+	"github.com/massigerardi/yellowcard-sdk/internal/sandboxtest"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/payments"
+	"github.com/massigerardi/yellowcard-sdk/referencedata"
+	"github.com/massigerardi/yellowcard-sdk/sandbox"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // sendSubmitRoute serves the verbatim 201 southAfrica example of

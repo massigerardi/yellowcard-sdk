@@ -10,10 +10,10 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
-	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/fakeserver"
+	"github.com/massigerardi/yellowcard-sdk/internal/sandboxtest"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 const specAddressVaultID = "7b3e5c9a-2f14-4c8d-a1e6-9b0d3f2a1c45"

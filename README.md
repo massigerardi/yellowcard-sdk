@@ -5,12 +5,12 @@ Go client for the [YellowCard](https://yellowcard.io) API — a crypto exchange 
 ## Installation
 
 ```bash
-go get github.com/ambulando/yellowcard-sdk@v0.1.0
+go get github.com/massigerardi/yellowcard-sdk@v0.1.0
 ```
 
 Requires Go 1.26 or later; see the [Go version policy](#go-version-policy).
 
-Pin the version. An old `v1.0.0` from before this rewrite is still on the Go module proxy, so `go get` without a version installs it until it is retracted (see `docs/RELEASING.md`).
+Pin the version. The repository has an old `v1.0.0` tag from before this rewrite; if it ever reaches the Go module proxy, `go get` without a version would install it instead (see `docs/RELEASING.md`).
 
 ## Packages
 
@@ -18,7 +18,7 @@ The root package builds the client, and each docs section has its own package:
 
 | Package | Holds |
 |---------|-------|
-| `github.com/ambulando/yellowcard-sdk` (`yellowcard`) | `Client`, `New`, `Client.Do` and the options `WithSandbox`, `WithBaseURL` and `WithHTTPClient` |
+| `github.com/massigerardi/yellowcard-sdk` (`yellowcard`) | `Client`, `New`, `Client.Do` and the options `WithSandbox`, `WithBaseURL` and `WithHTTPClient` |
 | `.../referencedata` | Reference Data: rates, channels, crypto channels, networks, country config and account balances (`client.ReferenceData`) |
 | `.../receives` | Receives: Africa collections (`client.Receives`), `SubmitParams`, `ListParams` and `Collection` |
 | `.../payments` | Payouts under `/business/payments` (`client.Payments`), `SubmitParams` and `ListParams` |
@@ -108,7 +108,7 @@ endpoint (see [Any endpoint](#any-endpoint)).
 In a Go module (run `go mod init` first if you have none), add the SDK:
 
 ```bash
-go get github.com/ambulando/yellowcard-sdk@v0.1.0
+go get github.com/massigerardi/yellowcard-sdk@v0.1.0
 ```
 
 Export your YellowCard sandbox credentials:
@@ -133,8 +133,8 @@ import (
     "log"
     "os"
 
-    yellowcard "github.com/ambulando/yellowcard-sdk"
-    "github.com/ambulando/yellowcard-sdk/referencedata"
+    yellowcard "github.com/massigerardi/yellowcard-sdk"
+    "github.com/massigerardi/yellowcard-sdk/referencedata"
 )
 
 func main() {
@@ -1177,7 +1177,7 @@ production, on mainnet or with real funds. See
 [Sandbox Testing](https://docs.yellowcard.engineering/docs/sandbox-testing-api).
 
 ```go
-import "github.com/ambulando/yellowcard-sdk/sandbox"
+import "github.com/massigerardi/yellowcard-sdk/sandbox"
 
 accountNumber := sandbox.SuccessMomoNumber("234") // "+2341111111111", completes in the sandbox
 ```

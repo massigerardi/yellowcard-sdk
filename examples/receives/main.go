@@ -22,10 +22,10 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	yellowcard "github.com/ambulando/yellowcard-sdk"
-	"github.com/ambulando/yellowcard-sdk/receives"
-	"github.com/ambulando/yellowcard-sdk/sandbox"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	yellowcard "github.com/massigerardi/yellowcard-sdk"
+	"github.com/massigerardi/yellowcard-sdk/receives"
+	"github.com/massigerardi/yellowcard-sdk/sandbox"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 func main() {

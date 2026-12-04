@@ -6,8 +6,8 @@
 package sends
 
 import (
-	"github.com/ambulando/yellowcard-sdk/internal/payout"
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/internal/payout"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
 )
 
 // Send paths are exact constants: each trailing slash is kept or omitted as

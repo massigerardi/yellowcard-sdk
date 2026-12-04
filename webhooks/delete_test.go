@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
-	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/fakeserver"
+	"github.com/massigerardi/yellowcard-sdk/internal/sandboxtest"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 const deleteWebhookURI = "/business/webhooks/9c1e4f2a-3b7d-4a6c-9e21-8f5b0c2d1a34"

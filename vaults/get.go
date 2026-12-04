@@ -3,8 +3,8 @@ package vaults
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // Asset is one crypto asset held in a vault, as returned by

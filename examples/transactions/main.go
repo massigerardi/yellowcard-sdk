@@ -27,9 +27,9 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	yellowcard "github.com/ambulando/yellowcard-sdk"
-	"github.com/ambulando/yellowcard-sdk/shared"
-	"github.com/ambulando/yellowcard-sdk/transactions"
+	yellowcard "github.com/massigerardi/yellowcard-sdk"
+	"github.com/massigerardi/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/transactions"
 )
 
 // sendToken is the token the example estimates and sends.

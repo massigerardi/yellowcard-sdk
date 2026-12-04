@@ -1,6 +1,6 @@
 package receives
 
-import "github.com/ambulando/yellowcard-sdk/shared"
+import "github.com/massigerardi/yellowcard-sdk/shared"
 
 // Collection is a receive (collection) as returned by every receive endpoint:
 // submit, get, get by sequence ID, accept, deny, cancel, refund and each item

@@ -3,7 +3,7 @@ package referencedata
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 const pathCryptoChannels = "/business/channels/crypto"

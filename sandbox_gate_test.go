@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
+	"github.com/massigerardi/yellowcard-sdk/internal/sandboxtest"
 )
 
 // TestSandboxGate is the Phase 1 foundations gate (FND-10): signed GETs

@@ -6,8 +6,8 @@ import (
 	"errors"
 	"net/url"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // SubmitParams is the request body of POST /business/receive in the

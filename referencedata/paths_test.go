@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/internal/fakeserver"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
 )
 
 func TestServicePaths_ReferenceData(t *testing.T) {

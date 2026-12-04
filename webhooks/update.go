@@ -3,7 +3,7 @@ package webhooks
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // UpdateParams is the body of PUT /business/webhooks/. ID is the webhook to

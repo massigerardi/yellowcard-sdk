@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
 )
 
 func TestRedact_ClientFormatters(t *testing.T) {

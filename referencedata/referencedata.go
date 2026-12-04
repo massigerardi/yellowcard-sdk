@@ -4,7 +4,7 @@
 // yellowcard.Client.ReferenceData.
 package referencedata
 
-import "github.com/ambulando/yellowcard-sdk/internal/transport"
+import "github.com/massigerardi/yellowcard-sdk/internal/transport"
 
 // Service covers the Reference Data lookups of the Payments API
 // docs section: rates, channels, networks, country config and balances. The

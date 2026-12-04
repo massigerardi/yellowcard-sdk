@@ -6,10 +6,10 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
-	"github.com/ambulando/yellowcard-sdk/internal/payouttest"
-	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/fakeserver"
+	"github.com/massigerardi/yellowcard-sdk/internal/payouttest"
+	"github.com/massigerardi/yellowcard-sdk/internal/sandboxtest"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 func TestPaymentsService_Accept(t *testing.T) {

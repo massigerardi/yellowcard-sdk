@@ -3,7 +3,7 @@ package payments
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // Submit creates a payout in the Africa shape (CD-28) with

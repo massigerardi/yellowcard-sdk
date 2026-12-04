@@ -4,7 +4,7 @@
 // distinct from the fiat payouts of the sends package.
 package transactions
 
-import "github.com/ambulando/yellowcard-sdk/internal/transport"
+import "github.com/massigerardi/yellowcard-sdk/internal/transport"
 
 // Service covers the custody transaction endpoints of the Wallets as a
 // Service docs section.

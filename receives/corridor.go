@@ -3,7 +3,7 @@ package receives
 import (
 	"strings"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // nigerianPayerViolations applies the Nigerian retail payer rule from

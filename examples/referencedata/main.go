@@ -19,8 +19,8 @@ import (
 	"log"
 	"os"
 
-	yellowcard "github.com/ambulando/yellowcard-sdk"
-	"github.com/ambulando/yellowcard-sdk/referencedata"
+	yellowcard "github.com/massigerardi/yellowcard-sdk"
+	"github.com/massigerardi/yellowcard-sdk/referencedata"
 )
 
 func main() {

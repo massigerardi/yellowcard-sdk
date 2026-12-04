@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // ListQuery is the list filter set that receives.ListParams and

@@ -5,8 +5,8 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // ListParams filters Service.List. A zero-value field is not

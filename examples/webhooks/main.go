@@ -32,9 +32,9 @@ import (
 	"os"
 	"time"
 
-	yellowcard "github.com/ambulando/yellowcard-sdk"
-	"github.com/ambulando/yellowcard-sdk/shared"
-	"github.com/ambulando/yellowcard-sdk/webhooks"
+	yellowcard "github.com/massigerardi/yellowcard-sdk"
+	"github.com/massigerardi/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/webhooks"
 )
 
 const (

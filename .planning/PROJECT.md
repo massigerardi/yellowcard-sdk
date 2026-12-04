@@ -2,7 +2,7 @@
 
 ## What This Is
 
-An open-source Go client library (`github.com/ambulando/yellowcard-sdk`) for the YellowCard B2B Payments API, the crypto/fiat payments platform described at https://docs.yellowcard.engineering/reference. It is for Go developers who integrate YellowCard payouts, collections, fees, webhooks and wallet custody into their own services. Milestone v0.1.0 covers eight services end to end: Reference Data, Receives, Payments, Sends, Fees, Webhooks, Vaults and Transactions. Each service has typed requests and responses, local validation, an offline test suite and an opt-in sandbox test for every endpoint. Later releases add the rest of the API.
+An open-source Go client library (`github.com/massigerardi/yellowcard-sdk`) for the YellowCard B2B Payments API, the crypto/fiat payments platform described at https://docs.yellowcard.engineering/reference. It is for Go developers who integrate YellowCard payouts, collections, fees, webhooks and wallet custody into their own services. Milestone v0.1.0 covers eight services end to end: Reference Data, Receives, Payments, Sends, Fees, Webhooks, Vaults and Transactions. Each service has typed requests and responses, local validation, an offline test suite and an opt-in sandbox test for every endpoint. Later releases add the rest of the API.
 
 ## Core Value
 
@@ -29,7 +29,7 @@ This held through v0.1.0. Every endpoint has a sandbox test, and the contract de
 
 <!-- Candidates for the next milestone. Define them with /gsd-new-milestone. -->
 
-- [ ] Publish v0.1.0 (human steps in `docs/RELEASING.md`): make `github.com/ambulando/yellowcard-sdk` public with `main` as the default branch, retract the already-published `v1.0.0`, tag and warm the proxy
+- [ ] Publish v0.1.0 (human steps in `docs/RELEASING.md`): make `github.com/massigerardi/yellowcard-sdk` public with `main` as the default branch, check whether the stray `v1.0.0` reached the proxy (retract it if so), tag and warm the proxy
 - [ ] Resolve the sandbox questions open with YellowCard: vault create returns 500 (CD-53), custody send lookup by sequence ID returns 404 (CD-37)
 - [ ] Sandbox-verify the remaining contract decisions: CD-11, CD-32, CD-33, CD-59
 - [ ] Next API sections: settlements, crypto conversions, fiat settlement/convert, RFQ, sub-wallets, virtual accounts, travel rule, recon, callback config
@@ -40,7 +40,7 @@ This held through v0.1.0. Every endpoint has a sandbox test, and the contract de
 - Remaining API areas in v0.x (settlements, crypto conversions, fiat settlement/convert, collections alias, RFQ, conversions, sub-wallets, virtual accounts, travel rule, recon, callback config): deferred past the first release, and now listed under Active as next-milestone candidates
 - Asia, LatAm and USD regional request variants: v0.x follows the generic reference plus the Africa send/receive shapes
 - Retries, rate limiting and caching inside the SDK: callers control them through `ctx` and `WithHTTPClient`. A thin SDK does not hide network behavior.
-- A v1.0.0 stability promise: the first release is v0.x, while the remaining sections are still to come. Note that a stray `v1.0.0` from the old codebase is already on the Go proxy and must be retracted (see `docs/RELEASING.md`).
+- A v1.0.0 stability promise: the first release is v0.x, while the remaining sections are still to come. Note that a stray local `v1.0.0` tag from the old codebase exists; it must never be pushed, and if it ever reached the proxy it must be retracted (see `docs/RELEASING.md`).
 
 ## Context
 
@@ -57,8 +57,8 @@ This held through v0.1.0. Every endpoint has a sandbox test, and the contract de
   - There is no custody-send recovery recipe.
   - The sandbox workflow and quickstart have never run with real repository secrets.
 - **Release blockers outside the code:**
-  - `ambulando/yellowcard-sdk` is not public (404), and `origin` is `massigerardi/yellowcard-sdk`.
-  - `origin`'s default branch is `development`.
+  - The module path is `github.com/massigerardi/yellowcard-sdk` (`origin`), changed from `ambulando` after v0.1.0 closed. The repository must be public for the proxy to fetch tags.
+  - `origin`'s default branch is `development`; `main` was pushed on 2026-12-04.
   - The local go1.27.3 fails govulncheck (GO-2026-6859); upgrade to go1.27.4+.
 - **Spec source.** The YellowCard OpenAPI reference, available through the `yellowcard` MCP server. Ambiguities are resolved and recorded as CD-n entries in `docs/CONTRACT-DECISIONS.md`.
 - **Execution model.** Work is built by the software factory (`.claude/skills/factory/SKILL.md`), queued from GSD with `/factory from-gsd <phase>`. Requirements must be atomic, independently buildable and reviewable, with explicit cross-requirement dependencies.
@@ -90,7 +90,7 @@ This held through v0.1.0. Every endpoint has a sandbox test, and the contract de
 | `Amount` (decimal wrapper) and a tolerant `Timestamp` as SDK-owned types | The global decimal JSON switch would affect integrators. The spec mixes ms and ISO timestamps | ✓ Good |
 | Opt-in sandbox tests, `.env.test` credentials | Keeps `go test ./...` offline and fast. Contract confidence comes from the real sandbox | ✓ Good |
 | Phase 1 = gap report plus foundation fixes | Shared transport bugs (signing, URL, types) would make every later service fail | ✓ Good |
-| Release as a v0.x GitHub tag | Signals that the API may still change while the remaining sections land | ⚠️ Revisit: a stray `v1.0.0` is already on the Go proxy; v0.x needs a self-retracting `v1.0.1` first (`docs/RELEASING.md`) |
+| Release as a v0.x GitHub tag | Signals that the API may still change while the remaining sections land | ⚠️ Revisit: a stray local `v1.0.0` tag exists; check the proxy before tagging, and retract with a self-retracting `v1.0.1` only if it was published (`docs/RELEASING.md` section 2) |
 | Execute through the software factory, one requirement per job | Each change gets spec, a 4-lens review and an approval gate | ✓ Good: 87 jobs; human sign-off on CI, money-moving and product calls. No GSD VERIFICATION files, so the milestone closed as an override |
 | Mask PII in `fmt`/`slog` by hand-listed fields (REL-03) | Reflection is ruled out; a forgotten field is hidden rather than leaked | ✓ Good; — Pending: whether to mask `CustomerUID`, `EndUserID`, crypto addresses |
 

@@ -3,9 +3,9 @@ package payouttest
 import (
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/referencedata"
-	"github.com/ambulando/yellowcard-sdk/sandbox"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/referencedata"
+	"github.com/massigerardi/yellowcard-sdk/sandbox"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 func TestPayoutSandboxBody_CarriesConfirmedFields(t *testing.T) {

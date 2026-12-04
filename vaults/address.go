@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // pathAddresses is the exact path of the deposit address endpoint, with no

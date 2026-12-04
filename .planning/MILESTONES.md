@@ -16,8 +16,8 @@
 - **Cross-service helpers:** status classification, `iter.Seq2` list iterators with a repeated-cursor guard, Africa corridor validation, and a create-recovery helper.
 - **Safety:** PII and credentials are masked in `fmt` and `slog` output.
 - **Spec decisions:** `docs/CONTRACT-DECISIONS.md` records 60 contract decisions, saying which ones the sandbox confirmed.
-- **Release tooling:** CI on Go 1.26/1.27 with golangci-lint and govulncheck, a nightly read-only sandbox workflow, Dependabot with SHA-pinned actions, CONTRIBUTING, and a release guide. The guide covers retracting the stray published `v1.0.0`.
+- **Release tooling:** CI on Go 1.26/1.27 with golangci-lint and govulncheck, a nightly read-only sandbox workflow, Dependabot with SHA-pinned actions, CONTRIBUTING, and a release guide. The guide covers checking for and retracting the stray `v1.0.0`.
 
-**Not yet done (human release steps, `docs/RELEASING.md`):** make `ambulando/yellowcard-sdk` public, retract `v1.0.0`, then tag and push `v0.1.0`. No git tag was created at milestone close.
+**Not yet done (human release steps, `docs/RELEASING.md`):** make `massigerardi/yellowcard-sdk` public with `main` as default branch, check whether the stray `v1.0.0` is on the proxy, then tag and push `v0.1.0`. (The module path moved from `ambulando` to `massigerardi` after close.) No git tag was created at milestone close.
 
 ---

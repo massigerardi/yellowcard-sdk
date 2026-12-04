@@ -1,4 +1,4 @@
-module github.com/ambulando/yellowcard-sdk
+module github.com/massigerardi/yellowcard-sdk
 
 go 1.26
 

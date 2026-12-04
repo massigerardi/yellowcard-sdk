@@ -23,7 +23,7 @@ last_mapped_at: 2026-11-28
 
 **Package Manager:**
 - Go modules (`go` command)
-- Module path: `github.com/ambulando/yellowcard-sdk` (`go.mod`)
+- Module path: `github.com/massigerardi/yellowcard-sdk` (`go.mod`)
 - Lockfile: `go.sum` is present but empty (0 lines). The module has no third-party `require` entries, so there is nothing to lock.
 
 ## Frameworks
@@ -56,7 +56,7 @@ last_mapped_at: 2026-11-28
 
 ## Module and Release Mechanics
 
-- Distributed via Git tags, not a registry. Consumers run `go get github.com/ambulando/yellowcard-sdk@vX.Y.Z` (`README.md`, "Releasing a new version").
+- Distributed via Git tags, not a registry. Consumers run `go get github.com/massigerardi/yellowcard-sdk@vX.Y.Z` (`README.md`, "Releasing a new version").
 - Semantic versioning. Major versions >= 2 require a `/v2` module path suffix (currently not applied).
 - Current branch in the working copy: `development`; main branch: `main`.
 

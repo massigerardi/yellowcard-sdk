@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // fakeOffsetList serves items in pages of at most perPage from an in-memory

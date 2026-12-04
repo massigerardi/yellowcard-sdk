@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
-	"github.com/ambulando/yellowcard-sdk/referencedata"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/referencedata"
 )
 
 func TestFakeServer_ServesFixtureToSignedClient(t *testing.T) {

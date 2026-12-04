@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/internal/sandboxtest"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
 )
 
 // nonCanonicalVector is the vector whose body has spaces and unordered keys,

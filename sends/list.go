@@ -3,9 +3,9 @@ package sends
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
-	"github.com/ambulando/yellowcard-sdk/payments"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/payments"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // List lists sends with GET /business/sends/, trailing slash included

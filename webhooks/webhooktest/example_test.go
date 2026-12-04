@@ -8,9 +8,9 @@ import (
 	"net/http/httptest"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
-	"github.com/ambulando/yellowcard-sdk/webhooks"
-	"github.com/ambulando/yellowcard-sdk/webhooks/webhooktest"
+	"github.com/massigerardi/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/webhooks"
+	"github.com/massigerardi/yellowcard-sdk/webhooks/webhooktest"
 )
 
 func ExampleSign() {

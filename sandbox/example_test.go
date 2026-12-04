@@ -3,7 +3,7 @@ package sandbox_test
 import (
 	"fmt"
 
-	"github.com/ambulando/yellowcard-sdk/sandbox"
+	"github.com/massigerardi/yellowcard-sdk/sandbox"
 )
 
 func ExampleSuccessMomoNumber() {

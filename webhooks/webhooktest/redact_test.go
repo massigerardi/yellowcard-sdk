@@ -3,9 +3,9 @@ package webhooktest_test
 import (
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
-	"github.com/ambulando/yellowcard-sdk/shared"
-	"github.com/ambulando/yellowcard-sdk/webhooks/webhooktest"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/webhooks/webhooktest"
 )
 
 func TestRedact_EventFormatters(t *testing.T) {

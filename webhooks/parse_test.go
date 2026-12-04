@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 func readWebhookFixture(t *testing.T, name string) []byte {

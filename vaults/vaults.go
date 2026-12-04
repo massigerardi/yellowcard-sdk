@@ -3,7 +3,7 @@
 // partner. Integrators reach it through yellowcard.Client.Vaults.
 package vaults
 
-import "github.com/ambulando/yellowcard-sdk/internal/transport"
+import "github.com/massigerardi/yellowcard-sdk/internal/transport"
 
 // Service covers the Vaults endpoints of the Wallets as a Service docs
 // section. The SDK never caches vaults; every call sends a request.

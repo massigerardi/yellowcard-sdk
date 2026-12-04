@@ -7,7 +7,7 @@
 // need no yellowcard.Client.
 package webhooks
 
-import "github.com/ambulando/yellowcard-sdk/internal/transport"
+import "github.com/massigerardi/yellowcard-sdk/internal/transport"
 
 // Service covers the Webhooks management endpoints of the Payments API docs
 // section. The SDK never caches webhook registrations; every call sends a

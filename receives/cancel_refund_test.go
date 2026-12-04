@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
-	"github.com/ambulando/yellowcard-sdk/internal/sandboxtest"
-	"github.com/ambulando/yellowcard-sdk/sandbox"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/fakeserver"
+	"github.com/massigerardi/yellowcard-sdk/internal/sandboxtest"
+	"github.com/massigerardi/yellowcard-sdk/sandbox"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 const cancelRefundReceiveID = "1239227d-f33a-4d7a-8520-0a0cf41988fb"

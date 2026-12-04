@@ -3,7 +3,7 @@ package fees
 import (
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
 )
 
 func TestRedact_BankAccountResolveParamsFormatters(t *testing.T) {

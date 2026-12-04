@@ -1,6 +1,6 @@
 # Project Research Summary
 
-**Project:** YellowCard Go SDK (`github.com/ambulando/yellowcard-sdk`)
+**Project:** YellowCard Go SDK (`github.com/massigerardi/yellowcard-sdk`)
 **Domain:** Open-source Go client library for an HMAC-signed B2B crypto/fiat payments REST API
 **Researched:** 2026-11-28
 **Confidence:** MEDIUM-HIGH (Go/stack patterns HIGH; YellowCard API behavior MEDIUM, nothing sandbox-verified yet; webhook algorithm LOW-MEDIUM)

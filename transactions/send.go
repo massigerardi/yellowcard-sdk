@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // pathSends is the exact path of the custody send create, with no trailing

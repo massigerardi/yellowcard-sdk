@@ -3,7 +3,7 @@ package webhooks
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
 )
 
 // Delete removes a webhook with DELETE /business/webhooks/{id}

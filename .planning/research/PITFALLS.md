@@ -444,7 +444,7 @@ Scale is modest (a thin client used by integrator backends), so only a few traps
 - [ ] **Sandbox tests:** with the `sandbox` tag and no creds, the suite **fails**. CI log shows a non-zero executed count. Resources cleaned up.
 - [ ] **PII:** `fmt.Sprintf("%v|%+v|%#v", recipient)` and slog output contain no DOB or ID number. `%+v` of `*httpClient` contains no secret.
 - [ ] **Repo hygiene:** `.env*` ignored. No keys in examples. `go.sum` committed. `go mod tidy` diff is empty in CI.
-- [ ] **Release:** pkg.go.dev renders docs (recognized license). Tag not moved after push. `go list -m github.com/ambulando/yellowcard-sdk@v0.1.0` resolves via proxy.
+- [ ] **Release:** pkg.go.dev renders docs (recognized license). Tag not moved after push. `go list -m github.com/massigerardi/yellowcard-sdk@v0.1.0` resolves via proxy.
 - [ ] **Uncommitted WIP:** audited line by line against the spec in P1, not committed as-is.
 
 ## Recovery Strategies

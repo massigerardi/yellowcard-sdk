@@ -3,7 +3,7 @@ package testkit
 import (
 	"errors"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // HasValidationError reports whether err (or any error joined into it) is a

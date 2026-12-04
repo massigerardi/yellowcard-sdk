@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // postPayment sends one POST with a JSON body to /business/payments.

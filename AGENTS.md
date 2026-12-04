@@ -7,7 +7,7 @@ tracked source of truth.
 
 ## What this is
 
-`github.com/ambulando/yellowcard-sdk` (`package yellowcard`) is an open-source
+`github.com/massigerardi/yellowcard-sdk` (`package yellowcard`) is an open-source
 Go client library for the YellowCard B2B Payments API. It is a library, not an
 application: there is no server, no dev server, no UI, and no ports to open.
 
@@ -180,7 +180,7 @@ after the body has been fully read.
    `sandboxtest.Credentials(t)` in the root package) and
    `sandboxtest.RequireWrite(t)`. Use `sandboxtest.UniqueSequenceID(t)`, and take bank
    and momo account numbers, crypto addresses and name markers from
-   `github.com/ambulando/yellowcard-sdk/sandbox` rather than hard-coding them.
+   `github.com/massigerardi/yellowcard-sdk/sandbox` rather than hard-coding them.
 6. Mutation check: flipping one JSON tag or path segment must make a test fail.
 7. Credentials and PII must not appear in `%v`, `%+v`, `%#v` or `slog` output.
    Test each formatter for types that carry them. Every request, response and

@@ -3,7 +3,7 @@ package vaults
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // pathVaults is the exact path of the vault collection, with no trailing

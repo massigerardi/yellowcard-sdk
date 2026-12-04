@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
 )
 
 func TestSign_KnownAnswerVectors(t *testing.T) {

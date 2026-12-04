@@ -8,9 +8,9 @@ package payout
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // Core sends the payout requests of one path family.

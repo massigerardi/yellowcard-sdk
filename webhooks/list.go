@@ -3,7 +3,7 @@ package webhooks
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 const pathWebhooks = "/business/webhooks/"

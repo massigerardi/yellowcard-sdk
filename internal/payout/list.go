@@ -5,8 +5,8 @@ import (
 	"iter"
 	"net/url"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // List sends GET ListPath with query and decodes the payments envelope.

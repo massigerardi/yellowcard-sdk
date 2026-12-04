@@ -8,9 +8,9 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
-	"github.com/ambulando/yellowcard-sdk/sandbox"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/fakeserver"
+	"github.com/massigerardi/yellowcard-sdk/sandbox"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 func TestReceivesService_ActionSendsBodylessSignedPost(t *testing.T) {

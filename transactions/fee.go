@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // pathSendFee is the exact path of the custody send fee estimate, with no

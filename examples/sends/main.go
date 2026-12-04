@@ -24,11 +24,11 @@ import (
 
 	"github.com/shopspring/decimal"
 
-	yellowcard "github.com/ambulando/yellowcard-sdk"
-	"github.com/ambulando/yellowcard-sdk/payments"
-	"github.com/ambulando/yellowcard-sdk/referencedata"
-	"github.com/ambulando/yellowcard-sdk/sandbox"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	yellowcard "github.com/massigerardi/yellowcard-sdk"
+	"github.com/massigerardi/yellowcard-sdk/payments"
+	"github.com/massigerardi/yellowcard-sdk/referencedata"
+	"github.com/massigerardi/yellowcard-sdk/sandbox"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 func main() {

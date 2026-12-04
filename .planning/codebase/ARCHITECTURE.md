@@ -38,7 +38,7 @@ last_mapped_at: 2026-11-28
 **Overall:** Single-package Go client library (flat layout), composition of thin per-resource service structs over one shared HTTP transport. No internal sub-packages, no goroutines owned by the library, no background work.
 
 **Key Characteristics:**
-- One importable package, `github.com/ambulando/yellowcard-sdk` (`package yellowcard`), declared in `go.mod` (`go 1.22`). Everything lives in the repo root.
+- One importable package, `github.com/massigerardi/yellowcard-sdk` (`package yellowcard`), declared in `go.mod` (`go 1.22`). Everything lives in the repo root.
 - Construction via functional options: `New(apiKey, secretKey string, opts ...Option) *Client` in `yellowcard.go`, with `Option func(*config)` defined in `options.go`.
 - Every service is a struct holding a single unexported `*httpClient` field (`client *httpClient`). Services are the only layer that knows API paths and request/response shapes.
 - All services share one `*httpClient` instance created in `New()`, so credentials, base URL, and the `*http.Client` are configured once.

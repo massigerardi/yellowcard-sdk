@@ -53,9 +53,9 @@ None.
 Carried into the next milestone:
 
 - [Release]: these are human steps from `docs/RELEASING.md`:
-  - `github.com/ambulando/yellowcard-sdk` returns 404 anonymously, and `origin` is `massigerardi/yellowcard-sdk`.
-  - `origin`'s default branch is `development`.
-  - A stray `v1.0.0` is on the Go proxy and needs a self-retracting `v1.0.1`.
+  - The module path is `github.com/massigerardi/yellowcard-sdk`, which is `origin` (changed from `ambulando` after v0.1.0 closed). The repository must be public for the proxy to fetch tags.
+  - `origin`'s default branch is `development`; `main` was pushed on 2026-12-04.
+  - A stray local `v1.0.0` tag exists. `origin` has no tags, so check the proxy before deciding on retraction (RELEASING.md section 2).
   - The local go1.27.3 fails govulncheck; upgrade to go1.27.4+.
 - [Sandbox]: two questions are open with YellowCard: vault create returns 500 (CD-53), and custody send lookup by sequence ID returns 404 (CD-37). CD-11, CD-32, CD-33 and CD-59 are not sandbox-verified.
 - [Sandbox]: `sandbox.yml` and `examples/quickstart` have never run with real repository secrets.

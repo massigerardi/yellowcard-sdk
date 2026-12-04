@@ -3,7 +3,7 @@ package transport
 import (
 	"encoding/json"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // newAPIError builds an *shared.APIError from a non-2xx response. Only code

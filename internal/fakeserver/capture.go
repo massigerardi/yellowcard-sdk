@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
 )
 
 // CapturedRequest records the request line of the last request a capture

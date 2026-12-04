@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/fakeserver"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/internal/fakeserver"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 const paymentsFailPendingLiquidityURI = "/business/payments/ba7d68a4-9fab-51f7-b56c-985d335bd709/fail-pending-liquidity"

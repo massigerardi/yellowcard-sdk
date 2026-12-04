@@ -3,7 +3,7 @@ package payments
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // FailPendingLiquidity fails a payout stuck in pending_liquidity or

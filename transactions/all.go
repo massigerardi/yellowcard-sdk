@@ -5,7 +5,7 @@ import (
 	"errors"
 	"iter"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // ErrRepeatedCursor is yielded by Service.All when a page's

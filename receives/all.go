@@ -4,7 +4,7 @@ import (
 	"context"
 	"iter"
 
-	"github.com/ambulando/yellowcard-sdk/internal/request"
+	"github.com/massigerardi/yellowcard-sdk/internal/request"
 )
 
 // All ranges over every collection of GET /business/receives/, fetching each

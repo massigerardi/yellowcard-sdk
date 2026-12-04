@@ -26,7 +26,7 @@ yellowcard-sdk/
 ├── receive.go             # PaymentsService (receive/collection payments) + request validation
 ├── receive_test.go        # Tests for receive.go (largest test file)
 ├── yellowcard.go          # Client type and New() constructor, base URL constants
-├── go.mod                 # Module github.com/ambulando/yellowcard-sdk, go 1.22
+├── go.mod                 # Module github.com/massigerardi/yellowcard-sdk, go 1.22
 ├── README.md              # Public usage documentation
 ├── LICENSE.md             # License text
 ├── CLAUDE.md              # Project guidance for Claude Code
@@ -57,7 +57,7 @@ The repository has a flat root package with one file per API resource. There is 
 - Purpose: Runnable example showing how to construct a sandbox client and call services.
 - Contains: One `main` package file.
 - Key files: `examples/quickstart/main.go`.
-- Import path: `github.com/ambulando/yellowcard-sdk` (aliased as `yellowcard`).
+- Import path: `github.com/massigerardi/yellowcard-sdk` (aliased as `yellowcard`).
 
 **`factory/`:**
 - Purpose: Local automation and planning tooling, not part of the library build.

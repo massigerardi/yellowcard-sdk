@@ -3,7 +3,7 @@ package payments
 import (
 	"testing"
 
-	"github.com/ambulando/yellowcard-sdk/internal/testkit"
+	"github.com/massigerardi/yellowcard-sdk/internal/testkit"
 )
 
 // TestPaymentSubmitParams_Validate_Corridor covers the Nigerian retail sender

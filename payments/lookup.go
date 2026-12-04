@@ -3,7 +3,7 @@ package payments
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // Get looks a payout up by its payment ID. An empty, "." or ".." id returns a

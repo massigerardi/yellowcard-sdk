@@ -26,15 +26,15 @@ import (
 	"context"
 	"errors"
 
-	"github.com/ambulando/yellowcard-sdk/fees"
-	"github.com/ambulando/yellowcard-sdk/internal/transport"
-	"github.com/ambulando/yellowcard-sdk/payments"
-	"github.com/ambulando/yellowcard-sdk/receives"
-	"github.com/ambulando/yellowcard-sdk/referencedata"
-	"github.com/ambulando/yellowcard-sdk/sends"
-	"github.com/ambulando/yellowcard-sdk/transactions"
-	"github.com/ambulando/yellowcard-sdk/vaults"
-	"github.com/ambulando/yellowcard-sdk/webhooks"
+	"github.com/massigerardi/yellowcard-sdk/fees"
+	"github.com/massigerardi/yellowcard-sdk/internal/transport"
+	"github.com/massigerardi/yellowcard-sdk/payments"
+	"github.com/massigerardi/yellowcard-sdk/receives"
+	"github.com/massigerardi/yellowcard-sdk/referencedata"
+	"github.com/massigerardi/yellowcard-sdk/sends"
+	"github.com/massigerardi/yellowcard-sdk/transactions"
+	"github.com/massigerardi/yellowcard-sdk/vaults"
+	"github.com/massigerardi/yellowcard-sdk/webhooks"
 )
 
 const (

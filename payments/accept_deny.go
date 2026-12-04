@@ -3,7 +3,7 @@ package payments
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // Accept approves a payout awaiting approval (submitted without ForceAccept,

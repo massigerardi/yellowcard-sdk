@@ -1,6 +1,6 @@
 package payments
 
-import "github.com/ambulando/yellowcard-sdk/shared"
+import "github.com/massigerardi/yellowcard-sdk/shared"
 
 // nigerianSenderViolations applies the Nigerian retail sender rule from
 // reference/submit-send-africa.md: sender.additionalIdType is "Required

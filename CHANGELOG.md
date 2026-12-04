@@ -19,7 +19,7 @@ All notable changes to this project are documented in this file. The format is b
 - `ReferenceData.ListCryptoChannels` lists crypto channels (`GET /business/channels/crypto`) as `CryptoChannel` values, with `Networks` keyed by network name and buy/sell limits per local currency as `Amount`.
 - `ReferenceData.GetCountryConfig` gets the per-country payment config (`GET /business/country/config`) as a `CountryConfig` with `Amount` limits and the `CountryConfigStatus` enum; both `country` and `currency` in `CountryConfigGetParams` are required and checked locally with `*ValidationError`.
 - `examples/referencedata`, a runnable sandbox example of every Reference Data method that loads credentials from `.env.test`.
-- `sandbox` package (`github.com/ambulando/yellowcard-sdk/sandbox`) with YellowCard's documented sandbox-only magic values: success and failure bank accounts, momo numbers per country calling code, crypto addresses per network, and crypto-receive and refund name markers.
+- `sandbox` package (`github.com/massigerardi/yellowcard-sdk/sandbox`) with YellowCard's documented sandbox-only magic values: success and failure bank accounts, momo numbers per country calling code, crypto addresses per network, and crypto-receive and refund name markers.
 - `Client.Receives` (`ReceivesService`) for the Receives docs section, and the `Collection` response type with every documented receive field (`CustomerDetails`, `FiatAccount`, `CollectionBankInfo`, `CollectionTravelRuleData`, `FiatMetaData`, `ReceiveSettlementInfo`).
 - `ReceivesService.Submit` submits a receive (`POST /business/receive`) with the Africa request shape `ReceiveSubmitParams` (with `ReceiveRecipient` and `ReceiveSource`); the public `ReceiveSubmitParams.Validate` checks required fields, the request enums, amount xor localAmount, the momo source, `redirectUrl` and `settlementInfo` locally, and Submit sends nothing when it fails.
 - `ReceivesService.Get` and `ReceivesService.GetBySequenceID` get a receive by ID (`GET /business/receive/{id}`) or by sequence ID (`GET /business/receive/sequence-id/{id}`), with no `/v2` prefix; a 404 matches `IsNotFound`.
@@ -82,6 +82,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
+- The module path is now `github.com/massigerardi/yellowcard-sdk` (was `github.com/ambulando/yellowcard-sdk`); update imports accordingly.
 - `New` now returns `(*Client, error)` and validates the base URL (breaking).
 - The module requires Go 1.26 and depends on `shopspring/decimal` v1.6.0.
 - Requests send a `User-Agent`, never follow redirects, cap response bodies at 10 MiB and time out after 30s by default.

@@ -25,7 +25,7 @@
   - Builders repeatedly loaded the main checkout's `.env.test` until the prompt said explicitly to use only the worktree's copy.
   - Copying `.env.test` into each worktree was a manual human step.
 - **Reviewers sometimes skipped writing their review file** (UX/UI/code lenses on doc-only jobs). Each case needed a nudge.
-- **Release facts were discovered late.** The stray `v1.0.0` on the proxy and the private `ambulando` repo only surfaced during REL-06. They should have been checked at roadmap time.
+- **Release facts were discovered late.** The stray `v1.0.0` tag and the wrong module path (`ambulando`, corrected to `massigerardi` after close) only surfaced during REL-06 and the README review. They should have been checked at roadmap time.
 
 ### Patterns Established
 - Sandbox tests gated by `YC_SANDBOX=1` / `YC_SANDBOX_WRITE=1` (not build tags), credentials only from the worktree's `.env.test`.

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/url"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 const pathCountryConfig = "/business/country/config"

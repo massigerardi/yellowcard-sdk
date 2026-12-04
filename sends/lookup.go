@@ -3,7 +3,7 @@ package sends
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // Get looks a send up by its payment ID at /business/send/{id}. These are the

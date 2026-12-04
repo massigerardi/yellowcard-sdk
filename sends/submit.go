@@ -3,8 +3,8 @@ package sends
 import (
 	"context"
 
-	"github.com/ambulando/yellowcard-sdk/payments"
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/payments"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // Submit creates a send in the Africa shape (CD-28) with POST /business/send

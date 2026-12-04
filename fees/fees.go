@@ -3,7 +3,7 @@
 // reach it through yellowcard.Client.Fees.
 package fees
 
-import "github.com/ambulando/yellowcard-sdk/internal/transport"
+import "github.com/massigerardi/yellowcard-sdk/internal/transport"
 
 // Service covers the Fees endpoints of the Payments API docs section. The SDK
 // never caches fee configs, quotes or bank account resolutions; every call

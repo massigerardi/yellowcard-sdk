@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // pathTransactions is the exact path of the custody transaction list, with no

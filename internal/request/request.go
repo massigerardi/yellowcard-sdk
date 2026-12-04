@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // PathSegment returns value escaped with url.PathEscape for use as one path

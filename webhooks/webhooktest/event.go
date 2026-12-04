@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ambulando/yellowcard-sdk/shared"
+	"github.com/massigerardi/yellowcard-sdk/shared"
 )
 
 // Event is a webhook delivery payload for tests, built with a struct literal.
