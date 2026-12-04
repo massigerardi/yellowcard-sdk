@@ -123,7 +123,7 @@ Requirements for the first public release (v0.x tag). Each one maps to a roadmap
 
 ### Release
 
-- [ ] **REL-01**: A GitHub Actions CI workflow runs on every pull request on Go 1.26 and 1.27: `go vet`, `go test -race` (offline), golangci-lint v2, govulncheck, `go mod tidy -diff`, and a build of every example.
+- [x] **REL-01**: A GitHub Actions CI workflow runs on every pull request on Go 1.26 and 1.27: `go vet`, `go test -race` (offline), golangci-lint v2, govulncheck, `go mod tidy -diff`, and a build of every example.
 - [ ] **REL-02**: A separate sandbox workflow runs on manual dispatch and nightly (never on `pull_request`) with repository secrets and `-count=1`, and fails if it made zero sandbox calls.
 - [ ] **REL-03**: Personal data in request, response and event types (sender and recipient KYC, `apiKey`) is masked in `%v`, `%+v`, `%#v` and `slog` output, with tests for each type.
 - [ ] **REL-04**: The README has a quickstart, a coverage table by docs section, the Go version policy and a sandbox-testing guide. Every exported symbol has godoc, which `go vet` and the linter confirm.
@@ -253,7 +253,7 @@ Which phases cover which requirements. Filled in during roadmap creation.
 | EXT-03 | Phase 8 | Complete |
 | EXT-04 | Phase 4 | Complete |
 | EXT-05 | Phase 8 | Complete |
-| REL-01 | Phase 9 | Pending |
+| REL-01 | Phase 9 | Complete |
 | REL-02 | Phase 9 | Pending |
 | REL-03 | Phase 9 | Pending |
 | REL-04 | Phase 9 | Pending |
