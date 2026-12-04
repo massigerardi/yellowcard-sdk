@@ -22,6 +22,8 @@ application: there is no server, no dev server, no UI, and no ports to open.
   and target requirement, plus the `wip/pre-planning` verdicts; cite it in specs)
 - Contributor guide: `CONTRIBUTING.md` (the human-facing guide to setup, checks,
   sandbox tests and commit rules; it links here for the rules)
+- Release guide: `docs/RELEASING.md` (the maintainer's steps to cut an
+  annotated release tag on `main` and warm the Go module proxy)
 
 ## Setup (fresh checkout or worktree)
 
@@ -242,3 +244,6 @@ godoc clarity, and whether the examples run as documented.
 - Never commit `.env.test` or any secret. `.env*` is gitignored except
   `.env.test.example`.
 - Never push. Pushing and tagging remotes are human steps.
+- Agents and factory jobs never create tags, because tags are shared by every
+  worktree. The maintainer creates release tags on `main` by following
+  `docs/RELEASING.md`.

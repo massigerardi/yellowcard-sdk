@@ -17,9 +17,9 @@ import (
 	"github.com/ambulando/yellowcard-sdk/shared"
 )
 
-// sdkVersion is the SDK version sent in the User-Agent. REL-06 sets the
-// release value.
-const sdkVersion = "0.1.0-dev"
+// sdkVersion is the release version sent in the User-Agent. The release
+// commit sets it (see docs/RELEASING.md).
+const sdkVersion = "0.1.0"
 
 // UserAgent identifies the SDK on every request (CD-23).
 const UserAgent = "yellowcard-sdk-go/" + sdkVersion
