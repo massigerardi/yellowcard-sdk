@@ -167,7 +167,14 @@ after the body has been fully read.
    `github.com/ambulando/yellowcard-sdk/sandbox` rather than hard-coding them.
 6. Mutation check: flipping one JSON tag or path segment must make a test fail.
 7. Credentials and PII must not appear in `%v`, `%+v`, `%#v` or `slog` output.
-   Test each formatter for types that carry them.
+   Test each formatter for types that carry them. Every request, response and
+   event type that carries KYC data or an `apiKey`, containers that nest one
+   included, has value-receiver `String`, `GoString` (same text as `String`)
+   and `LogValue` methods in its package's `redact.go`. They print each set
+   personal field as `[REDACTED]`, an empty one as empty, and every other field
+   as is. Test them with `testkit.AssertMasked` in a `TestRedact_<Type>Formatters`
+   test. `json.Marshal`, and `slog` JSON of a slice or map of these types (such
+   as a `List` result), bypass the masking.
 
 ### Fake server and fixtures
 
