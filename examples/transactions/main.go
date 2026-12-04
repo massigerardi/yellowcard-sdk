@@ -145,8 +145,8 @@ func printSend(ctx context.Context, client *yellowcard.Client, transactionID str
 
 // printTransactions prints the source vault's custody transactions of the last
 // 30 days, today included, five per page, and follows the next cursor once.
-// The sandbox leaves out transactions created on the end date, so the window
-// ends tomorrow.
+// The sandbox treats the end date as exclusive (CD-38), so the window ends
+// tomorrow.
 func printTransactions(ctx context.Context, client *yellowcard.Client, vaultID string) {
 	now := time.Now()
 	params := transactions.CustodyTransactionListParams{
