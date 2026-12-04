@@ -42,7 +42,7 @@ golangci-lint run             # v2.15, installed as a binary, never as a go.mod 
 go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
 ```
 
-`.github/workflows/ci.yml` runs `go mod tidy -diff`, `go vet`, `go test -race`, the example build, golangci-lint and govulncheck on every pull request, on Go 1.26 and 1.27.
+`.github/workflows/ci.yml` runs `go mod tidy -diff`, `go vet`, `go test -race`, the example build, golangci-lint and govulncheck on every pull request and every push to `main`, on Go 1.26 and 1.27.
 
 Sandbox (opt-in, hits `https://sandbox.api.yellowcard.io`):
 
