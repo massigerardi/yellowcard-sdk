@@ -1182,6 +1182,10 @@ accountNumber := sandbox.SuccessMomoNumber("234") // "+2341111111111", completes
 - With an older toolchain, the default `GOTOOLCHAIN=auto` downloads the
   required Go version, and `GOTOOLCHAIN=local` fails the build.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, the checks to run before a pull request, sandbox tests and the commit rules.
+
 ## License
 
 See [LICENSE](LICENSE.md).

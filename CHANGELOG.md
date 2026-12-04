@@ -75,6 +75,8 @@ All notable changes to this project are documented in this file. The format is b
 - A GitHub Actions sandbox workflow (`.github/workflows/sandbox.yml`) that runs on manual dispatch and nightly, never on pull requests, on Go 1.27: read-only sandbox tests (no `YC_SANDBOX_WRITE`) with `go test -count=1 -json -run Sandbox` and credentials from the `YC_API_KEY` and `YC_SECRET_KEY` repository secrets. It prints how many sandbox tests passed and fails when none did, so missing secrets cannot give a green run.
 - README sections for release: a quickstart that runs as a complete program, a coverage table of every wrapped endpoint by docs section, the Go version policy, a sandbox-testing guide with the known sandbox behaviour, and a Security section on what the masking covers.
 - Doc linters in `.golangci.yml`: godoclint (`require-doc`, `require-pkg-doc`) and revive (`exported`, `package-comments`) require a doc comment on every exported identifier and package, with `_test.go` files exempt from godoclint.
+- `CONTRIBUTING.md`: setup, the checks to run before a pull request, sandbox tests and the commit rules.
+- `.github/dependabot.yml`, with weekly `gomod` and `github-actions` updates.
 
 ### Changed
 
@@ -97,6 +99,7 @@ All notable changes to this project are documented in this file. The format is b
 - `referencedata.CryptoChannel` and `referencedata.CryptoChannelNetwork` moved to `shared` (breaking): `referencedata.CryptoChannel` → `shared.CryptoChannel` and `referencedata.CryptoChannelNetwork` → `shared.CryptoChannelNetwork`, unchanged in fields and JSON tags. `ReferenceData.ListCryptoChannels` now returns `[]shared.CryptoChannel`.
 - `shared.CustodyTransaction.NetworkFee` is now `*shared.Amount` (breaking): it is nil when the server sends `networkFee` as `""`, null or not at all, as the sandbox does on custody receives (CD-54). Every other `Amount` field still rejects `""` (CD-9).
 - `examples/quickstart` reads the sandbox credentials from `YC_API_KEY` and `YC_SECRET_KEY` in the environment instead of hard-coded placeholders, and exits with a message naming both when either is empty.
+- The GitHub Actions in `.github/workflows/ci.yml` and `.github/workflows/sandbox.yml` are pinned to full commit SHAs with a `# vX.Y.Z` version comment, which Dependabot updates.
 
 ### Fixed
 
