@@ -72,9 +72,10 @@ and the known sandbox behaviour.
 
 ## Pull requests
 
-Open pull requests against `main`. `main` is protected: direct pushes are
-rejected, and a pull request can only be merged once both CI checks,
-`test (1.26.x)` and `test (1.27.x)`, pass. No review approval is required.
+Open pull requests against `main`. `main` and `development` are protected:
+direct pushes and force pushes are rejected, and a pull request can only be
+merged once both CI checks, `test (1.26.x)` and `test (1.27.x)`, pass. No
+review approval is required.
 
 ```bash
 git switch -c <branch>
@@ -85,6 +86,15 @@ gh pr checks --watch
 gh pr merge --merge --delete-branch
 git switch main
 git pull --ff-only
+```
+
+To bring `development` up to date with `main`, open a pull request from
+`main` into `development`:
+
+```bash
+gh pr create --base development --head main --title "Sync development with main" --body "Bring development up to date with main."
+gh pr checks --watch
+gh pr merge --merge
 ```
 
 Release tags are created on the merged `main` by the maintainer, following
