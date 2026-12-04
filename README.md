@@ -5,10 +5,12 @@ Go client for the [YellowCard](https://yellowcard.io) API — a crypto exchange 
 ## Installation
 
 ```bash
-go get github.com/ambulando/yellowcard-sdk
+go get github.com/ambulando/yellowcard-sdk@v0.1.0
 ```
 
 Requires Go 1.26 or later; see the [Go version policy](#go-version-policy).
+
+Pin the version. An old `v1.0.0` from before this rewrite is still on the Go module proxy, so `go get` without a version installs it until it is retracted (see `docs/RELEASING.md`).
 
 ## Packages
 
@@ -106,7 +108,7 @@ endpoint (see [Any endpoint](#any-endpoint)).
 In a Go module (run `go mod init` first if you have none), add the SDK:
 
 ```bash
-go get github.com/ambulando/yellowcard-sdk
+go get github.com/ambulando/yellowcard-sdk@v0.1.0
 ```
 
 Export your YellowCard sandbox credentials:
@@ -955,6 +957,8 @@ func findPayoutBySequenceID(ctx context.Context, client *yellowcard.Client, sequ
 
 The same loop works with `client.Sends.GetBySequenceID` and `client.Receives.GetBySequenceID`. The sandbox rejected a repeated `sequenceId` on a payments submit, and sends share the same payout core. What a receives submit does with a repeated `sequenceId` has not been probed (CD-48).
 
+Custody sends (`client.Transactions.CreateSend`) work differently. They have no `GetBySequenceID`, and the sandbox answers a `GetSend` lookup by sequence ID with 404 even for a send that exists, so a not-found lookup does not prove the send failed. See [Custody sends](#custody-sends) for the resubmit rule (CD-37).
+
 ## Configuration options
 
 | Option | Description |
@@ -987,6 +991,9 @@ The client handles authentication automatically. Each request is signed with HMA
 - `shared.APIError.RawBody` is the raw response body and is not masked.
   `APIError.Error()` never includes it, so log the error rather than
   `RawBody`.
+- `APIError.Error()` does include the server's `Message`, which the SDK
+  cannot mask. If an error message could echo personal data back, log
+  `StatusCode` and `Code` instead of the full error.
 
 ## Running the example
 
