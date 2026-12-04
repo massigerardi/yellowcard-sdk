@@ -1155,7 +1155,7 @@ sandbox test passed, so missing secrets cannot give a green run.
 - Offset list paging returns HTTP 500 `InternalServerError` at a `startAt` of
   about 10000 (CD-57).
 - The custody transactions list leaves out transactions created on `EndDate`,
-  so end the window a day later (`examples/transactions/main.go`).
+  so end the window a day later, as `examples/transactions` does (CD-38).
 
 ### Sandbox test values
 
