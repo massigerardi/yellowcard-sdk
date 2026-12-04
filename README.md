@@ -1107,7 +1107,9 @@ go run ./examples/vaults
 
 The Transactions example prints the `USDT_TRC20` fee estimate, the vault pair,
 the created send, the lookup and up to two pages of the source vault's custody
-transactions. The send moves 1 `USDT_TRC20` from the first listed vault to the
+transactions. The sandbox answers the fee estimate with HTTP 500
+`InternalServerError`, so the example prints that and continues (CD-61). The
+send moves 1 `USDT_TRC20` from the first listed vault to the
 second, and the example looks it up by its transaction ID, because the sandbox
 answers sequence-ID lookups with 404 (CD-37). It only targets the sandbox, and
 each run creates one INTERNAL custody send. Run it from the repository root,
@@ -1167,6 +1169,9 @@ sandbox test passed, so missing secrets cannot give a green run.
   about 10000 (CD-57).
 - The custody transactions list leaves out transactions created on `EndDate`,
   so end the window a day later, as `examples/transactions` does (CD-38).
+- The custody send fee estimate (`POST /business/sends/fee`) returns HTTP 500
+  `InternalServerError`, because the sandbox has no real network. It works in
+  production, and `TestSandboxEstimateSendFee` skips with that reason (CD-61).
 
 ### Sandbox test values
 
