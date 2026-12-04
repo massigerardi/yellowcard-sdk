@@ -21,6 +21,25 @@ Agents and factory jobs never create, push or delete tags.
   Every push and `ls-remote` command below uses the remote name `origin`.
 - CI and Dependabot only run in the GitHub repository that hosts them, and
   Dependabot only on that repository's default branch.
+- `main` on GitHub is protected. Every commit reaches it through a pull
+  request, the CI checks `test (1.26.x)` and `test (1.27.x)` must pass, and
+  direct pushes to `main` are rejected, also for admins. No review approval
+  is required, so the maintainer merges their own pull request. Wherever this
+  guide makes a commit, land it on `main` like this (human step), with
+  `<branch>` a short name such as `release/v0.1.0`:
+
+  ```bash
+  git push -u origin <branch>
+  gh pr create --base main --fill
+  gh pr checks --watch
+  gh pr merge --merge --delete-branch
+  git switch main
+  git pull --ff-only
+  ```
+
+  `gh pr checks --watch` ends with both checks passing, and after the pull
+  `git log -1` on `main` shows the merge commit. Tag that commit, never the
+  branch commit.
 - `GOPRIVATE` and `GONOPROXY` must not match the module path, or the warm-up
   skips the proxy. Check:
 
@@ -139,15 +158,18 @@ which keeps the local `v1.0.0` off the remote.
 
    It prints `const sdkVersion = "0.1.0"`.
 
-4. Commit, following the commit rules in `CONTRIBUTING.md`:
+4. Commit on a release branch, following the commit rules in
+   `CONTRIBUTING.md`, then land it on `main` through a pull request as
+   described in section 1:
 
    ```bash
+   git switch -c release/v0.1.0
    git add CHANGELOG.md
    git commit -m "Release v0.1.0"
-   git status
    ```
 
-   `git status` shows a clean tree on `main`.
+   After the merge and `git pull --ff-only`, `git status` shows a clean tree
+   on `main`, up to date with `origin/main`.
 
 ## 7. Create the tag
 
@@ -163,10 +185,10 @@ one), and the last two commands print the same commit hash.
 
 ## 8. Push (human step)
 
-The maintainer runs these. Push `main`, then the tag by name:
+The maintainer runs these. `main` already has the release commit (section 6),
+so push only the tag, by name:
 
 ```bash
-git push origin main
 git push origin v0.1.0
 git ls-remote origin refs/tags/v0.1.0
 ```
@@ -193,8 +215,8 @@ must be published in a version higher than `v1.0.0`, so `v1.0.1` retracts
 `v1.0.0` and itself, and `@latest` falls back to the highest version that is
 not retracted (https://go.dev/ref/mod#go-mod-file-retract).
 
-1. On `main`, add this line to `go.mod` and check that `go mod tidy -diff`
-   still prints nothing:
+1. On a new branch from `main`, add this line to `go.mod` and check that
+   `go mod tidy -diff` still prints nothing:
 
    ```
    retract [v1.0.0, v1.0.1] // published by mistake; use v0.x
@@ -205,6 +227,9 @@ not retracted (https://go.dev/ref/mod#go-mod-file-retract).
    git add go.mod
    git commit -m "Retract v1.0.0"
    ```
+
+   Land the commit on `main` through a pull request (section 1), then tag
+   the merged `main`.
 
 2. Tag the commit with an annotated tag and check it as in step 7:
 
@@ -218,10 +243,9 @@ not retracted (https://go.dev/ref/mod#go-mod-file-retract).
    `git cat-file -t v1.0.1` prints `tag`, and the last two commands print the
    same commit hash.
 
-3. Push `main`, then the tag by name (human step):
+3. Push the tag by name (human step):
 
    ```bash
-   git push origin main
    git push origin v1.0.1
    git ls-remote origin refs/tags/v1.0.1
    ```
@@ -271,7 +295,7 @@ example. Substitute your own versions.
    If the retraction tag goes out first, every published version is retracted
    and `@latest` fails with `no matching versions for query "latest"`.
 
-3. On `main`, edit `go.mod`. Widen the self-retraction to cover the new tag and
+3. On a new branch from `main`, edit `go.mod`. Widen the self-retraction to cover the new tag and
    add a line for the bad version:
 
    ```
@@ -290,7 +314,8 @@ example. Substitute your own versions.
    git commit -m "Retract v0.1.0"
    ```
 
-   `go mod tidy -diff` prints nothing.
+   `go mod tidy -diff` prints nothing. Land the commit on `main` through a
+   pull request (section 1), then tag the merged `main`.
 
 4. Tag the commit with an annotated tag:
 
@@ -304,10 +329,9 @@ example. Substitute your own versions.
    `git cat-file -t v1.0.2` prints `tag`, and the last two commands print the
    same commit hash.
 
-5. Push `main`, then the tag by name (human step):
+5. Push the tag by name (human step):
 
    ```bash
-   git push origin main
    git push origin v1.0.2
    git ls-remote origin refs/tags/v1.0.2
    ```

@@ -72,7 +72,23 @@ and the known sandbox behaviour.
 
 ## Pull requests
 
-Open pull requests against `main`. CI must pass before a pull request is merged.
+Open pull requests against `main`. `main` is protected: direct pushes are
+rejected, and a pull request can only be merged once both CI checks,
+`test (1.26.x)` and `test (1.27.x)`, pass. No review approval is required.
+
+```bash
+git switch -c <branch>
+# commit your change
+git push -u origin <branch>
+gh pr create --base main --fill
+gh pr checks --watch
+gh pr merge --merge --delete-branch
+git switch main
+git pull --ff-only
+```
+
+Release tags are created on the merged `main` by the maintainer, following
+[docs/RELEASING.md](docs/RELEASING.md).
 
 ## Project rules
 
