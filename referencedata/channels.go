@@ -15,6 +15,7 @@ const pathChannels = "/business/channels"
 // reference/get-channels.md.
 type RampType string
 
+// The RampType values the spec documents.
 const (
 	RampTypeDeposit  RampType = "deposit"
 	RampTypeWithdraw RampType = "withdraw"
@@ -25,6 +26,7 @@ const (
 // normalized. Values come from reference/get-channels.md.
 type ChannelStatus string
 
+// The ChannelStatus values the spec documents.
 const (
 	ChannelStatusActive   ChannelStatus = "active"
 	ChannelStatusInactive ChannelStatus = "inactive"
@@ -35,6 +37,7 @@ const (
 // reference/get-channels.md.
 type SettlementType string
 
+// The SettlementType values the spec documents.
 const (
 	SettlementTypeInstant SettlementType = "instant"
 	SettlementTypeManual  SettlementType = "manual"

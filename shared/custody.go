@@ -13,6 +13,7 @@ import (
 // fiat Status.
 type CustodyStatus string
 
+// The CustodyStatus values the spec documents.
 const (
 	CustodyStatusCreated    CustodyStatus = "created"
 	CustodyStatusProcessing CustodyStatus = "processing"
@@ -40,6 +41,7 @@ func (s CustodyStatus) IsTerminal() bool {
 // reference/get-custody-send.md.
 type CustodyDestinationType string
 
+// The CustodyDestinationType values the spec documents.
 const (
 	CustodyDestinationTypeInternal   CustodyDestinationType = "INTERNAL"
 	CustodyDestinationTypeExternal   CustodyDestinationType = "EXTERNAL"

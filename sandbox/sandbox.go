@@ -80,22 +80,26 @@ const (
 	FailureAddressPolygon = "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174"
 )
 
-// CryptoReceiveSuccessMarker, placed anywhere in the sender's name on a
-// directSettlement transaction, simulates the crypto receive leg succeeding.
+// CryptoReceiveSuccessMarker is the marker that, placed anywhere in the
+// sender's name on a directSettlement transaction, simulates the crypto
+// receive leg succeeding.
 const CryptoReceiveSuccessMarker = "Successful"
 
-// CryptoReceiveFailureMarker, placed anywhere in the sender's name on a
-// directSettlement transaction, simulates the crypto receive leg failing.
+// CryptoReceiveFailureMarker is the marker that, placed anywhere in the
+// sender's name on a directSettlement transaction, simulates the crypto
+// receive leg failing.
 const CryptoReceiveFailureMarker = "Failure"
 
-// RefundSuccessMarker, placed anywhere in the name or businessName of the
-// relevant party (recipient on receives, sender on directSettlement sends),
-// simulates a refund that ends in refunded. The marker is case-sensitive, and
-// RefundFailureMarker takes precedence when both are present.
+// RefundSuccessMarker is the marker that, placed anywhere in the name or
+// businessName of the relevant party (recipient on receives, sender on
+// directSettlement sends), simulates a refund that ends in refunded. The
+// marker is case-sensitive, and RefundFailureMarker takes precedence when both
+// are present.
 const RefundSuccessMarker = "RefundSuccess"
 
-// RefundFailureMarker, placed anywhere in the name or businessName of the
-// relevant party (recipient on receives, sender on directSettlement sends),
-// simulates a refund that ends in refund_failed. The marker is case-sensitive,
-// and it takes precedence over RefundSuccessMarker when both are present.
+// RefundFailureMarker is the marker that, placed anywhere in the name or
+// businessName of the relevant party (recipient on receives, sender on
+// directSettlement sends), simulates a refund that ends in refund_failed. The
+// marker is case-sensitive, and it takes precedence over RefundSuccessMarker
+// when both are present.
 const RefundFailureMarker = "RefundFailure"

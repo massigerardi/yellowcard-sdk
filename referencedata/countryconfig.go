@@ -15,6 +15,7 @@ const pathCountryConfig = "/business/country/config"
 // never normalized. Values come from reference/get-country-config.md.
 type CountryConfigStatus string
 
+// The CountryConfigStatus values the spec documents.
 const (
 	CountryConfigStatusActive   CountryConfigStatus = "active"
 	CountryConfigStatusInactive CountryConfigStatus = "inactive"

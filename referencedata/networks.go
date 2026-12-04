@@ -18,6 +18,7 @@ const pathNetworks = "/business/networks"
 // Values come from reference/get-networks.md.
 type AccountNumberType string
 
+// The AccountNumberType values the spec documents.
 const (
 	AccountNumberTypePhone AccountNumberType = "phone"
 	AccountNumberTypeBank  AccountNumberType = "bank"
@@ -29,6 +30,7 @@ const (
 // reference/get-networks.md.
 type NetworkStatus string
 
+// The NetworkStatus values the spec documents.
 const (
 	NetworkStatusActive   NetworkStatus = "active"
 	NetworkStatusInactive NetworkStatus = "inactive"

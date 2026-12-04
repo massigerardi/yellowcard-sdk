@@ -7,6 +7,7 @@ package shared
 // EventType.
 type Status string
 
+// The Status values the spec documents.
 const (
 	StatusPreCreated               Status = "pre_created"
 	StatusCreated                  Status = "created"
@@ -76,6 +77,7 @@ func (s Status) IsPendingAction() bool {
 // reference/get-transaction-fee-config.md (CD-25).
 type ChannelType string
 
+// The ChannelType values the spec documents.
 const (
 	ChannelTypeBank          ChannelType = "bank"
 	ChannelTypeMomo          ChannelType = "momo"
@@ -94,6 +96,7 @@ const (
 // reference/submit-receive-africa.md.
 type CustomerType string
 
+// The CustomerType values the spec documents.
 const (
 	CustomerTypeRetail      CustomerType = "retail"
 	CustomerTypeInstitution CustomerType = "institution"
@@ -105,6 +108,7 @@ const (
 // and reference/submit-receive-africa.md.
 type AccountType string
 
+// The AccountType values the spec documents.
 const (
 	AccountTypeBank AccountType = "bank"
 	AccountTypeMomo AccountType = "momo"
@@ -115,6 +119,7 @@ const (
 // and sortBy enums on reference/list-receives.md.
 type DateField string
 
+// The DateField values the spec documents.
 const (
 	DateFieldCreatedAt DateField = "createdAt"
 	DateFieldUpdatedAt DateField = "updatedAt"
@@ -125,6 +130,7 @@ const (
 // reference/list-receives.md.
 type SortOrder string
 
+// The SortOrder values the spec documents.
 const (
 	SortOrderAsc  SortOrder = "asc"
 	SortOrderDesc SortOrder = "desc"

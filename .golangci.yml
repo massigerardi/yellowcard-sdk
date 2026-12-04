@@ -2,6 +2,23 @@ version: "2"
 
 linters:
   default: standard
+  enable:
+    - godoclint
+    - revive
+  settings:
+    godoclint:
+      default: basic
+      enable:
+        - require-doc
+        - require-pkg-doc
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
   exclusions:
     presets:
       - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - godoclint

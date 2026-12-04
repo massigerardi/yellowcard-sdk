@@ -15,6 +15,7 @@ const pathGetQuote = "/business/api/quote"
 // (CD-26).
 type QuoteTransactionType string
 
+// The QuoteTransactionType values the spec documents.
 const (
 	QuoteTransactionTypeBuy  QuoteTransactionType = "Buy"
 	QuoteTransactionTypeSell QuoteTransactionType = "Sell"

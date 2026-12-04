@@ -15,6 +15,7 @@ const pathGetConfig = "/business/fees/get-config"
 // the API rejects them and accepts only send and receive (CD-49).
 type TransactionType string
 
+// The TransactionType values the API accepts (CD-49).
 const (
 	TransactionTypeSend    TransactionType = "send"
 	TransactionTypeReceive TransactionType = "receive"
