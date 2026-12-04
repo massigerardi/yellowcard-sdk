@@ -248,6 +248,11 @@ godoc clarity, and whether the examples run as documented.
 - Never commit `.env.test` or any secret. `.env*` is gitignored except
   `.env.test.example`.
 - Never push. Pushing and tagging remotes are human steps.
+- `main` on GitHub is protected: every change lands through a pull request,
+  and the CI checks `test (1.26.x)` and `test (1.27.x)` must pass. Direct
+  pushes to `main` are rejected, also for admins. Factory jobs still merge
+  into the local `main`; the maintainer then pushes that work as a branch and
+  merges it through a pull request.
 - Agents and factory jobs never create tags, because tags are shared by every
   worktree. The maintainer creates release tags on `main` by following
   `docs/RELEASING.md`.
