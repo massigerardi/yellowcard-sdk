@@ -2,86 +2,97 @@
 
 ## What This Is
 
-An open-source Go client library (`github.com/ambulando/yellowcard-sdk`) for the YellowCard B2B Payments API, the crypto/fiat payments platform described at https://docs.yellowcard.engineering/reference. It is for Go developers who integrate YellowCard payouts, collections, fees, webhooks and wallet custody into their own services. The first public release (v0.x) covers seven documentation sections end to end. Later releases add the rest of the API.
+An open-source Go client library (`github.com/ambulando/yellowcard-sdk`) for the YellowCard B2B Payments API, the crypto/fiat payments platform described at https://docs.yellowcard.engineering/reference. It is for Go developers who integrate YellowCard payouts, collections, fees, webhooks and wallet custody into their own services. Milestone v0.1.0 covers eight services end to end: Reference Data, Receives, Payments, Sends, Fees, Webhooks, Vaults and Transactions. Each service has typed requests and responses, local validation, an offline test suite and an opt-in sandbox test for every endpoint. Later releases add the rest of the API.
 
 ## Core Value
 
 Every SDK call works against the real YellowCard sandbox (`https://sandbox.api.yellowcard.io`). That means signing is correct, paths are correct, and the request and response shapes match the spec. Wide coverage is worth nothing if the calls don't work.
 
+This held through v0.1.0. Every endpoint has a sandbox test, and the contract decisions log (`docs/CONTRACT-DECISIONS.md`) records which spec ambiguities the sandbox confirmed and which it could not.
+
 ## Requirements
 
 ### Validated
 
-<!-- Inferred from existing code (commit f01d28a). Only the structural pieces are trusted. Endpoint behavior is NOT validated: see CONCERNS.md. -->
-
-- ✓ Single-package, zero-dependency client with `New(apiKey, secretKey, opts...)` and functional options (`WithBaseURL`, `WithSandbox`, `WithHTTPClient`): existing
-- ✓ Shared authenticated transport (`httpClient.do`) used by every service, with a context-first API: existing
-- ✓ Typed errors: `*APIError` for HTTP >= 400, `*ValidationError` for local validation, with `IsNotFound` / `IsUnauthorized` helpers: existing
-- ✓ Local request validation runs before any network I/O (`ReceivePaymentRequest.Validate`): existing pattern
-- ✓ Offline unit tests based on `httptest`, with `go test ./...` needing no credentials: existing
+- ✓ Gap audit of every in-scope endpoint against the spec (`docs/GAP-REPORT.md`), plus the contract decisions log: v0.1.0 (AUD-01..02)
+- ✓ Foundations: `YcHmacV1` signing, sandbox URL, tolerant `Timestamp`, decimal `Amount`, path/query escaping, typed errors with `Is*` predicates, open-set enums, an offline fake server that verifies every signature, the sandbox test harness, the `Client.Do` escape hatch, secret redaction: v0.1.0 (FND-01..11)
+- ✓ **Reference Data**: rates, channels, crypto channels, networks, country config, account balances, plus the `sandbox` package of test values: v0.1.0 (REF-01..07, EXT-02)
+- ✓ **Receives (Africa)**: submit, get, get by sequence ID, accept, deny, cancel, refund, list: v0.1.0 (RCV-01..07)
+- ✓ **Payments and Sends (Africa)**: submit, get, get by sequence ID, accept, deny, fail-pending-liquidity, list, on a shared payout core, plus the retry-recovery helper: v0.1.0 (PAY-01..07, SND-01..05, EXT-04)
+- ✓ **Fees, Quotes & Bank Resolution**: v0.1.0 (FEE-01..04)
+- ✓ **Webhooks**: signature verification, event parsing and routing, `http.Handler`, `webhooktest` helpers, registration management (list, create, update, delete): v0.1.0 (WHK-01..11)
+- ✓ **Wallets as a Service**: vaults (create, list, get, crypto config, deposit address) and custody transactions (create send, get, fee estimate, list): v0.1.0 (VLT-01..06, CTX-01..04, CTX-06)
+- ✓ **Cross-service helpers**: `Status.IsTerminal`/`IsPendingAction`, `iter.Seq2` `All` iterators, Africa corridor validation, the custody webhook accessor: v0.1.0 (EXT-01, EXT-03, EXT-05, CTX-05)
+- ✓ **Release quality**: CI and nightly sandbox workflows, PII masking in `fmt` and `slog`, README with coverage table and godoc linting, CHANGELOG/CONTRIBUTING/Dependabot, the release guide: v0.1.0 (REL-01..06)
 
 ### Active
 
-<!-- v0.x scope. Hypotheses until verified against the sandbox. -->
+<!-- Candidates for the next milestone. Define them with /gsd-new-milestone. -->
 
-- [ ] Gap audit: every implemented and in-scope endpoint compared with the spec, including the uncommitted work in progress in `receive.go`, `receive_test.go`, `errors.go`, README and quickstart
-- [ ] Foundations fixed: `YcHmacV1` signing (raw-body hash only for POST/PUT), sandbox URL, a timestamp type that accepts both millisecond and ISO-8601 values (the spec uses both), decimal money type, path/query escaping, error handling
-- [ ] **Payments API**: payouts (`/business/payments`), plus Reference Data (rates, networks, channels, crypto channels, country config, account balances)
-- [ ] **Sends (Africa)**: `/business/send` lifecycle (submit, get, by sequence ID, accept, deny, fail-pending-liquidity, list)
-- [ ] **Receives (Africa)**: `/business/receive` lifecycle (submit, get, by sequence ID, accept, deny, cancel, refund, list)
-- [ ] **Fees, Quotes & Bank Resolution**: fee configuration, quotes (`/business/api/quote`), bank account resolution (`/business/details/bank`)
-- [ ] **Webhooks**: webhook registration management (create, list, update, delete) plus verification and parsing of incoming webhook signatures
-- [ ] **Wallets as a Service: Vaults**: create, list, get vaults, crypto config, deposit addresses
-- [ ] **Wallets as a Service: Transactions**: create, get custody sends, fee estimate, list custody transactions
-- [ ] Opt-in sandbox integration tests for every in-scope endpoint, using credentials from `.env.test`
-- [ ] Extras: `Client.Do` escape hatch, `Status.IsTerminal()`, a `sandbox` package of magic test values, `iter.Seq2` list iterators, webhook `http.Handler` and test helpers, retry-recovery helper, Africa corridor validation (documented rules only)
-- [ ] Open-source release quality: GitHub Actions CI, a runnable example per service, full godoc and README with a coverage table, CHANGELOG and CONTRIBUTING, and a v0.x tag
+- [ ] Publish v0.1.0 (human steps in `docs/RELEASING.md`): make `github.com/ambulando/yellowcard-sdk` public with `main` as the default branch, retract the already-published `v1.0.0`, tag and warm the proxy
+- [ ] Resolve the sandbox questions open with YellowCard: vault create returns 500 (CD-53), custody send lookup by sequence ID returns 404 (CD-37)
+- [ ] Sandbox-verify the remaining contract decisions: CD-11, CD-32, CD-33, CD-59
+- [ ] Next API sections: settlements, crypto conversions, fiat settlement/convert, RFQ, sub-wallets, virtual accounts, travel rule, recon, callback config
+- [ ] Decide whether `CustomerUID`, `EndUserID` and crypto addresses are masked in logs
 
 ### Out of Scope
 
-- Remaining API areas in v0.x (settlements, crypto conversions, fiat settlement/convert, collections alias, RFQ, conversions, sub-wallets, virtual accounts, travel rule, recon, callback config): these come after the first release
+- Remaining API areas in v0.x (settlements, crypto conversions, fiat settlement/convert, collections alias, RFQ, conversions, sub-wallets, virtual accounts, travel rule, recon, callback config): deferred past the first release, and now listed under Active as next-milestone candidates
 - Asia, LatAm and USD regional request variants: v0.x follows the generic reference plus the Africa send/receive shapes
 - Retries, rate limiting and caching inside the SDK: callers control them through `ctx` and `WithHTTPClient`. A thin SDK does not hide network behavior.
-- Backward compatibility with the current exported API: nothing depends on it before v1, so we break it freely to get the naming right
-- A v1.0.0 stability promise: the first release is v0.x, while the remaining sections are still to come
+- A v1.0.0 stability promise: the first release is v0.x, while the remaining sections are still to come. Note that a stray `v1.0.0` from the old codebase is already on the Go proxy and must be retracted (see `docs/RELEASING.md`).
 
 ## Context
 
-- **Brownfield.** The codebase map is in `.planning/codebase/` (mapped at f01d28a on 2026-11-28). `CONCERNS.md` lists the critical defects: signing hashes a JSON-encoded string and always includes a body hash. The sandbox host is wrong (`sandbox.yellowcard.io` instead of `sandbox.api.yellowcard.io`). The `GetBySequenceID` (`/v2` prefix) and `List` (`/business/receive` instead of `/business/receives/`) paths are wrong. The networks envelope is wrong. Timestamps are typed `time.Time` but the API sends milliseconds. Amounts are typed `int` but the API sends decimals. Path segments are not escaped. `IsNotFound` misses wrapped errors. The tests round-trip the SDK's own structs, so they pass despite these bugs.
-- **Naming bug.** The current `PaymentsService` wraps `/business/receive` (collections), while YellowCard's "payments" are payouts. This gets fixed by mirroring the documentation sections.
-- **Uncommitted work in progress.** About 500 lines in `receive.go`, `receive_test.go`, `errors.go`, `README.md` and `examples/quickstart/main.go`. Phase 1 audits it rather than committing it blindly.
-- **Spec source.** The YellowCard OpenAPI reference ("Yellowcard B2B Payments API" plus the Africa variant), available through the `yellowcard` MCP server (`list-endpoints`, `get-endpoint`). The spec defines auth as `X-YC-Timestamp` (ISO-8601, within 5 minutes) and `Authorization: YcHmacV1 <apiKeyId>:<sig>`. The signature is a base64 HMAC-SHA256 of `timestamp + path + method`, with `+ base64(sha256(rawBody))` appended for POST/PUT. Amounts are in USD. `*Local` fields and `convertedAmount` are in local currency.
-- **Execution model.** Work is built by the software factory (`.claude/skills/factory/SKILL.md`). `/factory from-gsd <phase>` queues each phase's requirements in `factory/backlog.md`, one requirement per job, and each job goes through spec → build → 4-lens review → approve → merge to `main`, then gets ticked in `REQUIREMENTS.md`. Requirements must therefore be atomic, independently buildable and reviewable, with explicit cross-requirement dependencies.
-- **Agent guidance.** Factory agents read a tracked `AGENTS.md` in their worktree. `CLAUDE.md` stays gitignored and private.
+- **State at v0.1.0 (2026-12-04).**
+  - **Code:** about 8,400 lines of Go library code and 14,500 lines of tests in 29 packages.
+  - **Dependencies:** one runtime dependency, `shopspring/decimal`.
+  - **Checks:** the offline suite, race tests, golangci-lint (0 issues) and govulncheck run in CI on Go 1.26 and 1.27. A nightly read-only workflow runs the sandbox tests.
+- **How it was built.** 87 factory jobs, each one requirement or follow-up, went through spec → build → 4-lens review → approve → merge. There are no GSD `SUMMARY.md` or `VERIFICATION.md` files. Evidence for each requirement is in `factory/jobs/<job-id>/`, and the milestone audit is `.planning/milestones/v0.1.0-MILESTONE-AUDIT.md`.
+- **Known issues and tech debt** (full list in the audit):
+  - CD-37, CD-53: sandbox questions open with YellowCard.
+  - Offset paging returns 500 at `startAt` ≥ about 9999.
+  - The cursor guard catches only an immediate repeat.
+  - Fiat webhook events have no typed accessor.
+  - There is no custody-send recovery recipe.
+  - The sandbox workflow and quickstart have never run with real repository secrets.
+- **Release blockers outside the code:**
+  - `ambulando/yellowcard-sdk` is not public (404), and `origin` is `massigerardi/yellowcard-sdk`.
+  - `origin`'s default branch is `development`.
+  - The local go1.27.3 fails govulncheck (GO-2026-6859); upgrade to go1.27.4+.
+- **Spec source.** The YellowCard OpenAPI reference, available through the `yellowcard` MCP server. Ambiguities are resolved and recorded as CD-n entries in `docs/CONTRACT-DECISIONS.md`.
+- **Execution model.** Work is built by the software factory (`.claude/skills/factory/SKILL.md`), queued from GSD with `/factory from-gsd <phase>`. Requirements must be atomic, independently buildable and reviewable, with explicit cross-requirement dependencies.
+- **Agent guidance.** Factory agents read the tracked `AGENTS.md`. `CLAUDE.md` stays gitignored and private.
 
 ## Constraints
 
-- **Tech stack**: Go, minimum version `go 1.26` (CI tests on 1.26 and 1.27; the dev machine has go1.27.3). Standard library plus one decimal library (e.g. `shopspring/decimal`) for money. No other runtime dependencies without a recorded decision.
-- **Testability**: Every in-scope endpoint must be testable against `https://sandbox.api.yellowcard.io`. Sandbox tests are opt-in (build tag or env var) and skip cleanly when `.env.test` is absent, so `go test ./...` stays offline. `.env.test` is never committed.
+- **Tech stack**: Go, minimum version `go 1.26` (CI tests on 1.26 and 1.27). Standard library plus `shopspring/decimal` for money. No other runtime dependencies without a recorded decision.
+- **Testability**: Every in-scope endpoint must be testable against `https://sandbox.api.yellowcard.io`. Sandbox tests are opt-in (`YC_SANDBOX=1`, plus `YC_SANDBOX_WRITE=1` for state changes) and skip cleanly without `.env.test`, so `go test ./...` stays offline. `.env.test` is never committed.
 - **API shape**: Services mirror the documentation sections (Payments, Sends, Receives, Fees, Webhooks, Vaults, Transactions, Reference Data), even where endpoints overlap.
 - **Breaking changes**: Allowed freely before v1.0.0.
-- **Git**: Planning lives in `.planning/` on `main`. Factory jobs branch from `main` and merge into it. Never push without being asked. **Never add `Co-Authored-By` or AI-attribution trailers to commits.**
-- **Security**: Secrets are never logged or echoed. Types that carry credentials or PII must not leak them through `%v`. Path segments are escaped. Response bodies are size-limited.
+- **Git**: Planning lives in `.planning/` on `main`. Factory jobs branch from `main` and merge into it. Never push without being asked. Agents and factory jobs never create tags. **Never add `Co-Authored-By` or AI-attribution trailers to commits.**
+- **Security**: Secrets are never logged or echoed. Types that carry credentials or PII must not leak them through `%v`, `%+v`, `%#v` or `slog`. Path segments are escaped. Response bodies are size-limited.
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Mirror documentation sections as services (Payments, Sends, Receives, ...) | Matches what integrators read in the YellowCard docs | — Pending |
-| Group rates, networks, channels, country config and accounts as "Reference Data" (part of the Payments API docs section) | They are lookup data that payments and sends depend on, not a separate product | — Pending |
-| Decimal library for money amounts | Exact precision matters in a payments SDK. Ends the zero-dependency policy, deliberately | — Pending |
-| Break the public API freely before v1 | Nobody depends on it yet. Fixing the `PaymentsService`-is-receives naming now is cheap | — Pending |
-| Webhooks = management plus incoming signature verification | Event-driven integrators need both. Polling is a poor substitute | — Pending |
-| Generic reference plus Africa variants for v0.x | The in-scope Sends/Receives sections are the Africa ones. Other regions come later | — Pending |
-| Go 1.26 minimum (changed from 1.27 after research) | 1.26 is supported until Feb 2027, so more projects can adopt the SDK. Only stdlib `uuid` is lost | — Pending |
-| Bank resolution and quotes pulled into v0.x | High value for payouts: confirm the account holder and lock amounts before sending | — Pending |
-| All researched extras in v0.x (iterators, webhook test helpers, retry helper, corridor validation) | User chose a fuller first release. Iterators and corridor rules must first be checked in the sandbox | — Pending |
-| Sandbox tests gated by `YC_SANDBOX=1` (plus `YC_SANDBOX_WRITE=1`), not a build tag | Tagged tests aren't checked by vet, lint or gopls and rot | — Pending |
-| `Amount` (decimal wrapper) and a tolerant `Timestamp` as SDK-owned types | The global decimal JSON switch would affect integrators. The spec mixes ms and ISO timestamps | — Pending |
-| Opt-in sandbox tests, `.env.test` credentials | Keeps `go test ./...` offline and fast. Contract confidence comes from the real sandbox | — Pending |
-| Phase 1 = gap report plus foundation fixes | Shared transport bugs (signing, URL, types) would make every later service fail | — Pending |
-| Release as a v0.x GitHub tag | Signals that the API may still change while the remaining sections land | — Pending |
-| Execute through the software factory, one requirement per job | Each change gets spec, a 4-lens review and an approval gate | — Pending |
+| Mirror documentation sections as services (Payments, Sends, Receives, ...) | Matches what integrators read in the YellowCard docs | ✓ Good: 8 services plus `shared`; payments and sends share an internal payout core |
+| Group rates, networks, channels, country config and accounts as "Reference Data" (part of the Payments API docs section) | They are lookup data that payments and sends depend on, not a separate product | ✓ Good |
+| Decimal library for money amounts | Exact precision matters in a payments SDK. Ends the zero-dependency policy, deliberately | ✓ Good: `shared.Amount`, strict decoding (CD-9) with documented exceptions (CD-54, CD-55) |
+| Break the public API freely before v1 | Nobody depends on it yet. Fixing the `PaymentsService`-is-receives naming now is cheap | ✓ Good |
+| Webhooks = management plus incoming signature verification | Event-driven integrators need both. Polling is a poor substitute | ✓ Good; ⚠️ Revisit: typed accessors exist only for custody events |
+| Generic reference plus Africa variants for v0.x | The in-scope Sends/Receives sections are the Africa ones. Other regions come later | ✓ Good |
+| Go 1.26 minimum (changed from 1.27 after research) | 1.26 is supported until Feb 2027, so more projects can adopt the SDK. Only stdlib `uuid` is lost | ✓ Good |
+| Bank resolution and quotes pulled into v0.x | High value for payouts: confirm the account holder and lock amounts before sending | ✓ Good |
+| All researched extras in v0.x (iterators, webhook test helpers, retry helper, corridor validation) | User chose a fuller first release. Iterators and corridor rules must first be checked in the sandbox | ✓ Good: corridor rules narrowed after sandbox probes (CD-58) |
+| Sandbox tests gated by `YC_SANDBOX=1` (plus `YC_SANDBOX_WRITE=1`), not a build tag | Tagged tests aren't checked by vet, lint or gopls and rot | ✓ Good |
+| `Amount` (decimal wrapper) and a tolerant `Timestamp` as SDK-owned types | The global decimal JSON switch would affect integrators. The spec mixes ms and ISO timestamps | ✓ Good |
+| Opt-in sandbox tests, `.env.test` credentials | Keeps `go test ./...` offline and fast. Contract confidence comes from the real sandbox | ✓ Good |
+| Phase 1 = gap report plus foundation fixes | Shared transport bugs (signing, URL, types) would make every later service fail | ✓ Good |
+| Release as a v0.x GitHub tag | Signals that the API may still change while the remaining sections land | ⚠️ Revisit: a stray `v1.0.0` is already on the Go proxy; v0.x needs a self-retracting `v1.0.1` first (`docs/RELEASING.md`) |
+| Execute through the software factory, one requirement per job | Each change gets spec, a 4-lens review and an approval gate | ✓ Good: 87 jobs; human sign-off on CI, money-moving and product calls. No GSD VERIFICATION files, so the milestone closed as an override |
+| Mask PII in `fmt`/`slog` by hand-listed fields (REL-03) | Reflection is ruled out; a forgotten field is hidden rather than leaked | ✓ Good; — Pending: whether to mask `CustomerUID`, `EndUserID`, crypto addresses |
 
 ## Evolution
 
@@ -101,4 +112,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-11-28 after requirements definition*
+*Last updated: 2026-12-04 after v0.1.0 milestone*
