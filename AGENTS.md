@@ -144,6 +144,10 @@ Variables already set in the environment take precedence over `.env.test`.
   and the existing receiver names.
 - D-04: No commented-out code. Handle every error explicitly.
 - D-05: Keep files under 300 lines. Group imports stdlib / external / internal.
+- Every exported identifier and every package has a doc comment that starts
+  with its name. A `const (...)` block may share one doc comment. golangci-lint
+  enforces this with godoclint (`require-doc`, `require-pkg-doc`) and revive
+  (`exported`, `package-comments`). `_test.go` files are exempt from godoclint.
 
 Two exceptions to "handle every error" are accepted: ignoring the return of
 `hash.Hash.Write` (documented never to fail), and `defer resp.Body.Close()`
