@@ -59,7 +59,6 @@ This held through v0.1.0. Every endpoint has a sandbox test, and the contract de
 - **Release blockers outside the code:**
   - The module path is `github.com/massigerardi/yellowcard-sdk` (`origin`), changed from `ambulando` after v0.1.0 closed. The repository must be public for the proxy to fetch tags.
   - `origin`'s default branch is `development`; `main` was pushed on 2026-12-04.
-  - The local go1.27.3 fails govulncheck (GO-2026-6859); upgrade to go1.27.4+.
 - **Spec source.** The YellowCard OpenAPI reference, available through the `yellowcard` MCP server. Ambiguities are resolved and recorded as CD-n entries in `docs/CONTRACT-DECISIONS.md`.
 - **Execution model.** Work is built by the software factory (`.claude/skills/factory/SKILL.md`), queued from GSD with `/factory from-gsd <phase>`. Requirements must be atomic, independently buildable and reviewable, with explicit cross-requirement dependencies.
 - **Agent guidance.** Factory agents read the tracked `AGENTS.md`. `CLAUDE.md` stays gitignored and private.
