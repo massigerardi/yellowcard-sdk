@@ -43,6 +43,7 @@ type ValidationError struct {
 	Message string
 }
 
+// Error returns the field path and the message after a "yellowcard:" prefix.
 func (e *ValidationError) Error() string {
 	return fmt.Sprintf("yellowcard: %s %s", e.Field, e.Message)
 }

@@ -1,20 +1,26 @@
+// Command quickstart reads sandbox credentials from YC_API_KEY and
+// YC_SECRET_KEY, then lists the NGN exchange rates and the active payment
+// channels for Ghana from the YellowCard sandbox.
 package main
 
 import (
 	"context"
 	"fmt"
 	"log"
+	"os"
 
 	yellowcard "github.com/ambulando/yellowcard-sdk"
 	"github.com/ambulando/yellowcard-sdk/referencedata"
 )
 
 func main() {
-	client, err := yellowcard.New(
-		"your-api-key",
-		"your-secret-key",
-		yellowcard.WithSandbox(),
-	)
+	apiKey := os.Getenv("YC_API_KEY")
+	secretKey := os.Getenv("YC_SECRET_KEY")
+	if apiKey == "" || secretKey == "" {
+		log.Fatal("set YC_API_KEY and YC_SECRET_KEY to your sandbox credentials")
+	}
+
+	client, err := yellowcard.New(apiKey, secretKey, yellowcard.WithSandbox())
 	if err != nil {
 		log.Fatal(err)
 	}

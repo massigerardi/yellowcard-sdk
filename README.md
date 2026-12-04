@@ -8,7 +8,7 @@ Go client for the [YellowCard](https://yellowcard.io) API — a crypto exchange 
 go get github.com/ambulando/yellowcard-sdk
 ```
 
-Requires Go 1.26 or later.
+Requires Go 1.26 or later; see the [Go version policy](#go-version-policy).
 
 ## Packages
 
@@ -33,31 +33,157 @@ You reach every service through the `Client` fields; import a service package
 only for its request and response types, and `shared` for errors, amounts and
 enums.
 
+## Coverage
+
+Every endpoint the SDK wraps, grouped by the section of the
+[YellowCard API reference](https://docs.yellowcard.engineering/reference) that
+documents it. Paths are exact, trailing slashes included.
+
+| Docs section | Operation | Method | Path | SDK method |
+|---|---|---|---|---|
+| Payments API | List rates | GET | `/business/rates` | `client.ReferenceData.ListRates` |
+| Payments API | List channels | GET | `/business/channels` | `client.ReferenceData.ListChannels` |
+| Payments API | List crypto channels | GET | `/business/channels/crypto` | `client.ReferenceData.ListCryptoChannels` |
+| Payments API | List networks | GET | `/business/networks` | `client.ReferenceData.ListNetworks` |
+| Payments API | Get country config | GET | `/business/country/config` | `client.ReferenceData.GetCountryConfig` |
+| Payments API | List account balances | GET | `/business/account` | `client.ReferenceData.ListAccountBalances` |
+| Payments API | Get a quote | POST | `/business/api/quote` | `client.Fees.GetQuote` |
+| Payments API | Resolve a bank account | POST | `/business/details/bank` | `client.Fees.ResolveBankAccount` |
+| Payments API | Submit a payout | POST | `/business/payments` | `client.Payments.Submit` |
+| Payments API | Get a payout | GET | `/business/payments/{id}` | `client.Payments.Get` |
+| Payments API | Get a payout by sequence ID | GET | `/business/payments/sequence-id/{id}` | `client.Payments.GetBySequenceID` |
+| Payments API | Accept a payout | POST | `/business/payments/{id}/accept` | `client.Payments.Accept` |
+| Payments API | Deny a payout | POST | `/business/payments/{id}/deny` | `client.Payments.Deny` |
+| Payments API | Fail a payout pending liquidity | POST | `/business/payments/{id}/fail-pending-liquidity` | `client.Payments.FailPendingLiquidity` |
+| Payments API | List payouts | GET | `/business/payments/` | `client.Payments.List`, `client.Payments.All` |
+| Sends | Submit a send (Africa) | POST | `/business/send` | `client.Sends.Submit` |
+| Sends | Get a send | GET | `/business/send/{id}` | `client.Sends.Get` |
+| Sends | Get a send by sequence ID | GET | `/business/send/sequence-id/{id}` | `client.Sends.GetBySequenceID` |
+| Sends | Accept a send | POST | `/business/send/{id}/accept` | `client.Sends.Accept` |
+| Sends | Deny a send | POST | `/business/send/{id}/deny` | `client.Sends.Deny` |
+| Sends | Fail a send pending liquidity | POST | `/business/send/{id}/fail-pending-liquidity` | `client.Sends.FailPendingLiquidity` |
+| Sends | List sends | GET | `/business/sends/` | `client.Sends.List`, `client.Sends.All` |
+| Receives | Submit a receive (Africa) | POST | `/business/receive` | `client.Receives.Submit` |
+| Receives | Get a receive | GET | `/business/receive/{id}` | `client.Receives.Get` |
+| Receives | Get a receive by sequence ID | GET | `/business/receive/sequence-id/{id}` | `client.Receives.GetBySequenceID` |
+| Receives | Accept a receive | POST | `/business/receive/{id}/accept` | `client.Receives.Accept` |
+| Receives | Deny a receive | POST | `/business/receive/{id}/deny` | `client.Receives.Deny` |
+| Receives | Cancel a receive | POST | `/business/receive/{id}/cancel` | `client.Receives.Cancel` |
+| Receives | Refund a receive | POST | `/business/receive/{id}/refund` | `client.Receives.Refund` |
+| Receives | List receives | GET | `/business/receives/` | `client.Receives.List`, `client.Receives.All` |
+| Fees | Get the transaction fee config | POST | `/business/fees/get-config` | `client.Fees.GetConfig` |
+| Webhooks | List webhooks | GET | `/business/webhooks/` | `client.Webhooks.List` |
+| Webhooks | Create a webhook | POST | `/business/webhooks/` | `client.Webhooks.Create` |
+| Webhooks | Update a webhook | PUT | `/business/webhooks/` | `client.Webhooks.Update` |
+| Webhooks | Delete a webhook | DELETE | `/business/webhooks/{id}` | `client.Webhooks.Delete` |
+| Webhooks | Receive, verify and parse a delivery | incoming | your endpoint | `webhooks.WebhookHandler`, `webhooks.VerifyWebhookSignature`, `webhooks.ParseWebhookEvent` |
+| Wallets as a Service - Vaults | Create a vault | POST | `/business/vaults` | `client.Vaults.Create` |
+| Wallets as a Service - Vaults | List vaults | GET | `/business/vaults` | `client.Vaults.List` |
+| Wallets as a Service - Vaults | Get a vault | GET | `/business/vaults/{vaultId}` | `client.Vaults.Get` |
+| Wallets as a Service - Vaults | Get the asset config | GET | `/business/vaults/config` | `client.Vaults.GetConfig` |
+| Wallets as a Service - Vaults | Generate a deposit address | POST | `/business/addresses` | `client.Vaults.GenerateAddress` |
+| Wallets as a Service - Transactions | Create a custody send | POST | `/business/sends` | `client.Transactions.CreateSend` |
+| Wallets as a Service - Transactions | Get a custody send | GET | `/business/sends/{id}` | `client.Transactions.GetSend` |
+| Wallets as a Service - Transactions | Estimate a custody send fee | POST | `/business/sends/fee` | `client.Transactions.EstimateSendFee` |
+| Wallets as a Service - Transactions | List custody transactions | GET | `/business/transactions` | `client.Transactions.List`, `client.Transactions.All` |
+
+Payouts under `/business/payments` have no page of their own in the reference;
+they are documented identically to the Sends section.
+
+Not covered in v0.x:
+
+- Sends: the LATAM, Asia and USD submit variants.
+- Receives: the Latin America submit variant.
+- Wallets as a Service - Transactions: the reconciliation report, the travel
+  rule config, and the callback config (both get and create or update).
+
+[`docs/GAP-REPORT.md`](docs/GAP-REPORT.md) lists every operation with its
+status. For anything not covered, `client.Do` sends a signed request to any
+endpoint (see [Any endpoint](#any-endpoint)).
+
 ## Quick start
 
+In a Go module (run `go mod init` first if you have none), add the SDK:
+
+```bash
+go get github.com/ambulando/yellowcard-sdk
+```
+
+Export your YellowCard sandbox credentials:
+
+```bash
+export YC_API_KEY='<your sandbox API key>'
+export YC_SECRET_KEY='<your sandbox secret key>'
+```
+
+Save this program as `main.go`. It lists the NGN exchange rates and the active
+payment channels for Ghana from the sandbox:
+
 ```go
+// Command quickstart reads sandbox credentials from YC_API_KEY and
+// YC_SECRET_KEY, then lists the NGN exchange rates and the active payment
+// channels for Ghana from the YellowCard sandbox.
+package main
+
 import (
+    "context"
+    "fmt"
+    "log"
+    "os"
+
     yellowcard "github.com/ambulando/yellowcard-sdk"
-    "github.com/ambulando/yellowcard-sdk/payments"
-    "github.com/ambulando/yellowcard-sdk/receives"
     "github.com/ambulando/yellowcard-sdk/referencedata"
-    "github.com/ambulando/yellowcard-sdk/shared"
 )
 
-client, err := yellowcard.New("your-api-key", "your-secret-key")
-if err != nil {
-    log.Fatal(err)
+func main() {
+    apiKey := os.Getenv("YC_API_KEY")
+    secretKey := os.Getenv("YC_SECRET_KEY")
+    if apiKey == "" || secretKey == "" {
+        log.Fatal("set YC_API_KEY and YC_SECRET_KEY to your sandbox credentials")
+    }
+
+    client, err := yellowcard.New(apiKey, secretKey, yellowcard.WithSandbox())
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    ctx := context.Background()
+
+    // List exchange rates for NGN
+    rates, err := client.ReferenceData.ListRates(ctx, referencedata.RateListParams{Currency: "NGN"})
+    if err != nil {
+        log.Fatal(err)
+    }
+    for _, r := range rates {
+        fmt.Printf("%s: buy=%s sell=%s\n", r.Code, r.Buy, r.Sell)
+    }
+
+    // List payment channels for Ghana
+    channels, err := client.ReferenceData.ListChannels(ctx, referencedata.ChannelListParams{Country: "GH"})
+    if err != nil {
+        log.Fatal(err)
+    }
+    for _, ch := range channels {
+        if ch.Status != referencedata.ChannelStatusActive {
+            continue
+        }
+        fmt.Printf("channel: %s — %s (%s)\n", ch.ID, ch.ChannelType, ch.Currency)
+    }
 }
 ```
 
-Use `WithSandbox()` during development to target the sandbox environment:
+Run it:
 
-```go
-client, err := yellowcard.New("your-api-key", "your-secret-key", yellowcard.WithSandbox())
-if err != nil {
-    log.Fatal(err)
-}
+```bash
+go run .
 ```
+
+It prints one `<code>: buy=... sell=...` line per NGN rate and one line per
+active Ghana channel. If either variable is empty, it exits with a message
+naming both.
+
+For production, drop `yellowcard.WithSandbox()` and use your production API
+key and secret.
 
 ## Services
 
@@ -849,11 +975,29 @@ if err != nil {
 
 The client handles authentication automatically. Each request is signed with HMAC-SHA256 and sent via the `X-YC-Timestamp` and `Authorization` headers. You only need to supply your API key and secret to `New()`.
 
+## Security
+
+- The SDK masks the personal fields of its request, response and event types:
+  sender and recipient KYC data and `apiKey`. Each set field prints as
+  `[REDACTED]` in `%v`, `%+v`, `%#v` and `slog` output. A `Client` never
+  prints its API key or secret.
+- `json.Marshal` output is not masked, and neither is `slog` output of a slice
+  or map of SDK types, such as a `List` result. Log items one at a time, and
+  never log marshalled request or response JSON.
+- `shared.APIError.RawBody` is the raw response body and is not masked.
+  `APIError.Error()` never includes it, so log the error rather than
+  `RawBody`.
+
 ## Running the example
 
+The quickstart example is the [Quick start](#quick-start) program. Unlike the
+other examples, it does not read `.env.test`: export the two variables, then
+run it from the repository root:
+
 ```bash
-cd examples/quickstart
-go run main.go
+export YC_API_KEY='<your sandbox API key>'
+export YC_SECRET_KEY='<your sandbox secret key>'
+go run ./examples/quickstart
 ```
 
 The Reference Data example calls every `ReferenceData` method against the
@@ -962,6 +1106,57 @@ with `.env.test` filled in as above:
 go run ./examples/transactions
 ```
 
+## Sandbox testing
+
+`go test ./...` is offline: it needs no credentials and no network, and every
+sandbox test skips unless `YC_SANDBOX=1` is set. To run them against
+`https://sandbox.api.yellowcard.io`, copy the template and fill in
+`YC_API_KEY` and `YC_SECRET_KEY` with your sandbox credentials. Never commit
+`.env.test`.
+
+```bash
+cp .env.test.example .env.test
+```
+
+The tests load `.env.test` from the repository root. Variables already set in
+the environment win over `.env.test`. A sandbox test skips with a clear
+message when either key is empty.
+
+Run the read-only sandbox tests:
+
+```bash
+YC_SANDBOX=1 go test -count=1 -run Sandbox ./...
+```
+
+Add `YC_SANDBOX_WRITE=1` to also run the state-changing tests, which create
+real sandbox resources such as payouts, receives, webhooks and custody sends:
+
+```bash
+YC_SANDBOX=1 YC_SANDBOX_WRITE=1 go test -count=1 -run Sandbox ./...
+```
+
+Always pass `-count=1`: without it the test cache replays stale passes
+instead of calling the sandbox.
+
+The `.github/workflows/sandbox.yml` workflow runs the read-only sandbox tests
+nightly and on manual dispatch, never on pull requests. It needs the
+repository secrets `YC_API_KEY` and `YC_SECRET_KEY`, and it fails when no
+sandbox test passed, so missing secrets cannot give a green run.
+
+### Known sandbox behaviour
+
+- Every valid vault create returns HTTP 500 `InternalServerError`, and
+  `TestSandboxCreateVault` skips with that reason (CD-53 in
+  [`docs/CONTRACT-DECISIONS.md`](docs/CONTRACT-DECISIONS.md)).
+- Looking up a custody send by its sequence ID returns 404 even though the
+  send exists. If you resubmit with the same `SequenceID` and get HTTP 400
+  `CustodyValidationError` saying it "already exists", the first send went
+  through (CD-37).
+- Offset list paging returns HTTP 500 `InternalServerError` at a `startAt` of
+  about 10000 (CD-57).
+- The custody transactions list leaves out transactions created on `EndDate`,
+  so end the window a day later (`examples/transactions/main.go`).
+
 ### Sandbox test values
 
 The `sandbox` package exports YellowCard's documented sandbox simulation values:
@@ -975,6 +1170,17 @@ import "github.com/ambulando/yellowcard-sdk/sandbox"
 
 accountNumber := sandbox.SuccessMomoNumber("234") // "+2341111111111", completes in the sandbox
 ```
+
+## Go version policy
+
+- The minimum Go version is the `go` line in `go.mod`, today `go 1.26`.
+- CI tests every change on Go 1.26 and 1.27 (`.github/workflows/ci.yml`).
+- The SDK supports the Go releases the Go team supports: the two most recent
+  major releases.
+- After a Go release leaves support, a later v0.x release may raise the
+  minimum. `CHANGELOG.md` records each raise.
+- With an older toolchain, the default `GOTOOLCHAIN=auto` downloads the
+  required Go version, and `GOTOOLCHAIN=local` fails the build.
 
 ## License
 

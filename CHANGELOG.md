@@ -73,6 +73,8 @@ All notable changes to this project are documented in this file. The format is b
 - A GitHub Actions CI workflow (`.github/workflows/ci.yml`) that runs on every pull request and every push to `main`, on Go 1.26 and 1.27: `go mod tidy -diff`, `go vet`, offline `go test -race`, a build of every example, golangci-lint v2.15 and govulncheck v1.10.0. A minimal golangci-lint v2 config (`.golangci.yml`) enables the standard linters with the `std-error-handling` exclusion preset.
 - Personal data and `apiKey` masking in `fmt` (`%v`, `%+v`, `%#v`) and `slog` output of `CustomerDetails`, `FiatAccount`, `Payment`, `CustodyTransaction`, `payments.SubmitParams`, `Sender`, `Destination`, `receives.SubmitParams`, `Recipient`, `Source`, `Collection`, `CollectionTravelRuleData`, `BankAccountResolveParams`, `BankAccount`, `CustodySendCreateParams`, `CustodySenderDetails`, `CustodyTransactionPage`, `WebhookEvent` and `webhooktest.Event`: set KYC fields print as `[REDACTED]`, other fields stay visible. `json.Marshal` and `slog` JSON of slices and maps of these types are not masked.
 - A GitHub Actions sandbox workflow (`.github/workflows/sandbox.yml`) that runs on manual dispatch and nightly, never on pull requests, on Go 1.27: read-only sandbox tests (no `YC_SANDBOX_WRITE`) with `go test -count=1 -json -run Sandbox` and credentials from the `YC_API_KEY` and `YC_SECRET_KEY` repository secrets. It prints how many sandbox tests passed and fails when none did, so missing secrets cannot give a green run.
+- README sections for release: a quickstart that runs as a complete program, a coverage table of every wrapped endpoint by docs section, the Go version policy, a sandbox-testing guide with the known sandbox behaviour, and a Security section on what the masking covers.
+- Doc linters in `.golangci.yml`: godoclint (`require-doc`, `require-pkg-doc`) and revive (`exported`, `package-comments`) require a doc comment on every exported identifier and package, with `_test.go` files exempt from godoclint.
 
 ### Changed
 
@@ -94,6 +96,7 @@ All notable changes to this project are documented in this file. The format is b
 - Sends moved to `sends` (breaking): `yellowcard.SendsService` → `sends.Service`, whose `Submit` takes `payments.SubmitParams`.
 - `referencedata.CryptoChannel` and `referencedata.CryptoChannelNetwork` moved to `shared` (breaking): `referencedata.CryptoChannel` → `shared.CryptoChannel` and `referencedata.CryptoChannelNetwork` → `shared.CryptoChannelNetwork`, unchanged in fields and JSON tags. `ReferenceData.ListCryptoChannels` now returns `[]shared.CryptoChannel`.
 - `shared.CustodyTransaction.NetworkFee` is now `*shared.Amount` (breaking): it is nil when the server sends `networkFee` as `""`, null or not at all, as the sandbox does on custody receives (CD-54). Every other `Amount` field still rejects `""` (CD-9).
+- `examples/quickstart` reads the sandbox credentials from `YC_API_KEY` and `YC_SECRET_KEY` in the environment instead of hard-coded placeholders, and exits with a message naming both when either is empty.
 
 ### Fixed
 

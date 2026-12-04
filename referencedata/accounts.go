@@ -13,6 +13,7 @@ const pathAccount = "/business/account"
 // reference/get-account.md.
 type CurrencyType string
 
+// The CurrencyType values the spec documents.
 const (
 	CurrencyTypeFiat   CurrencyType = "fiat"
 	CurrencyTypeCrypto CurrencyType = "crypto"
