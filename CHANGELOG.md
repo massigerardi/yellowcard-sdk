@@ -77,7 +77,7 @@ All notable changes to this project are documented in this file. The format is b
 - Doc linters in `.golangci.yml`: godoclint (`require-doc`, `require-pkg-doc`) and revive (`exported`, `package-comments`) require a doc comment on every exported identifier and package, with `_test.go` files exempt from godoclint.
 - `CONTRIBUTING.md`: setup, the checks to run before a pull request, sandbox tests and the commit rules.
 - `.github/dependabot.yml`, with weekly `gomod` and `github-actions` updates.
-- `docs/RELEASING.md`: prerequisites, the published `v1.0.0` and its retraction, the pre-release checks, the release commit, the annotated tag, the push and the proxy warm-up.
+- `docs/RELEASING.md`: prerequisites, the published `v1.0.0` and its retraction, the pre-release checks, the release commit, the annotated tag, the push, the proxy warm-up, and how to retract a bad `v0.x` release with a new self-retracting `v1.0.x` tag.
 
 ### Changed
 

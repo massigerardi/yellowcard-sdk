@@ -233,8 +233,88 @@ not retracted (https://go.dev/ref/mod#go-mod-file-retract).
 ## 10. If a release is bad
 
 Never move, delete or force-push a tag after it has been pushed: the proxy and
-the checksum database keep the first content they saw. Publish a fixed higher
-version whose `go.mod` retracts the bad one instead.
+the checksum database keep the first content they saw. Publish a fixed version
+and retract the bad one instead.
+
+The go command reads `retract` directives only from the `go.mod` of the
+highest published version, even when that version retracts itself
+(https://go.dev/ref/mod#go-mod-file-retract). So once `v1.0.1` exists, a
+`retract` line in a later `v0.x` has no effect. Retracting a bad `v0.x` takes a
+new self-retracting `v1.0.x` tag, higher than every published version.
+
+The steps use bad `v0.1.0`, fixed `v0.1.1` and retraction tag `v1.0.2` as an
+example. Substitute your own versions.
+
+1. Find the highest published version:
+
+   ```bash
+   GOPROXY=https://proxy.golang.org go list -m -retracted -versions github.com/ambulando/yellowcard-sdk
+   ```
+
+   In the example this prints
+   `github.com/ambulando/yellowcard-sdk v0.1.0 v1.0.0 v1.0.1`. `-retracted` is
+   needed because plain `-versions` hides retracted versions such as `v1.0.1`,
+   and the new tag must be higher than those too. The retraction tag is the
+   next `v1.0.x` above the highest version: `v1.0.2`.
+
+2. Publish the fixed `v0.1.1` first, by following steps 3-9 with `v0.1.1` in
+   place of `v0.1.0`. If the retraction tag goes out first, every published
+   version is retracted and `@latest` fails with
+   `no matching versions for query "latest"`.
+
+3. On `main`, edit `go.mod`. Widen the self-retraction to cover the new tag and
+   add a line for the bad version:
+
+   ```
+   retract [v1.0.0, v1.0.2] // published by mistake; use v0.x
+
+   retract v0.1.0 // bad release; use v0.1.1
+   ```
+
+   The first line replaces `retract [v1.0.0, v1.0.1]`. Keep every other earlier
+   `retract` line: the new tag's `go.mod` replaces the old one as the only place
+   retractions are read. Then check and commit:
+
+   ```bash
+   go mod tidy -diff
+   git add go.mod
+   git commit -m "Retract v0.1.0"
+   ```
+
+   `go mod tidy -diff` prints nothing.
+
+4. Tag the commit with an annotated tag:
+
+   ```bash
+   git tag -a v1.0.2 -m "v1.0.2"
+   git cat-file -t v1.0.2
+   ```
+
+   `git cat-file -t v1.0.2` prints `tag`.
+
+5. Push `main`, then the tag by name (human step):
+
+   ```bash
+   git push ambulando main
+   git push ambulando v1.0.2
+   ```
+
+6. Warm the proxy, then verify `@latest` and the retraction:
+
+   ```bash
+   GOPROXY=https://proxy.golang.org go list -m github.com/ambulando/yellowcard-sdk@v1.0.2
+   GOPROXY=https://proxy.golang.org go list -m github.com/ambulando/yellowcard-sdk@latest
+   GOPROXY=https://proxy.golang.org go list -m -retracted -f '{{.Version}} {{.Retracted}}' github.com/ambulando/yellowcard-sdk@v0.1.0
+   ```
+
+   The first command prints `github.com/ambulando/yellowcard-sdk v1.0.2`, the
+   second `github.com/ambulando/yellowcard-sdk v0.1.1`, and the third
+   `v0.1.0 [bad release; use v0.1.1]`, the comment on the `retract` line.
+
+If `v1.0.1` has not been published yet, `v1.0.0` is still the highest version,
+so publish the fixed `v0.x` first and then add the bad version's `retract` line
+to the `go.mod` change in
+[Retract `v1.0.0`](#retract-v100-maintainers-decision).
 
 ## Later releases
 
