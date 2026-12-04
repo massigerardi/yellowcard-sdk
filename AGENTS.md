@@ -20,6 +20,8 @@ application: there is no server, no dev server, no UI, and no ports to open.
   behaviour we chose; cite entries by ID in specs and code comments)
 - Gap report: `docs/GAP-REPORT.md` (every in-scope operation with its gap status
   and target requirement, plus the `wip/pre-planning` verdicts; cite it in specs)
+- Contributor guide: `CONTRIBUTING.md` (the human-facing guide to setup, checks,
+  sandbox tests and commit rules; it links here for the rules)
 
 ## Setup (fresh checkout or worktree)
 
@@ -43,6 +45,8 @@ go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
 ```
 
 `.github/workflows/ci.yml` runs `go mod tidy -diff`, `go vet`, `go test -race`, the example build, golangci-lint and govulncheck on every pull request and every push to `main`, on Go 1.26 and 1.27.
+
+Every `uses:` in the workflows is pinned to a full commit SHA with a `# vX.Y.Z` comment (`uses: actions/checkout@<sha> # v7.0.1`). Pin a new action the same way, with the peeled commit SHA for an annotated tag. `.github/dependabot.yml` updates `gomod` and `github-actions` weekly, SHA and comment together.
 
 `.github/workflows/sandbox.yml` runs `YC_SANDBOX=1 go test -count=1 -json -run Sandbox ./...` on manual dispatch and nightly, never on pull requests, on Go 1.27, with credentials from the `YC_API_KEY` and `YC_SECRET_KEY` repository secrets. It runs read-only (no `YC_SANDBOX_WRITE`) and fails when no sandbox test ran, so missing secrets cannot give a green run.
 
