@@ -101,6 +101,7 @@ All notable changes to this project are documented in this file. The format is b
 - `shared.CustodyTransaction.NetworkFee` is now `*shared.Amount` (breaking): it is nil when the server sends `networkFee` as `""`, null or not at all, as the sandbox does on custody receives (CD-54). Every other `Amount` field still rejects `""` (CD-9).
 - `examples/quickstart` reads the sandbox credentials from `YC_API_KEY` and `YC_SECRET_KEY` in the environment instead of hard-coded placeholders, and exits with a message naming both when either is empty.
 - The GitHub Actions in `.github/workflows/ci.yml` and `.github/workflows/sandbox.yml` are pinned to full commit SHAs with a `# vX.Y.Z` version comment, which Dependabot updates.
+- `Transactions.All` ends with `transactions.ErrRepeatedCursor` instead of looping forever when a page's `NextCursor` repeats the cursor it was requested with (CD-60).
 
 ### Fixed
 
