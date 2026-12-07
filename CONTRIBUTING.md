@@ -63,8 +63,7 @@ and the known sandbox behaviour.
   prefix and no trailing period: `Add Dependabot config for gomod and
   github-actions`.
 - Make one logical change per commit.
-- **Never add a `Co-Authored-By` or any AI-attribution trailer.**
-- Never commit `.env.test` or any secret.
+- ‼️ **Never commit `.env.test` or any secret.**
 - Every user-visible change adds a line under `## [Unreleased]` in
   [CHANGELOG.md](CHANGELOG.md), in the matching Keep a Changelog section
   (Added, Changed, Deprecated, Removed, Fixed, Security). A breaking change
