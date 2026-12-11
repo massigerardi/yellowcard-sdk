@@ -21,25 +21,33 @@ Agents and factory jobs never create, push or delete tags.
   Every push and `ls-remote` command below uses the remote name `origin`.
 - CI and Dependabot only run in the GitHub repository that hosts them, and
   Dependabot only on that repository's default branch.
-- `main` on GitHub is protected. Every commit reaches it through a pull
-  request, the CI checks `test (1.26.x)` and `test (1.27.x)` must pass, and
-  direct pushes to `main` are rejected, also for admins. No review approval
-  is required, so the maintainer merges their own pull request. Wherever this
-  guide makes a commit, land it on `main` like this (human step), with
-  `<branch>` a short name such as `release/v0.1.0`:
+- `main` and `development` on GitHub are protected. Every commit reaches
+  them through a pull request, the CI checks `test (1.26.x)` and
+  `test (1.27.x)` must pass, and direct pushes are rejected, also for admins.
+  No review approval is required, so the maintainer merges their own pull
+  request. Changes flow feature branch → `development` (squash merge) →
+  `main` (merge commit, never a squash); see `CONTRIBUTING.md`
+  ("Pull requests"). Wherever this guide makes a commit, branch from
+  `development`, land the commit on `development`, then release
+  `development` into `main` like this (human step), with `<branch>` a short
+  name such as `release/v0.1.0`:
 
   ```bash
   git push -u origin <branch>
-  gh pr create --base main --fill
+  gh pr create --base development --fill
   gh pr checks --watch
-  gh pr merge --merge --delete-branch
+  gh pr merge --squash --delete-branch
+  gh pr create --base main --head development --title "Release v0.1.0" --body "Release v0.1.0."
+  gh pr checks development --watch
+  gh pr merge development --merge
   git switch main
   git pull --ff-only
   ```
 
-  `gh pr checks --watch` ends with both checks passing, and after the pull
-  `git log -1` on `main` shows the merge commit. Tag that commit, never the
-  branch commit.
+  Never pass `--delete-branch` to the second merge: it would delete
+  `development`. Both `gh pr checks` commands end with both checks passing,
+  and after the pull `git log -1` on `main` shows the release merge commit.
+  Tag that commit, never a commit on `development` or the branch.
 - `GOPRIVATE` and `GONOPROXY` must not match the module path, or the warm-up
   skips the proxy. Check:
 
@@ -158,11 +166,13 @@ which keeps the local `v1.0.0` off the remote.
 
    It prints `const sdkVersion = "0.1.0"`.
 
-4. Commit on a release branch, following the commit rules in
-   `CONTRIBUTING.md`, then land it on `main` through a pull request as
-   described in section 1:
+4. Commit on a release branch made from `development`, following the
+   commit rules in `CONTRIBUTING.md`, then land it on `development` and
+   release `development` into `main` as described in section 1:
 
    ```bash
+   git switch development
+   git pull --ff-only
    git switch -c release/v0.1.0
    git add CHANGELOG.md
    git commit -m "Release v0.1.0"
@@ -215,7 +225,7 @@ must be published in a version higher than `v1.0.0`, so `v1.0.1` retracts
 `v1.0.0` and itself, and `@latest` falls back to the highest version that is
 not retracted (https://go.dev/ref/mod#go-mod-file-retract).
 
-1. On a new branch from `main`, add this line to `go.mod` and check that
+1. On a new branch from `development`, add this line to `go.mod` and check that
    `go mod tidy -diff` still prints nothing:
 
    ```
@@ -228,8 +238,8 @@ not retracted (https://go.dev/ref/mod#go-mod-file-retract).
    git commit -m "Retract v1.0.0"
    ```
 
-   Land the commit on `main` through a pull request (section 1), then tag
-   the merged `main`.
+   Land the commit on `development` and release `development` into `main`
+   (section 1), then tag the merged `main`.
 
 2. Tag the commit with an annotated tag and check it as in step 7:
 
@@ -295,7 +305,7 @@ example. Substitute your own versions.
    If the retraction tag goes out first, every published version is retracted
    and `@latest` fails with `no matching versions for query "latest"`.
 
-3. On a new branch from `main`, edit `go.mod`. Widen the self-retraction to cover the new tag and
+3. On a new branch from `development`, edit `go.mod`. Widen the self-retraction to cover the new tag and
    add a line for the bad version:
 
    ```
@@ -314,8 +324,8 @@ example. Substitute your own versions.
    git commit -m "Retract v0.1.0"
    ```
 
-   `go mod tidy -diff` prints nothing. Land the commit on `main` through a
-   pull request (section 1), then tag the merged `main`.
+   `go mod tidy -diff` prints nothing. Land the commit on `development` and
+   release `development` into `main` (section 1), then tag the merged `main`.
 
 4. Tag the commit with an annotated tag:
 

@@ -56,9 +56,7 @@ This held through v0.1.0. Every endpoint has a sandbox test, and the contract de
   - Fiat webhook events have no typed accessor.
   - There is no custody-send recovery recipe.
   - The sandbox workflow and quickstart have never run with real repository secrets.
-- **Release blockers outside the code:**
-  - The module path is `github.com/massigerardi/yellowcard-sdk` (`origin`), changed from `ambulando` after v0.1.0 closed. The repository must be public for the proxy to fetch tags.
-  - `origin`'s default branch is `development`; `main` was pushed on 2026-12-04.
+- **Release state:** the module path is `github.com/massigerardi/yellowcard-sdk` (`origin`), changed from `ambulando` after v0.1.0 closed. The repository is public with `main` as its default branch, and `v0.1.0` was tagged and pushed on 2026-12-04. Warming the Go proxy waits for a successful internal use case.
 - **Spec source.** The YellowCard OpenAPI reference, available through the `yellowcard` MCP server. Ambiguities are resolved and recorded as CD-n entries in `docs/CONTRACT-DECISIONS.md`.
 - **Execution model.** Work is built by the software factory (`.claude/skills/factory/SKILL.md`), queued from GSD with `/factory from-gsd <phase>`. Requirements must be atomic, independently buildable and reviewable, with explicit cross-requirement dependencies.
 - **Agent guidance.** Factory agents read the tracked `AGENTS.md`. `CLAUDE.md` stays gitignored and private.
@@ -69,7 +67,7 @@ This held through v0.1.0. Every endpoint has a sandbox test, and the contract de
 - **Testability**: Every in-scope endpoint must be testable against `https://sandbox.api.yellowcard.io`. Sandbox tests are opt-in (`YC_SANDBOX=1`, plus `YC_SANDBOX_WRITE=1` for state changes) and skip cleanly without `.env.test`, so `go test ./...` stays offline. `.env.test` is never committed.
 - **API shape**: Services mirror the documentation sections (Payments, Sends, Receives, Fees, Webhooks, Vaults, Transactions, Reference Data), even where endpoints overlap.
 - **Breaking changes**: Allowed freely before v1.0.0.
-- **Git**: Planning lives in `.planning/` on `main`. Factory jobs branch from `main` and merge into it. Never push without being asked. Agents and factory jobs never create tags. **Never add `Co-Authored-By` or AI-attribution trailers to commits.**
+- **Git**: Planning lives in `.planning/` on `main`. Factory jobs branch from `main` and merge into it. Never push without being asked. Feature PRs target `development` and are squash-merged; a release merges `development` into `main` with a merge commit, never a squash (see `CONTRIBUTING.md`). Agents and factory jobs never create tags. **Never add `Co-Authored-By` or AI-attribution trailers to commits.**
 - **Security**: Secrets are never logged or echoed. Types that carry credentials or PII must not leak them through `%v`, `%+v`, `%#v` or `slog`. Path segments are escaped. Response bodies are size-limited.
 
 ## Key Decisions

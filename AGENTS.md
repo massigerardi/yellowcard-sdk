@@ -251,10 +251,14 @@ godoc clarity, and whether the examples run as documented.
 - `main` and `development` on GitHub are protected: every change lands
   through a pull request, and the CI checks `test (1.26.x)` and
   `test (1.27.x)` must pass. Direct pushes and force pushes are rejected,
-  also for admins. Factory jobs still merge into the local `main`; the
-  maintainer then pushes that work as a branch and merges it through a pull
-  request. `development` is brought up to date with a pull request from
-  `main` into `development`.
+  also for admins. Changes flow feature branch → `development` → `main`:
+  feature pull requests target `development` and are squash-merged; a
+  release merges `development` into `main` with a merge commit, never a
+  squash. Only an urgent fix to a release targets `main` directly, after
+  which a pull request from `main` into `development` (merge commit) brings
+  `development` up to date. Factory jobs still merge into the local `main`;
+  the maintainer then pushes that work as a branch and opens a pull request
+  into `development`. `CONTRIBUTING.md` ("Pull requests") has the commands.
 - Agents and factory jobs never create tags, because tags are shared by every
   worktree. The maintainer creates release tags on `main` by following
   `docs/RELEASING.md`.
