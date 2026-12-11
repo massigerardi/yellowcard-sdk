@@ -83,6 +83,12 @@ Changes flow in one direction: feature branch → `development` → `main`.
 | feature branch → `development` | **squash** | One commit per pull request, titled after it; work-in-progress commits are dropped and a feature reverts in one step |
 | `development` → `main` (release) | **merge commit**, never squash | `main` gets the same commits as `development`, so the branches never drift and every release tag sits on history `development` shares |
 
+GitHub enforces the methods with repository rulesets: `main` accepts only
+merge commits, and `development` accepts squash merges and merge commits
+(merge commits only for the sync from `main` below). Rebase merges are
+switched off. `development` is the default branch, so Dependabot and
+`gh pr create` without `--base` target it.
+
 Open feature pull requests against `development`:
 
 ```bash

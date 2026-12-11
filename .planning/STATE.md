@@ -58,7 +58,7 @@ Carried into the next milestone:
 
 Resolved after v0.1.0 closed:
 - `v0.1.0` (annotated, release commit `045c9c9`) was pushed to `origin` on 2026-12-04; it is the only tag, locally and on `origin`. The stray `v1.0.0` is gone.
-- `massigerardi/yellowcard-sdk` is public with `main` as its default branch. `main` and `development` are protected (PR plus passing CI).
+- `massigerardi/yellowcard-sdk` is public with `development` as its default branch (changed from `main` on 2026-12-11). `main` and `development` are protected (PR plus passing CI), and rulesets enforce the merge methods: `main` merge commits only, `development` squash or merge commit.
 
 Resolved during v0.1.0:
 - `AGENTS.md`, `factory/` and `.claude/` are committed.
