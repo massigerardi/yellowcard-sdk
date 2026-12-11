@@ -72,33 +72,57 @@ and the known sandbox behaviour.
 
 ## Pull requests
 
-Open pull requests against `main`. `main` and `development` are protected:
-direct pushes and force pushes are rejected, and a pull request can only be
-merged once both CI checks, `test (1.26.x)` and `test (1.27.x)`, pass. No
-review approval is required.
+`main` and `development` are protected: direct pushes and force pushes are
+rejected, and a pull request can only be merged once both CI checks,
+`test (1.26.x)` and `test (1.27.x)`, pass. No review approval is required.
+
+Changes flow in one direction: feature branch → `development` → `main`.
+
+| Pull request | Merge method | Why |
+|---|---|---|
+| feature branch → `development` | **squash** | One commit per pull request, titled after it; work-in-progress commits are dropped and a feature reverts in one step |
+| `development` → `main` (release) | **merge commit**, never squash | `main` gets the same commits as `development`, so the branches never drift and every release tag sits on history `development` shares |
+
+Open feature pull requests against `development`:
 
 ```bash
+git switch development
+git pull --ff-only
 git switch -c <branch>
 # commit your change
 git push -u origin <branch>
-gh pr create --base main --fill
+gh pr create --base development --fill
 gh pr checks --watch
-gh pr merge --merge --delete-branch
-git switch main
+gh pr merge --squash --delete-branch
+git switch development
 git pull --ff-only
 ```
 
-To bring `development` up to date with `main`, open a pull request from
-`main` into `development`:
+The squash commit's subject is the pull request title, so write the title
+like a commit subject (see [Commit rules](#commit-rules)).
+
+A release merges `development` into `main` with a merge commit. Never pass
+`--delete-branch` here: it would delete `development`.
+
+```bash
+gh pr create --base main --head development --title "Release vX.Y.Z" --body "Release vX.Y.Z."
+gh pr checks development --watch
+gh pr merge development --merge
+```
+
+The maintainer then tags the merge commit on `main`, following
+[docs/RELEASING.md](docs/RELEASING.md).
+
+An urgent fix to a release is the only change that goes straight to `main`:
+branch from `main`, open the pull request against `main`, merge it with a
+merge commit, and tag it. Then bring `development` up to date with a pull
+request from `main` into `development`, also merged with a merge commit:
 
 ```bash
 gh pr create --base development --head main --title "Sync development with main" --body "Bring development up to date with main."
-gh pr checks --watch
-gh pr merge --merge
+gh pr checks main --watch
+gh pr merge main --merge
 ```
-
-Release tags are created on the merged `main` by the maintainer, following
-[docs/RELEASING.md](docs/RELEASING.md).
 
 ## Project rules
 
