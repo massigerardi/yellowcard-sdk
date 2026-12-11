@@ -29,7 +29,7 @@ This held through v0.1.0. Every endpoint has a sandbox test, and the contract de
 
 <!-- Candidates for the next milestone. Define them with /gsd-new-milestone. -->
 
-- [ ] Publish v0.1.0 (human steps in `docs/RELEASING.md`): make `github.com/massigerardi/yellowcard-sdk` public with `main` as the default branch, check whether the stray `v1.0.0` reached the proxy (retract it if so), tag and warm the proxy
+- [ ] Warm the Go proxy for v0.1.0 once an internal use case succeeds (`docs/RELEASING.md` section 9), and retract `v1.0.0` only if the proxy lists it (section 2). v0.1.0 was tagged and pushed on 2026-12-04, and the repository is public.
 - [ ] Resolve the sandbox questions open with YellowCard: vault create returns 500 (CD-53), custody send lookup by sequence ID returns 404 (CD-37)
 - [ ] Sandbox-verify the remaining contract decisions: CD-11, CD-32, CD-33, CD-59
 - [ ] Next API sections: settlements, crypto conversions, fiat settlement/convert, RFQ, sub-wallets, virtual accounts, travel rule, recon, callback config
