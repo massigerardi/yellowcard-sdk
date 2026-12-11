@@ -56,7 +56,7 @@ This held through v0.1.0. Every endpoint has a sandbox test, and the contract de
   - Fiat webhook events have no typed accessor.
   - There is no custody-send recovery recipe.
   - The sandbox workflow and quickstart have never run with real repository secrets.
-- **Release state:** the module path is `github.com/massigerardi/yellowcard-sdk` (`origin`), changed from `ambulando` after v0.1.0 closed. The repository is public with `main` as its default branch, and `v0.1.0` was tagged and pushed on 2026-12-04. Warming the Go proxy waits for a successful internal use case.
+- **Release state:** the module path is `github.com/massigerardi/yellowcard-sdk` (`origin`), changed from `ambulando` after v0.1.0 closed. The repository is public with `development` as its default branch (changed 2026-12-11), and `v0.1.0` was tagged and pushed on 2026-12-04. Warming the Go proxy waits for a successful internal use case.
 - **Spec source.** The YellowCard OpenAPI reference, available through the `yellowcard` MCP server. Ambiguities are resolved and recorded as CD-n entries in `docs/CONTRACT-DECISIONS.md`.
 - **Execution model.** Work is built by the software factory (`.claude/skills/factory/SKILL.md`), queued from GSD with `/factory from-gsd <phase>`. Requirements must be atomic, independently buildable and reviewable, with explicit cross-requirement dependencies.
 - **Agent guidance.** Factory agents read the tracked `AGENTS.md`. `CLAUDE.md` stays gitignored and private.

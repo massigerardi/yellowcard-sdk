@@ -254,7 +254,9 @@ godoc clarity, and whether the examples run as documented.
   also for admins. Changes flow feature branch → `development` → `main`:
   feature pull requests target `development` and are squash-merged; a
   release merges `development` into `main` with a merge commit, never a
-  squash. Only an urgent fix to a release targets `main` directly, after
+  squash. Repository rulesets enforce it: `main` accepts only merge commits,
+  `development` squash merges and merge commits, and rebase merges are off.
+  `development` is the default branch. Only an urgent fix to a release targets `main` directly, after
   which a pull request from `main` into `development` (merge commit) brings
   `development` up to date. Factory jobs branch from and merge into the local
   `development`; `/factory publish` then sends them to `origin/development`
