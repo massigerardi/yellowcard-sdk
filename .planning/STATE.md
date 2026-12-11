@@ -3,9 +3,9 @@ gsd_state_version: "1.0"
 milestone: v0.1.0
 status: Awaiting next milestone
 stopped_at: Milestone v0.1.0 completed and archived
-last_updated: "2026-12-04T12:31:35.926Z"
-last_activity: 2026-12-04
-last_activity_desc: Milestone v0.1.0 completed and archived
+last_updated: "2026-12-11T00:00:00.000Z"
+last_activity: 2026-12-11
+last_activity_desc: Release blockers updated; stale HANDOFF.json removed
 state_head: 9515a7fa8301c1a44b5d4ef7441529e2f0d024ef
 progress:
   total_phases: 9
@@ -23,14 +23,14 @@ current_phase_name: null
 See: .planning/PROJECT.md (updated 2026-12-04)
 
 **Core value:** Every SDK call works against the real YellowCard sandbox (`https://sandbox.api.yellowcard.io`): correct signing, correct paths, and request/response shapes that match the spec.
-**Current focus:** Planning the next milestone. Publishing v0.1.0 is a set of human steps in `docs/RELEASING.md`.
+**Current focus:** Planning the next milestone. v0.1.0 is tagged and public; warming the Go proxy waits for a successful internal use case.
 
 ## Current Position
 
 Phase: Milestone v0.1.0 complete (9/9 phases, 77/77 requirements)
 Plan: none
 Status: Awaiting next milestone
-Last activity: 2026-12-04: Milestone v0.1.0 completed and archived (override close, no git tag created)
+Last activity: 2026-12-11: Release blockers updated; stale HANDOFF.json removed (v0.1.0 tagged and pushed 2026-12-04)
 
 ## Performance Metrics
 
@@ -52,12 +52,13 @@ None.
 
 Carried into the next milestone:
 
-- [Release]: these are human steps from `docs/RELEASING.md`:
-  - The module path is `github.com/massigerardi/yellowcard-sdk`, which is `origin` (changed from `ambulando` after v0.1.0 closed). The repository must be public for the proxy to fetch tags.
-  - `origin`'s default branch is `development`; `main` was pushed on 2026-12-04.
-  - A stray local `v1.0.0` tag exists. `origin` has no tags, so check the proxy before deciding on retraction (RELEASING.md section 2).
+- [Release]: warming proxy.golang.org (`docs/RELEASING.md` section 9) is deferred on purpose until an internal use case of v0.1.0 succeeds. Fixes ship as `v0.1.1`; the `v0.1.0` tag is never moved.
 - [Sandbox]: two questions are open with YellowCard: vault create returns 500 (CD-53), and custody send lookup by sequence ID returns 404 (CD-37). CD-11, CD-32, CD-33 and CD-59 are not sandbox-verified.
 - [Sandbox]: `sandbox.yml` and `examples/quickstart` have never run with real repository secrets.
+
+Resolved after v0.1.0 closed:
+- `v0.1.0` (annotated, release commit `045c9c9`) was pushed to `origin` on 2026-12-04; it is the only tag, locally and on `origin`. The stray `v1.0.0` is gone.
+- `massigerardi/yellowcard-sdk` is public with `main` as its default branch. `main` and `development` are protected (PR plus passing CI).
 
 Resolved during v0.1.0:
 - `AGENTS.md`, `factory/` and `.claude/` are committed.
@@ -76,11 +77,11 @@ The audit-open scan found no open artifacts. The 22 non-blocking tech-debt items
 
 ## Session Continuity
 
-Last session: 2026-12-04
-Stopped at: Milestone v0.1.0 completed and archived
+Last session: 2026-12-11
+Stopped at: Release blockers updated; next is /gsd-new-milestone
 Resume file: none
 
 ## Operator Next Steps
 
-- Publish v0.1.0 by following `docs/RELEASING.md` (human steps)
+- Try v0.1.0 in the internal use case; then warm the Go proxy (`docs/RELEASING.md` section 9)
 - Start the next milestone with /gsd-new-milestone
