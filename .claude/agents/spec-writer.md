@@ -101,7 +101,7 @@ a head start, not as the spec:
   acceptance criteria that serve this requirement. One plan can cover several
   requirements; leave out the parts that belong to the others.
 - Check each against the code before you use it. Plans go stale; the code wins.
-- A plan marked `(executed)` already ran. Its work is on `main`: describe it in
+- A plan marked `(executed)` already ran. Its work is on `development`: describe it in
   Context and spec only what is still missing.
 - Turn a `checkpoint:decision` task into an Assumption, and drop
   `checkpoint:human-verify` steps: the factory has no human in the loop until

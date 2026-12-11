@@ -1,6 +1,6 @@
 ---
 name: factory
-description: Run the software factory. Use when the user types /factory <feature>, /factory from-gsd <phase>, /factory next, /factory approve <job-id>, or /factory rework <job-id> <note>. The session that runs it becomes the orchestrator of the spec → build → review → approve loop.
+description: Run the software factory. Use when the user types /factory <feature>, /factory from-gsd <phase>, /factory next, /factory approve <job-id>, /factory rework <job-id> <note>, or /factory publish. The session that runs it becomes the orchestrator of the spec → build → review → approve loop.
 ---
 
 # Factory
@@ -17,7 +17,7 @@ feature → spec-writer → builder → [security, ux, ui, code] → WAIT FOR AL
                            ▲                                      │
                            └──── any CHANGES: resume builder ◄────┤
                                                                   ▼ all PASS
-                                     merge to main ◄─ APPROVE ─ approver ─ ESCALATE → needs-human
+                              merge to development ◄─ APPROVE ─ approver ─ ESCALATE → needs-human
 ```
 
 | Step         | Agent (`subagent_type`) | Writes                                      |
@@ -40,7 +40,7 @@ validation commands and conventions. Nothing repo-specific lives in these files.
 ## Planning comes from GSD
 
 GSD (`@opengsd/gsd-core`) owns the plan, in `.planning/`
-on `main`: `PROJECT.md`, `REQUIREMENTS.md` (checkbox requirements with IDs like
+on `development`: `PROJECT.md`, `REQUIREMENTS.md` (checkbox requirements with IDs like
 `AUTH-03`) and `ROADMAP.md` (phases, each listing its requirement IDs, what it
 depends on and its success criteria). The factory builds it, one requirement per
 job.
@@ -79,7 +79,7 @@ session) and `<name>` is its folder name. `factory/jobs/` is gitignored runtime
 state that never lands in a commit.
 
 ```
-<repo>/.planning/                              GSD's plan, committed on main (GSD writes it)
+<repo>/.planning/                              GSD's plan, committed on development (GSD writes it)
 <repo>/factory/bin/gsd                         the GSD bridge: backlog, next, tick
 <repo>/factory/backlog.md                      queue for /factory next
 <repo>/factory/jobs/<job-id>/job.json          the job's state (you write it, the dashboard reads it)
@@ -126,9 +126,9 @@ gets `5102 + 10n`, appended as ` Port: <port>.`
 
 1. **Create the job.** If the feature starts with a requirement ID and a colon
    (`AUTH-03: ...`), that is the job's requirement. Check that it is committed:
-   `git show main:.planning/REQUIREMENTS.md | grep -F '**<ID>**'` must print a
-   line. If it doesn't, stop and tell the user to commit `.planning/` on `main`
-   (agents only see what `main` has). Then `mkdir -p factory/jobs`, and pick the next 3-digit number
+   `git show development:.planning/REQUIREMENTS.md | grep -F '**<ID>**'` must print a
+   line. If it doesn't, stop and tell the user to commit `.planning/` on `development`
+   (agents only see what `development` has). Then `mkdir -p factory/jobs`, and pick the next 3-digit number
    after the highest numbered folder in `factory/jobs/` (`001` if there are
    none) and a 2–4 word kebab-case slug of the feature: `004-blog-reading-time`.
    Claim it with `mkdir factory/jobs/<job-id>` (no `-p`). If that fails because
@@ -136,9 +136,9 @@ gets `5102 + 10n`, appended as ` Port: <port>.`
    The worktree path is `$(cd .. && pwd)/$(basename "$PWD")-factory/<job-id>`,
    run from `<repo>`. Write `job.json` with that `worktree`, the `requirement`
    (or `null`), `stage: "spec"`, `round: 0` and all reviews `pending`.
-2. **Worktree.** Create the branch and its worktree from `main`:
+2. **Worktree.** Create the branch and its worktree from the local `development`:
    ```bash
-   git worktree add -b factory/<job-id> <worktree> main
+   git worktree add -b factory/<job-id> <worktree> development
    ```
    Then, in the worktree, run the setup AGENTS.md gives for a fresh checkout
    (installing dependencies, for example). If any of it fails, stop and tell
@@ -192,9 +192,9 @@ When it finishes, read the first line of `decision.md`:
 
 ### Merge
 
-The merge happens in the main checkout, so it must be clean and on `main`:
+The merge happens in the main checkout, so it must be clean and on `development`:
 `git status --porcelain -- . ':!factory/backlog.md'` prints nothing and
-`git branch --show-current` prints `main`. `factory/backlog.md` is exempt: every
+`git branch --show-current` prints `development`. `factory/backlog.md` is exempt: every
 `/factory next` edits it, and job branches never touch it, so a dirty backlog
 cannot conflict with the merge. If not, set `stage: "needs-human"` and tell the
 user the job is approved but the main checkout is busy; they run
@@ -222,7 +222,8 @@ user the job is approved but the main checkout is busy; they run
    If removing the worktree fails, the job is still merged: tell the user what
    `git worktree remove` printed.
 
-Set `stage: "merged"`. Never push.
+Set `stage: "merged"`. Never push: the job reaches GitHub with the next
+**/factory publish**.
 
 ### Needs human
 
@@ -249,7 +250,7 @@ Queue a ROADMAP phase in `factory/backlog.md`.
    `--after <ID>=<ID>[,<ID>...]`.
 3. Queue it: `factory/bin/gsd backlog <phase> [--after ...]`. Tell the user what
    was queued, which items can start now, any warning it printed, and that
-   `.planning/` (plans included) must be committed on `main` before jobs start.
+   `.planning/` (plans included) must be committed on `development` before jobs start.
    Then stop: queuing doesn't start a job.
 
 ## /factory next
@@ -282,8 +283,45 @@ The job must be in `needs-human`.
    (`N` is the job's last round.) A rework run gets a fresh `MAX_RESUMES`.
 4. Continue from **Build check**, exactly like a new job.
 
+## /factory publish
+
+Jobs merge only into the local `development`. Publishing sends everything the
+local `development` has beyond `origin/development` to GitHub as one pull
+request, squash-merged into `development` (see `CONTRIBUTING.md`, "Pull
+requests"). Pushing and merging are human steps: you check and prepare, the
+user runs the command.
+
+1. **Check.** In the main checkout, `git branch --show-current` prints
+   `development`. Run `git fetch origin`, then
+   `git merge-base --is-ancestor origin/development development`. If it fails,
+   `origin/development` has commits the local `development` lacks: stop and
+   tell the user to merge them in first (`git merge origin/development`).
+2. **List.** `git log --oneline --first-parent origin/development..development`.
+   If it prints nothing, say there is nothing to publish and stop.
+3. **Prepare.** Record `<sha>` = `git rev-parse development`; the command
+   publishes exactly that commit, so jobs that merge meanwhile wait for the next
+   publish. Pick `<branch>` = `factory/publish-<YYYY-MM-DD>` (append `-2`,
+   `-3`, ... if `git ls-remote --heads origin <branch>` prints a line). The
+   `<title>` names the phase when every listed job belongs to one
+   (`Phase 7: Wallets as a Service`), otherwise it summarizes the jobs; write it
+   like a commit subject, because the squash commit takes it. The `<body>` is one
+   sentence listing the job ids.
+4. **Hand over.** Give the user this as one line to paste after `!`, with the
+   values filled in:
+   ```bash
+   git push origin <sha>:refs/heads/<branch> && gh pr create --base development --head <branch> --title "<title>" --body "<body>" && gh pr checks <branch> --watch && gh pr merge <branch> --squash --delete-branch && git fetch origin && git rebase --autostash --rebase-merges --onto origin/development <sha> development
+   ```
+   The final rebase moves the local `development` onto the squash commit and
+   replays only the jobs merged after `<sha>`, so it never drifts from
+   `origin/development`.
+5. **Verify.** When the user has run it, `git status -sb` in the main checkout
+   shows `development...origin/development` with no `behind`, and `ahead` only
+   for jobs merged after `<sha>`. If the rebase stopped on a conflict, tell the
+   user to run `git rebase --abort` and resolve it by hand.
+
 ## Reporting
 
 Keep the user posted with one short line per transition, for example
 `003-password-reset: round 2, security CHANGES, ux/ui/code PASS → resuming builder`.
-When the job ends, say whether it merged or needs a human, and why.
+When the job ends, say whether it merged or needs a human, and why. When
+`tick` reports a completed phase, suggest `/factory publish`.
