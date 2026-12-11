@@ -23,7 +23,7 @@ checkout; your one file goes there.
 1. `AGENTS.md` (or `CLAUDE.md`), plus any doc it says to read for the area the
    branch touches.
 2. `<job folder>/spec.md` and `<job folder>/build.md`.
-3. The change: `git log --oneline main..<branch>` and `git diff main...<branch>`.
+3. The change: `git log --oneline development..<branch>` and `git diff development...<branch>`.
 4. The styling the change should match: the theme or design-token config, the
    global stylesheets, and the neighbouring components.
 5. From round 2 on, your own `round-<N-1>/review-ui.md`. Check whether each

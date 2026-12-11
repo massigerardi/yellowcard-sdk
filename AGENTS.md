@@ -242,7 +242,7 @@ godoc clarity, and whether the examples run as documented.
 
 ## Git rules
 
-- Planning lives in `.planning/` on `main`. Factory job branches never edit
+- Planning lives in `.planning/` on `development`. Factory job branches never edit
   `.planning/`.
 - **Never add `Co-Authored-By` or any AI-attribution trailer to commit messages.**
 - Never commit `.env.test` or any secret. `.env*` is gitignored except
@@ -256,9 +256,10 @@ godoc clarity, and whether the examples run as documented.
   release merges `development` into `main` with a merge commit, never a
   squash. Only an urgent fix to a release targets `main` directly, after
   which a pull request from `main` into `development` (merge commit) brings
-  `development` up to date. Factory jobs still merge into the local `main`;
-  the maintainer then pushes that work as a branch and opens a pull request
-  into `development`. `CONTRIBUTING.md` ("Pull requests") has the commands.
+  `development` up to date. Factory jobs branch from and merge into the local
+  `development`; `/factory publish` then sends them to `origin/development`
+  as one squash-merged pull request and moves the local `development` onto
+  the squash commit. `CONTRIBUTING.md` ("Pull requests") has the commands.
 - Agents and factory jobs never create tags, because tags are shared by every
   worktree. The maintainer creates release tags on `main` by following
   `docs/RELEASING.md`.
