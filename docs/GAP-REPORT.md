@@ -1,6 +1,6 @@
 # YellowCard API Gap Report
 
-Audited commit: main @ cfa9832
+Audited commit: main @ cfa9832. The Current SDK method and Gap status columns were refreshed against `main` @ d7f141e on 2026-12-11. The WIP verdicts section stays as audited.
 
 Spec source: the docs Markdown, read on 2026-11-28 from the index `https://docs.yellowcard.engineering/llms.txt` and each page's `https://docs.yellowcard.engineering/reference/<slug>.md` (its embedded OpenAPI JSON). The `yellowcard` MCP server was not available to this build. The live index lists the expected page counts per in-scope section: Payments API 8, Sends 10, Receives 9, Fees 1, Webhooks 4, Wallets as a Service - Vaults 5, Wallets as a Service - Transactions 8.
 
@@ -19,21 +19,21 @@ Gap status legend (statuses may be combined with commas):
 
 | Operation | Method | Spec path | Component schema | Current SDK method | Gap status | Target req |
 |---|---|---|---|---|---|---|
-| Get Channels | GET | `/business/channels` | inline, `channels` envelope | `networks.go:NetworksService.Channels` | wrong types | REF-02 |
-| Get Networks | GET | `/business/networks` | inline, `networks` envelope | `networks.go:NetworksService.List` | wrong envelope, wrong types | REF-04 |
-| Get Rates | GET | `/business/rates` | inline, `rates` envelope | `rates.go:RatesService.List` | wrong types | REF-01 |
-| Get Account Balances | GET | `/business/account` | inline, `accounts` envelope | `accounts.go:AccountsService.List` | wrong types | REF-06 |
-| Resolve Bank Account | POST | `/business/details/bank` | inline | — | missing | FEE-03 |
-| Get API Quote | POST | `/business/api/quote` | inline | — | missing | FEE-02 |
-| Get Crypto Channels | GET | `/business/channels/crypto` | inline, `channels` envelope | — | missing | REF-03 |
-| Get Country Config | GET | `/business/country/config` | inline | — | missing | REF-05 |
-| Submit payment | POST | `/business/payments` | not documented | — | missing | PAY-02 |
-| Lookup payment | GET | `/business/payments/{id}` | not documented | — | missing | PAY-03 |
-| Lookup payment by sequenceId | GET | `/business/payments/sequence-id/{id}` | not documented | — | missing | PAY-03 |
-| Accept payment | POST | `/business/payments/{id}/accept` | not documented | — | missing | PAY-04 |
-| Deny payment | POST | `/business/payments/{id}/deny` | not documented | — | missing | PAY-04 |
-| Fail payment pending liquidity | POST | `/business/payments/{id}/fail-pending-liquidity` | not documented | — | missing | PAY-05 |
-| List payments | GET | `/business/payments/` | not documented | — | missing | PAY-06 |
+| Get Channels | GET | `/business/channels` | inline, `channels` envelope | `referencedata/channels.go:Service.ListChannels` | ok | REF-02 |
+| Get Networks | GET | `/business/networks` | inline, `networks` envelope | `referencedata/networks.go:Service.ListNetworks` | ok | REF-04 |
+| Get Rates | GET | `/business/rates` | inline, `rates` envelope | `referencedata/rates.go:Service.ListRates` | ok | REF-01 |
+| Get Account Balances | GET | `/business/account` | inline, `accounts` envelope | `referencedata/accounts.go:Service.ListAccountBalances` | ok | REF-06 |
+| Resolve Bank Account | POST | `/business/details/bank` | inline | `fees/bank_account.go:Service.ResolveBankAccount` | ok | FEE-03 |
+| Get API Quote | POST | `/business/api/quote` | inline | `fees/quote.go:Service.GetQuote` | ok | FEE-02 |
+| Get Crypto Channels | GET | `/business/channels/crypto` | inline, `channels` envelope | `referencedata/cryptochannels.go:Service.ListCryptoChannels` | ok | REF-03 |
+| Get Country Config | GET | `/business/country/config` | inline | `referencedata/countryconfig.go:Service.GetCountryConfig` | ok | REF-05 |
+| Submit payment | POST | `/business/payments` | not documented | `payments/submit.go:Service.Submit` | ok | PAY-02 |
+| Lookup payment | GET | `/business/payments/{id}` | not documented | `payments/lookup.go:Service.Get` | ok | PAY-03 |
+| Lookup payment by sequenceId | GET | `/business/payments/sequence-id/{id}` | not documented | `payments/lookup.go:Service.GetBySequenceID` | ok | PAY-03 |
+| Accept payment | POST | `/business/payments/{id}/accept` | not documented | `payments/accept_deny.go:Service.Accept` | ok | PAY-04 |
+| Deny payment | POST | `/business/payments/{id}/deny` | not documented | `payments/accept_deny.go:Service.Deny` | ok | PAY-04 |
+| Fail payment pending liquidity | POST | `/business/payments/{id}/fail-pending-liquidity` | not documented | `payments/fail.go:Service.FailPendingLiquidity` | ok | PAY-05 |
+| List payments | GET | `/business/payments/` | not documented | `payments/list.go:Service.List` | ok | PAY-06 |
 
 Schema sharing: payout and send operations do not reference the same component `$ref`. The payout endpoints have no reference page, and the Sends pages inline their schemas, so there is no shared component to compare.
 
@@ -41,23 +41,22 @@ Schema sharing: payout and send operations do not reference the same component `
 - Ambiguity: `createdAt` and `updatedAt` on channels, networks and rates are typed `number` with no unit. Sends, receives, webhooks and custody transactions use ISO `date-time` strings.
 - Ambiguity: `channelType` on channels has the values `p2p`, `eft`, `momo`, `bank`, `card`, `yellowCardPin`, `p2pmomo` and `highvolumeotc`, but submit requests accept only `bank` and `momo`. The fee config request adds `virtualbank`, which channels does not list.
 - Ambiguity: Get API Quote takes `transactionType` as a free string ("Buy or Sell"), but the response declares it as the enum `Buy`, `Sell`.
-- Ambiguity: Get Country Config marks `country` and `currency` as required query parameters. Get Rates makes `currency` optional, but `rates.go:25` rejects an empty currency.
-- Note: `Channel` decodes `type` where the spec field is `channelType`, and has no fee, limit or timestamp fields. That is why Get Channels is marked `wrong types`. `Network` and `Rate` use `time.Time` for ms numbers, and `Rate` and `Account` use `float64` for decimals. `NetworksService.List` decodes a bare array instead of the `networks` envelope and has no `channelId` filter. Its queries, and those of `NetworksService.Channels`, are concatenated strings (`networks.go:41`, `networks.go:53`).
+- Ambiguity: Get Country Config marks `country` and `currency` as required query parameters. Get Rates makes `currency` optional. The SDK follows the spec: `referencedata.Service.ListRates` sends `currency` only when set.
 
 ## Sends
 
 | Operation | Method | Spec path | Component schema | Current SDK method | Gap status | Target req |
 |---|---|---|---|---|---|---|
-| Submit Send Request - Africa | POST | `/business/send` | inline | — | missing | SND-01 |
+| Submit Send Request - Africa | POST | `/business/send` | inline | `sends/submit.go:Service.Submit` | ok | SND-01 |
 | Submit Send Request - LATAM | POST | `/business/send` | inline | — | out of scope (v2: NXT-09) | NXT-09 |
 | Submit Send Request - Asia | POST | `/business/send` | inline | — | out of scope (v2: NXT-09) | NXT-09 |
 | Submit Send Request - USD | POST | `/business/send` | inline | — | out of scope (v2: NXT-09) | NXT-09 |
-| Accept Send Request | POST | `/business/send/{id}/accept` | inline | — | missing | SND-03 |
-| Deny Send Request | POST | `/business/send/{id}/deny` | inline | — | missing | SND-03 |
-| Fail Send Pending Liquidity | POST | `/business/send/{id}/fail-pending-liquidity` | inline | — | missing | SND-03 |
-| Lookup Send | GET | `/business/send/{id}` | inline | — | missing | SND-02 |
-| Lookup Send by sequenceId | GET | `/business/send/sequence-id/{id}` | inline | — | missing | SND-02 |
-| List Sends | GET | `/business/sends/` | inline, `payments` envelope | — | missing | SND-04 |
+| Accept Send Request | POST | `/business/send/{id}/accept` | inline | `sends/actions.go:Service.Accept` | ok | SND-03 |
+| Deny Send Request | POST | `/business/send/{id}/deny` | inline | `sends/actions.go:Service.Deny` | ok | SND-03 |
+| Fail Send Pending Liquidity | POST | `/business/send/{id}/fail-pending-liquidity` | inline | `sends/actions.go:Service.FailPendingLiquidity` | ok | SND-03 |
+| Lookup Send | GET | `/business/send/{id}` | inline | `sends/lookup.go:Service.Get` | ok | SND-02 |
+| Lookup Send by sequenceId | GET | `/business/send/sequence-id/{id}` | inline | `sends/lookup.go:Service.GetBySequenceID` | ok | SND-02 |
+| List Sends | GET | `/business/sends/` | inline, `payments` envelope | `sends/list.go:Service.List` | ok | SND-04 |
 
 Schema sharing: send operations do not reference a component `$ref`, so they share none with payouts. All 10 Sends pages inline the same 41-field response object, byte-for-byte identical across submit, accept, deny, fail, lookup and the `payments` list items.
 
@@ -71,15 +70,15 @@ Schema sharing: send operations do not reference a component `$ref`, so they sha
 
 | Operation | Method | Spec path | Component schema | Current SDK method | Gap status | Target req |
 |---|---|---|---|---|---|---|
-| Submit Receive Request - Africa | POST | `/business/receive` | inline | `receive.go:PaymentsService.Create` | wrong types | RCV-02 |
+| Submit Receive Request - Africa | POST | `/business/receive` | inline | `receives/submit.go:Service.Submit` | ok | RCV-02 |
 | Submit Receive Request - Latin America | POST | `/business/receive` | inline | — | out of scope (v2: NXT-09) | NXT-09 |
-| Accept Receive Request | POST | `/business/receive/{id}/accept` | inline | `receive.go:PaymentsService.Accept` | wrong types | RCV-04 |
-| Deny Receive Request | POST | `/business/receive/{id}/deny` | inline | `receive.go:PaymentsService.Deny` | wrong types | RCV-04 |
-| Cancel Receive Request | POST | `/business/receive/{id}/cancel` | inline | `receive.go:PaymentsService.Cancel` | wrong types | RCV-05 |
-| Refund Receive Request | POST | `/business/receive/{id}/refund` | inline | `receive.go:PaymentsService.Refund` | wrong types | RCV-05 |
-| Lookup Receive | GET | `/business/receive/{id}` | inline | `receive.go:PaymentsService.Get` | wrong types | RCV-03 |
-| Lookup Receive by sequenceId | GET | `/business/receive/sequence-id/{id}` | inline | `receive.go:PaymentsService.GetBySequenceID` | wrong path, wrong types | RCV-03 |
-| List Receives | GET | `/business/receives/` | inline, `collections` envelope | `receive.go:PaymentsService.List` | wrong path, wrong types | RCV-06 |
+| Accept Receive Request | POST | `/business/receive/{id}/accept` | inline | `receives/accept_deny.go:Service.Accept` | ok | RCV-04 |
+| Deny Receive Request | POST | `/business/receive/{id}/deny` | inline | `receives/accept_deny.go:Service.Deny` | ok | RCV-04 |
+| Cancel Receive Request | POST | `/business/receive/{id}/cancel` | inline | `receives/cancel_refund.go:Service.Cancel` | ok | RCV-05 |
+| Refund Receive Request | POST | `/business/receive/{id}/refund` | inline | `receives/cancel_refund.go:Service.Refund` | ok | RCV-05 |
+| Lookup Receive | GET | `/business/receive/{id}` | inline | `receives/lookup.go:Service.Get` | ok | RCV-03 |
+| Lookup Receive by sequenceId | GET | `/business/receive/sequence-id/{id}` | inline | `receives/lookup.go:Service.GetBySequenceID` | ok | RCV-03 |
+| List Receives | GET | `/business/receives/` | inline, `collections` envelope | `receives/list.go:Service.List` | ok | RCV-06 |
 
 - Ambiguity: the Africa receive request has no `channelId` field, but `ReceivePaymentRequest` sends one (REQUIREMENTS.md Out of Scope: "Undocumented `channelId` request field"). The response does carry `channelId`.
 - Ambiguity: the submit response (201) has a different inline object from the lookup, accept, deny, cancel, refund and list responses. It lacks `reason` and `metaData`, and its `recipient`, `source` and `bankInfo` differ.
@@ -88,13 +87,12 @@ Schema sharing: send operations do not reference a component `$ref`, so they sha
 - Ambiguity: accept, deny, cancel and refund are POSTs with no `requestBody`. Bodyless POST signing is the same open question as for Sends.
 - Ambiguity: error codes conflict. The reference pages give `ValidationError` (400) and `NotFoundError` (404). The Errors guide (`docs/errors-api.md`) gives `PaymentValidationError`, `PaymentNotFound` (404), `PaymentInvalidState` (400), `PaymentExpired` (400) and `CollectionNotFoundError` (404). Neither source says which codes receives return for invalid-state cancel or refund.
 - Ambiguity: `startAt` paging is documented only as "Pagination offset" (minimum 0), the same as List Sends.
-- Note: `GetBySequenceID` calls `/v2/business/receive/sequence-id/{id}` (`receive.go:165`), and `List` calls `/business/receive` instead of `/business/receives/` (`receive.go:195`). `Payment` uses `int` for amounts and fees, `float64` for `rate`, and `time.Time` for ISO strings, and it lacks `bankInfo`, `reference`, refund fees, `settlementStatus` and `errorCode`. No method escapes its `id` path segment (FND-07).
 
 ## Fees
 
 | Operation | Method | Spec path | Component schema | Current SDK method | Gap status | Target req |
 |---|---|---|---|---|---|---|
-| Get Fee Config | POST | `/business/fees/get-config` | inline | — | missing | FEE-01 |
+| Get Fee Config | POST | `/business/fees/get-config` | inline | `fees/config.go:Service.GetConfig` | ok | FEE-01 |
 
 - Ambiguity: `directSettlement` is a required boolean, so it must be sent even when `false`. `channelType` includes `virtualbank`, which no other page lists.
 
@@ -102,10 +100,10 @@ Schema sharing: send operations do not reference a component `$ref`, so they sha
 
 | Operation | Method | Spec path | Component schema | Current SDK method | Gap status | Target req |
 |---|---|---|---|---|---|---|
-| Create Webhook | POST | `/business/webhooks/` | inline | — | missing | WHK-07 |
-| Update Webhook | PUT | `/business/webhooks/` | inline | — | missing | WHK-08 |
-| Delete Webhook | DELETE | `/business/webhooks/{id}` | inline | — | missing | WHK-09 |
-| List Webhooks | GET | `/business/webhooks/` | inline, `webhooks` envelope | — | missing | WHK-06 |
+| Create Webhook | POST | `/business/webhooks/` | inline | `webhooks/create.go:Service.Create` | ok | WHK-07 |
+| Update Webhook | PUT | `/business/webhooks/` | inline | `webhooks/update.go:Service.Update` | ok | WHK-08 |
+| Delete Webhook | DELETE | `/business/webhooks/{id}` | inline | `webhooks/delete.go:Service.Delete` | ok | WHK-09 |
+| List Webhooks | GET | `/business/webhooks/` | inline, `webhooks` envelope | `webhooks/list.go:Service.List` | ok | WHK-06 |
 
 - Ambiguity: `state` is a free string with no enum ("empty string fires on all events"). Its casing relative to the uppercase event names is undocumented.
 - Ambiguity: Update Webhook puts the `id` in the body on the collection path. Delete Webhook documents a `204` "Deleted" with no response schema.
@@ -115,11 +113,11 @@ Schema sharing: send operations do not reference a component `$ref`, so they sha
 
 | Operation | Method | Spec path | Component schema | Current SDK method | Gap status | Target req |
 |---|---|---|---|---|---|---|
-| Create Vault | POST | `/business/vaults` | inline | — | missing | VLT-01 |
-| Get Vaults | GET | `/business/vaults` | inline, `vaults` envelope | — | missing | VLT-02 |
-| Get Vault by ID | GET | `/business/vaults/{vaultId}` | inline | — | missing | VLT-03 |
-| Get Asset Config | GET | `/business/vaults/config` | inline, bare array | — | missing | VLT-04 |
-| Generate Address | POST | `/business/addresses` | inline | — | missing | VLT-05 |
+| Create Vault | POST | `/business/vaults` | inline | `vaults/create.go:Service.Create` | ok | VLT-01 |
+| Get Vaults | GET | `/business/vaults` | inline, `vaults` envelope | `vaults/list.go:Service.List` | ok | VLT-02 |
+| Get Vault by ID | GET | `/business/vaults/{vaultId}` | inline | `vaults/get.go:Service.Get` | ok | VLT-03 |
+| Get Asset Config | GET | `/business/vaults/config` | inline, bare array | `vaults/config.go:Service.GetConfig` | ok | VLT-04 |
+| Generate Address | POST | `/business/addresses` | inline | `vaults/address.go:Service.GenerateAddress` | ok | VLT-05 |
 
 - Ambiguity: vault asset `available` and `pending` are strings, while every other amount in the API is a JSON number.
 - Ambiguity: `GET /business/vaults/config` and `GET /business/vaults/{vaultId}` overlap, since `config` is a syntactically valid vault ID. Get Asset Config returns a bare array where the other lists use an envelope.
@@ -129,10 +127,10 @@ Schema sharing: send operations do not reference a component `$ref`, so they sha
 
 | Operation | Method | Spec path | Component schema | Current SDK method | Gap status | Target req |
 |---|---|---|---|---|---|---|
-| Create Send Transaction | POST | `/business/sends` | inline | — | missing | CTX-01 |
-| Get Transaction by ID | GET | `/business/sends/{id}` | inline | — | missing | CTX-02 |
-| Get Fee | POST | `/business/sends/fee` | inline | — | missing | CTX-03 |
-| Get Transactions | GET | `/business/transactions` | inline, `transactions` envelope | — | missing | CTX-04 |
+| Create Send Transaction | POST | `/business/sends` | inline | `transactions/send.go:Service.CreateSend` | ok | CTX-01 |
+| Get Transaction by ID | GET | `/business/sends/{id}` | inline | `transactions/lookup.go:Service.GetSend` | ok | CTX-02 |
+| Get Fee | POST | `/business/sends/fee` | inline | `transactions/fee.go:Service.EstimateSendFee` | ok | CTX-03 |
+| Get Transactions | GET | `/business/transactions` | inline, `transactions` envelope | `transactions/list.go:Service.List` | ok | CTX-04 |
 | Get Reconciliation Report | GET | `/business/recon` | inline | — | out of scope (v2: NXT-08) | NXT-08 |
 | Get Travel Rule Config | GET | `/business/travel-rule/config` | inline | — | out of scope (v2: NXT-08) | NXT-08 |
 | Create or Update Callback Config | POST | `/business/callback-config` | inline | — | out of scope (v2: NXT-01) | NXT-01 |
@@ -190,11 +188,7 @@ This section audits branch `wip/pre-planning` at commit `6398932`, scoped to `gi
 
 | Gap status (in-scope rows) | Rows |
 |---|---|
-| ok | 0 |
-| missing | 32 |
-| wrong types | 9 |
-| wrong path, wrong types | 2 |
-| wrong envelope, wrong types | 1 |
+| ok | 44 |
 | Total | 44 |
 
 WIP verdicts: 21 changes. 2 keep, 2 keep (pattern), 1 keep (idea), 1 keep superseded by FND-04, 9 rework and 6 discard.
